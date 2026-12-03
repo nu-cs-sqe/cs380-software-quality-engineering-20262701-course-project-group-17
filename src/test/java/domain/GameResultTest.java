@@ -21,4 +21,11 @@ public class GameResultTest {
 
         assertEquals(Optional.of(PieceColor.WHITE), result.getWinner());
     }
+
+    @Test
+    public void win_resignation_hasResignationReason() {
+        GameResult result = GameResult.win(PieceColor.BLACK, EndReason.RESIGNATION);
+
+        assertEquals(EndReason.RESIGNATION, result.getReason());
+    }
 }
