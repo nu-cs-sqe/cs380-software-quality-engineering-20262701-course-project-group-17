@@ -86,11 +86,11 @@ These tests are in `src/test/java/domain/TurnEndGameTest.java`. Once `getResult(
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC33 | white resigned; click the white pawn on (6,4) | nothing is selected and the highlights are empty | `click_afterResign_selectsNothing` | ❌ |
-| TC34 | draw agreed; click the white pawn on (6,4) | nothing is selected and the highlights are empty | `click_afterDraw_selectsNothing` | ❌ |
-| TC35 | (6,4) is selected with highlights {(4,4)}; white calls `resign()` | nothing is selected and the highlights are empty | `resign_withSelectedPiece_clearsSelection` | ❌ |
-| TC36 | (6,4) is selected with highlights {(4,4)}; `agreeToDraw()` | nothing is selected and the highlights are empty | `agreeToDraw_withSelectedPiece_clearsSelection` | ❌ |
-| TC37 | (6,4) is selected with highlights {(4,4)}; draw agreed; click (4,4) | (6,4) still holds the white pawn, (4,4) is empty and `getCurrentColor()` is `WHITE` | `click_highlightedSquareAfterDraw_movesNothing` | ❌ |
-| TC38 | white resigned in a game; a new `Turn` on a new standard board | `getResult()` is empty, `getCurrentColor()` is `WHITE`, no pieces are captured and the board is the standard position | `newTurn_afterFinishedGame_startsFresh` | ❌ |
+| TC33 | white resigned; click the white pawn on (6,4) | nothing is selected and the highlights are empty | `click_afterResign_selectsNothing` | ✅ |
+| TC34 | draw agreed; click the white pawn on (6,4) | nothing is selected and the highlights are empty | `click_afterDraw_selectsNothing` | ✅ |
+| TC35 | (6,4) is selected with highlights {(4,4)}; white calls `resign()` | nothing is selected and the highlights are empty | `resign_withSelectedPiece_clearsSelection` | ✅ |
+| TC36 | (6,4) is selected with highlights {(4,4)}; `agreeToDraw()` | nothing is selected and the highlights are empty | `agreeToDraw_withSelectedPiece_clearsSelection` | ✅ |
+| TC37 | (6,4) is selected with highlights {(4,4)}; draw agreed; click (4,4) | (6,4) still holds the white pawn, (4,4) is empty and `getCurrentColor()` is `WHITE` | `click_highlightedSquareAfterDraw_movesNothing` | ✅ |
+| TC38 | white resigned in a game; a new `Turn` on a new standard board | `getResult()` is empty, `getCurrentColor()` is `WHITE`, no pieces are captured and the board is the standard position | `newTurn_afterFinishedGame_startsFresh` | ✅ |
 
 TC33, TC34 and TC37 cover "after the game ends, the final board stays visible, and no piece can be selected or moved" for both kinds of ending. TC35 and TC36 make sure a piece selected before the ending doesn't stay highlighted. TC38 covers "a new game starts with the standard starting position, White to move, and no captured pieces".
