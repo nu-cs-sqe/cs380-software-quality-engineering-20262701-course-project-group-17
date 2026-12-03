@@ -11,7 +11,7 @@ public final class GameResult {
 
     private GameResult(PieceColor winner, EndReason reason) {
         this.winner = winner;
-        this.reason = reason;
+        this.reason = Objects.requireNonNull(reason, "reason must not be null");
     }
 
     public static GameResult win(PieceColor winner, EndReason reason) {
