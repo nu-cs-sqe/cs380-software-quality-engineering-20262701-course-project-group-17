@@ -4,6 +4,7 @@ import domain.piece.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -180,6 +181,14 @@ public class TurnTest {
         NullPointerException exception = assertThrows(NullPointerException.class, () -> turn.click(null));
 
         assertEquals("position must not be null", exception.getMessage());
+    }
+
+    @Test
+    public void getCapturedBy_newTurn_isEmpty() {
+        Turn turn = newTurn();
+
+        assertEquals(List.of(), turn.getCapturedBy(PieceColor.WHITE));
+        assertEquals(List.of(), turn.getCapturedBy(PieceColor.BLACK));
     }
 
     private void expectMoves(Position position, Set<Position> moves) {
