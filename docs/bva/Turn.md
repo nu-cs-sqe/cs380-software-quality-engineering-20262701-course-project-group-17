@@ -1,6 +1,6 @@
 # BVA: `domain.Turn`
 
-`Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)` and `getCurrentColor()`.
+`Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)`, `getCurrentColor()` and `getCapturedBy(PieceColor)`. Captures and `getCapturedBy` were added for issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27).
 
 The behavior comes from the acceptance criteria in issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26). The tests use a real `Board` and a real `PieceSelection`. `LegalMoves` is an EasyMock mock, so the tests decide which squares are highlighted without needing the movement rules (#19 to #22).
 
@@ -12,6 +12,8 @@ The behavior comes from the acceptance criteria in issue [#26 feature: move a pi
 | `position` in `click` | `Position` reference | any on-board square; not `null` | an own piece, an opponent's piece, a highlighted square, a square that is not highlighted, the square a piece just left, a separate but equal `Position`, `null` |
 | Current color | enum state | `WHITE` or `BLACK` | `WHITE` (new turn), `BLACK` (after one move), `WHITE` again (after two moves) |
 | Selected square | optional state | nothing selected, or one square | nothing selected, one square selected |
+| Highlighted square clicked | square state | empty or holding an opponent's piece | empty, an opponent's piece, an own piece (a broken `LegalMoves`) |
+| `capturer` in `getCapturedBy` | `PieceColor` reference | `WHITE` or `BLACK`; not `null` | `WHITE`, `BLACK`, `null` |
 
 `Position` already rejects off-board squares (see [Position.md](Position.md)), so `click` has no off-board cases. A null argument throws `NullPointerException` with a message that names the argument.
 
@@ -43,3 +45,20 @@ All tests are in `src/test/java/domain/TurnTest.java`.
 | TC14 | new turn; `click(null)` | `NullPointerException`: "position must not be null" | `click_nullPosition_throwsNullPointerException` | ✅ |
 
 TC9 to TC12 cover the acceptance criteria that a click on a square that isn't highlighted moves nothing and that nobody can move the opponent's pieces. TC1 and TC10 cover "white moves first".
+
+### Captures (issue #27)
+The capture tests play 1. e4 d5 2. exd5 from the standard board: white moves (6,4) to (4,4), black moves (1,3) to (3,3), then white selects (4,4) with highlights {(3,4), (3,3)} and clicks (3,3).
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC15 | 1. e4 d5; white clicks the highlighted (3,3) holding the black pawn | (3,3) holds the white pawn and (4,4) is empty | `click_highlightedOpponentPiece_capturesIt` | ❌ |
+| TC16 | 1. e4 d5 2. exd5 | `getCapturedBy(WHITE)` is [black pawn] and `getCapturedBy(BLACK)` is empty | `click_capture_recordsCapturedPiece` | ❌ |
+| TC17 | 1. e4 d5 2. exd5 | the board holds 31 pieces, one fewer than the 32 before the capture | `click_capture_leavesOneFewerPiece` | ❌ |
+| TC18 | 1. e4 d5 2. exd5 | `getCurrentColor()` is `BLACK` | `click_capture_switchesTurn` | ❌ |
+| TC19 | 1. e4 d5 2. exd5; the black queen on (0,3) is highlighted {(3,3)} and clicks (3,3) | (3,3) holds the black queen, `getCapturedBy(BLACK)` is [white pawn], `getCapturedBy(WHITE)` is still [black pawn] and `getCurrentColor()` is `WHITE` | `click_blackRecaptures_recordsWhitePiece` | ❌ |
+| TC20 | new turn | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `getCapturedBy_newTurn_isEmpty` | ❌ |
+| TC21 | white moved (6,4) to the empty (4,4) | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `click_moveToEmptySquare_capturesNothing` | ❌ |
+| TC22 | (6,4) is selected and the mock wrongly highlights {(6,3)}, which holds a white pawn; click (6,3) | `IllegalArgumentException`: "to must not hold a piece of the same color"; both white pawns stay and `getCurrentColor()` is `WHITE` | `click_highlightedOwnPiece_throwsAndKeepsTurn` | ❌ |
+| TC23 | new turn; `getCapturedBy(null)` | `NullPointerException`: "capturer must not be null" | `getCapturedBy_nullCapturer_throwsNullPointerException` | ❌ |
+
+TC15 to TC19 cover the acceptance criteria that a capture removes the opponent's piece, leaves one fewer piece on the board, counts as the player's move and is recorded for that player. TC22 covers "a piece can never move onto a square holding a piece of its own color", even if `LegalMoves` highlights one by mistake.

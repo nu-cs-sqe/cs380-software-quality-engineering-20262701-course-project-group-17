@@ -1,12 +1,13 @@
 # BVA: `domain.Board`
 
-`Board` owns the 8×8 grid. Its public methods come from the design in [design/README.md](../design/README.md): `Board()`, `Board.createStandard()`, `getPiece(Position)`, `isEmpty(Position)`, `placePiece(Position, Piece)` and `movePiece(Position, Position)`. `movePiece` was added for issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26).
+`Board` owns the 8×8 grid. Its public methods come from the design in [design/README.md](../design/README.md): `Board()`, `Board.createStandard()`, `getPiece(Position)`, `isEmpty(Position)`, `placePiece(Position, Piece)` and `movePiece(Position, Position)`. `movePiece` was added for issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26), and issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27) made it capture: it returns the piece that was on `to`.
 
 ## Steps 1-3: Input analysis
 | Input | Kind | Valid range | Values tested |
 |-------|------|-------------|---------------|
 | `position` in `getPiece`, `isEmpty`, `placePiece` | `Position` reference | any on-board square, or `null` | the four corners (0,0), (0,7), (7,0), (7,7); an inner square (3,4) and its four neighbours; a separate but equal `Position`; `null` |
 | `from`, `to` in `movePiece` | `Position` references | `from` holds a piece, `to` is a different square; not `null` | an inner square and its neighbour, the opposite corners (0,7) and (7,0), an empty `from`, `from` equal to `to`, `null` |
+| Piece on `to` in `movePiece` | optional state | empty, or an opponent's piece | empty, an opponent's piece, a piece of the same color (white and black) |
 | `piece` in `placePiece` | `Piece` reference | any piece, or `null` | a white king, a black queen, `null` |
 | Square state | collection (empty / occupied) | empty or holding one piece | empty, occupied, occupied and then replaced |
 | Board returned by `createStandard()` | collection (64 squares) | the FIDE starting position | every row 0 to 7, including both edges of the empty middle (rows 2 and 5) and both pawn rows (1 and 6) |
@@ -15,9 +16,9 @@ Why there are no off-board cases here: `Position` rejects any row or col outside
 
 Null handling: following *Clean Code* Ch. 7 ("Don't pass null"), every public method rejects a `null` argument with `Objects.requireNonNull`, which throws a `NullPointerException` whose message names the argument. `getPiece` never returns `null`; it returns `Optional.empty()` for an empty square.
 
-Placing a piece on an occupied square replaces the old piece. Captures and move legality belong to later features, not to `Board`.
+Placing a piece on an occupied square replaces the old piece. Move legality belongs to the movement rules, not to `Board`.
 
-`movePiece` only moves what is there. It throws `IllegalArgumentException` when `from` is empty or equal to `to`, because both would lose or invent a piece. Whether the move is legal is checked before it is called (see [Turn.md](Turn.md)).
+`movePiece` only moves what is there. It throws `IllegalArgumentException` when `from` is empty or equal to `to`, because both would lose or invent a piece. It also throws `IllegalArgumentException` when `to` holds a piece of the same color, because a piece can never capture its own side. When `to` holds an opponent's piece, that piece is captured: it leaves the board and `movePiece` returns it. When `to` is empty, `movePiece` returns `Optional.empty()`. Whether the move is legal is checked before it is called (see [Turn.md](Turn.md)).
 
 ## Step 4: Test cases
 All tests are in `src/test/java/domain/BoardTest.java`.
@@ -75,3 +76,10 @@ All tests are in `src/test/java/domain/BoardTest.java`.
 | TC28 | (3,4) holds a white king; move (3,4) to (3,4) | `IllegalArgumentException`: "from and to must be different"; (3,4) still holds the white king | `movePiece_sameFromAndTo_throwsIllegalArgumentException` | ✅ |
 | TC29 | empty board; `movePiece(null, (3,5))` | `NullPointerException`: "from must not be null" | `movePiece_nullFrom_throwsNullPointerException` | ✅ |
 | TC30 | (3,4) holds a white king; `movePiece((3,4), null)` | `NullPointerException`: "to must not be null" | `movePiece_nullTo_throwsNullPointerException` | ✅ |
+| TC31 | (3,4) holds a white king and (3,5) a black queen; move (3,4) to (3,5) | (3,5) holds the white king, (3,4) is empty and the result is `Optional.of(black queen)` | `movePiece_ontoOpponentPiece_capturesIt` | ❌ |
+| TC32 | (3,4) holds a white king; move (3,4) to the empty (3,5) | the result is `Optional.empty()` | `movePiece_toEmptySquare_capturesNothing` | ❌ |
+| TC33 | (3,4) holds a white king and (3,5) a white queen; move (3,4) to (3,5) | `IllegalArgumentException`: "to must not hold a piece of the same color"; (3,4) still holds the white king and (3,5) the white queen | `movePiece_ontoWhitePiece_throwsIllegalArgumentException` | ❌ |
+| TC34 | (0,0) holds a black rook and (0,1) a black knight; move (0,0) to (0,1) | `IllegalArgumentException`: "to must not hold a piece of the same color"; both pieces stay | `movePiece_ontoBlackPiece_throwsIllegalArgumentException` | ❌ |
+| TC35 | (0,0) holds a black rook and (7,7) a white rook; move (0,0) to (7,7) | (7,7) holds the black rook, (0,0) is empty and the result is `Optional.of(white rook)` | `movePiece_blackCapturesInCorner_capturesWhitePiece` | ❌ |
+
+TC31 to TC35 come from #27: a capture removes the opponent's piece and the moving piece takes its square (TC31, TC35), and a piece can never move onto its own color (TC33, TC34).
