@@ -316,6 +316,19 @@ public class BoardTest {
         assertEquals("to must not be null", exception.getMessage());
     }
 
+    @Test
+    public void movePiece_ontoOpponentPiece_capturesIt() {
+        Board board = new Board();
+        board.placePiece(new Position(3, 4), whiteKing());
+        board.placePiece(new Position(3, 5), new Piece(PieceType.QUEEN, PieceColor.BLACK));
+
+        Optional<Piece> captured = board.movePiece(new Position(3, 4), new Position(3, 5));
+
+        assertEquals(Optional.of(new Piece(PieceType.QUEEN, PieceColor.BLACK)), captured);
+        assertPiece(PieceType.KING, PieceColor.WHITE, board.getPiece(new Position(3, 5)));
+        assertTrue(board.isEmpty(new Position(3, 4)));
+    }
+
     private static Piece whiteKing() {
         return new Piece(PieceType.KING, PieceColor.WHITE);
     }
