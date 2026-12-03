@@ -1,6 +1,6 @@
 # BVA: `domain.Turn`
 
-`Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)`, `getCurrentColor()` and `getCapturedBy(PieceColor)`. Captures and `getCapturedBy` were added for issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27).
+`Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)`, `getCurrentColor()`, `getCapturedBy(PieceColor)`, `resign()`, `agreeToDraw()` and `getResult()`. Captures and `getCapturedBy` were added for issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27). `resign`, `agreeToDraw` and `getResult` were added for issue [#28 feature: resign or agree to a draw](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/28).
 
 The behavior comes from the acceptance criteria in issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26). The tests use a real `Board` and a real `PieceSelection`. `LegalMoves` is an EasyMock mock, so the tests decide which squares are highlighted without needing the movement rules (#19 to #22).
 
@@ -14,6 +14,7 @@ The behavior comes from the acceptance criteria in issue [#26 feature: move a pi
 | Selected square | optional state | nothing selected, or one square | nothing selected, one square selected |
 | Highlighted square clicked | square state | empty or holding an opponent's piece | empty, an opponent's piece, an own piece (a broken `LegalMoves`) |
 | `capturer` in `getCapturedBy` | `PieceColor` reference | `WHITE` or `BLACK`; not `null` | `WHITE`, `BLACK`, `null` |
+| Game result | optional state | still playing, or over | still playing, over by resignation, over by agreement |
 
 `Position` already rejects off-board squares (see [Position.md](Position.md)), so `click` has no off-board cases. A null argument throws `NullPointerException` with a message that names the argument.
 
@@ -62,3 +63,20 @@ The capture tests play 1. e4 d5 2. exd5 from the standard board: white moves (6,
 | TC23 | new turn; `getCapturedBy(null)` | `NullPointerException`: "capturer must not be null" | `getCapturedBy_nullCapturer_throwsNullPointerException` | ✅ |
 
 TC15 to TC19 cover the acceptance criteria that a capture removes the opponent's piece, leaves one fewer piece on the board, counts as the player's move and is recorded for that player. TC22 covers "a piece can never move onto a square holding a piece of its own color", even if `LegalMoves` highlights one by mistake.
+
+### Resign or agree to a draw (issue #28)
+These tests are in `src/test/java/domain/TurnResignDrawTest.java`, because `TurnTest` is close to the 400-line Checkstyle limit. `resign()` acts for the player whose turn it is, so the opponent wins. Confirming a resignation and accepting a draw happen in the UI; a cancelled resignation or a declined draw calls nothing, so the game continues with the same player to move (TC24).
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC24 | new turn | `getResult()` is `Optional.empty()` | `getResult_newTurn_isEmpty` | ❌ |
+| TC25 | new turn; white calls `resign()` | the result has winner `BLACK` and reason `RESIGNATION` | `resign_white_blackWins` | ❌ |
+| TC26 | white moved (6,4) to (4,4); black calls `resign()` | the result has winner `WHITE` and reason `RESIGNATION` | `resign_black_whiteWins` | ❌ |
+| TC27 | new turn; `agreeToDraw()` | the result has no winner and reason `AGREEMENT` | `agreeToDraw_newTurn_endsInDraw` | ❌ |
+| TC28 | white moved (6,4) to (4,4); `agreeToDraw()` on black's turn | the result has no winner and reason `AGREEMENT` | `agreeToDraw_blackTurn_endsInDraw` | ❌ |
+| TC29 | white resigned; `resign()` again | `IllegalStateException`: "game is already over"; the winner is still `BLACK` | `resign_gameOver_throwsIllegalStateException` | ❌ |
+| TC30 | white resigned; `agreeToDraw()` | `IllegalStateException`: "game is already over"; the winner is still `BLACK` | `agreeToDraw_afterResign_throwsIllegalStateException` | ❌ |
+| TC31 | draw agreed; `resign()` | `IllegalStateException`: "game is already over"; the result is still a draw | `resign_afterDraw_throwsIllegalStateException` | ❌ |
+| TC32 | white resigned | `getCurrentColor()` is still `WHITE` and the board is unchanged | `resign_white_keepsBoardAndTurn` | ❌ |
+
+TC25 and TC26 cover "confirming ends the game with the opponent as the winner" for both players. TC27 and TC28 cover "accepting ends the game as a draw". TC29 to TC31 cover "both buttons are disabled once the game has ended" in the domain, in case a button is not disabled.
