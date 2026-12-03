@@ -2,6 +2,7 @@ package domain;
 
 import domain.piece.PieceColor;
 
+import java.util.Objects;
 import java.util.Optional;
 
 public final class GameResult {
@@ -14,7 +15,7 @@ public final class GameResult {
     }
 
     public static GameResult win(PieceColor winner, EndReason reason) {
-        return new GameResult(winner, reason);
+        return new GameResult(Objects.requireNonNull(winner, "winner must not be null"), reason);
     }
 
     public Optional<PieceColor> getWinner() {
