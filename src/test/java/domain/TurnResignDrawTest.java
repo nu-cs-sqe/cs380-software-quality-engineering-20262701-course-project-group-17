@@ -68,6 +68,22 @@ public class TurnResignDrawTest {
         assertEquals(Optional.empty(), turn.getResult().orElseThrow().getWinner());
     }
 
+    @Test
+    public void resign_white_keepsBoardAndTurn() {
+        Turn turn = newTurn();
+
+        turn.resign();
+
+        assertEquals(PieceColor.WHITE, turn.getCurrentColor());
+        Board standard = Board.createStandard();
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                Position position = new Position(row, col);
+                assertEquals(standard.getPiece(position), board.getPiece(position));
+            }
+        }
+    }
+
     private static final Position WHITE_PAWN = new Position(6, 4);
     private static final Position WHITE_PAWN_TARGET = new Position(4, 4);
 
