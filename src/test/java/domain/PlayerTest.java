@@ -24,4 +24,14 @@ public class PlayerTest {
         assertEquals(name, player.getName());
         assertEquals(WHITE, player.getColor());
     }
+
+    @Test
+    public void constructor_nameLongerThanThirtyCharacters_throwsIllegalArgumentException() {
+        String name = "A".repeat(31);
+
+        IllegalArgumentException exception =
+                assertThrows(IllegalArgumentException.class, () -> new Player(name, WHITE));
+
+        assertEquals("name must not exceed 30 characters", exception.getMessage());
+    }
 }
