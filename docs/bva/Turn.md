@@ -1,6 +1,6 @@
 # BVA: `domain.Turn`
 
-`Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)`, `getCurrentColor()`, `getCapturedBy(PieceColor)`, `resign()`, `agreeToDraw()` and `getResult()`. Captures and `getCapturedBy` were added for issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27). `resign`, `agreeToDraw` and `getResult` were added for issue [#28 feature: resign or agree to a draw](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/28).
+`Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)`, `getCurrentColor()`, `getCapturedBy(PieceColor)`, `resign()`, `agreeToDraw()` and `getResult()`. Captures and `getCapturedBy` were added for issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27). `resign`, `agreeToDraw` and `getResult` were added for issue [#28 feature: resign or agree to a draw](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/28). Blocking clicks once the game is over was added for issue [#29 feature: end the game and start a new one](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/29).
 
 The behavior comes from the acceptance criteria in issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26). The tests use a real `Board` and a real `PieceSelection`. `LegalMoves` is an EasyMock mock, so the tests decide which squares are highlighted without needing the movement rules (#19 to #22).
 
@@ -80,3 +80,17 @@ These tests are in `src/test/java/domain/TurnResignDrawTest.java`, because `Turn
 | TC32 | white resigned | `getCurrentColor()` is still `WHITE` and the board is unchanged | `resign_white_keepsBoardAndTurn` | ✅ |
 
 TC25 and TC26 cover "confirming ends the game with the opponent as the winner" for both players. TC27 and TC28 cover "accepting ends the game as a draw". TC29 to TC31 cover "both buttons are disabled once the game has ended" in the domain, in case a button is not disabled.
+
+### End the game and start a new one (issue #29)
+These tests are in `src/test/java/domain/TurnEndGameTest.java`. Once `getResult()` is present, `click` does nothing, so no piece can be selected or moved, and ending the game clears any selected piece so no highlights stay on the final board. The board itself is left as it was. A new game is a new `Turn` on `Board.createStandard()` with a new `PieceSelection`; the `New Game` button and the welcome screen are UI.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC33 | white resigned; click the white pawn on (6,4) | nothing is selected and the highlights are empty | `click_afterResign_selectsNothing` | ❌ |
+| TC34 | draw agreed; click the white pawn on (6,4) | nothing is selected and the highlights are empty | `click_afterDraw_selectsNothing` | ❌ |
+| TC35 | (6,4) is selected with highlights {(4,4)}; white calls `resign()` | nothing is selected and the highlights are empty | `resign_withSelectedPiece_clearsSelection` | ❌ |
+| TC36 | (6,4) is selected with highlights {(4,4)}; `agreeToDraw()` | nothing is selected and the highlights are empty | `agreeToDraw_withSelectedPiece_clearsSelection` | ❌ |
+| TC37 | (6,4) is selected with highlights {(4,4)}; draw agreed; click (4,4) | (6,4) still holds the white pawn, (4,4) is empty and `getCurrentColor()` is `WHITE` | `click_highlightedSquareAfterDraw_movesNothing` | ❌ |
+| TC38 | white resigned in a game; a new `Turn` on a new standard board | `getResult()` is empty, `getCurrentColor()` is `WHITE`, no pieces are captured and the board is the standard position | `newTurn_afterFinishedGame_startsFresh` | ❌ |
+
+TC33, TC34 and TC37 cover "after the game ends, the final board stays visible, and no piece can be selected or moved" for both kinds of ending. TC35 and TC36 make sure a piece selected before the ending doesn't stay highlighted. TC38 covers "a new game starts with the standard starting position, White to move, and no captured pieces".
