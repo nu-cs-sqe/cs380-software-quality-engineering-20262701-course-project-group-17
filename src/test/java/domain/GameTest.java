@@ -142,4 +142,18 @@ public class GameTest {
 
         assertEquals("name must not be null", exception.getMessage());
     }
+
+    @Test
+    public void constructor_sameNames_createsDistinctPlayers() {
+        Game game = new Game("Alex", "Alex");
+
+        Player whitePlayer = game.getWhitePlayer();
+        Player blackPlayer = game.getBlackPlayer();
+
+        assertNotSame(whitePlayer, blackPlayer);
+        assertEquals("Alex", whitePlayer.getName());
+        assertEquals(WHITE, whitePlayer.getColor());
+        assertEquals("Alex", blackPlayer.getName());
+        assertEquals(BLACK, blackPlayer.getColor());
+    }
 }
