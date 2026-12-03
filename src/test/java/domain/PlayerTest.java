@@ -42,4 +42,11 @@ public class PlayerTest {
         assertEquals("Alice", player.getName());
         assertEquals(BLACK, player.getColor());
     }
+
+    @Test
+    public void constructor_surroundingWhitespace_trimsNameAndPreservesInternalSpace() {
+        Player player = new Player("  Alice  Smith  ", WHITE);
+
+        assertEquals("Alice  Smith", player.getName());
+    }
 }
