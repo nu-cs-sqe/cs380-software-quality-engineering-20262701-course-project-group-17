@@ -9,6 +9,7 @@ import java.util.Objects;
 public class Turn {
     private final Board board;
     private final PieceSelection selection;
+    private final CapturedPieces capturedPieces = new CapturedPieces();
     private PieceColor currentColor = PieceColor.WHITE;
 
     public Turn(Board board, PieceSelection selection) {
@@ -31,7 +32,7 @@ public class Turn {
     }
 
     private void moveSelectedPieceTo(Position position) {
-        board.movePiece(selection.getSelected().orElseThrow(), position);
+        board.movePiece(selection.getSelected().orElseThrow(), position).ifPresent(capturedPieces::add);
         selection.clear();
     }
 
@@ -48,6 +49,6 @@ public class Turn {
     }
 
     public List<Piece> getCapturedBy(PieceColor capturer) {
-        return List.of();
+        return capturedPieces.getCapturedBy(capturer);
     }
 }
