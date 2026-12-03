@@ -12,6 +12,7 @@ public class Turn {
     private final PieceSelection selection;
     private final CapturedPieces capturedPieces = new CapturedPieces();
     private PieceColor currentColor = PieceColor.WHITE;
+    private GameResult result;
 
     public Turn(Board board, PieceSelection selection) {
         this.board = Objects.requireNonNull(board, "board must not be null");
@@ -53,7 +54,11 @@ public class Turn {
         return capturedPieces.getCapturedBy(capturer);
     }
 
+    public void resign() {
+        result = GameResult.win(PieceColor.BLACK, EndReason.RESIGNATION);
+    }
+
     public Optional<GameResult> getResult() {
-        return Optional.empty();
+        return Optional.ofNullable(result);
     }
 }
