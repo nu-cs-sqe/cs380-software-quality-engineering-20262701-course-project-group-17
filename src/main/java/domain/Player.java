@@ -8,13 +8,14 @@ public final class Player {
     private static final int MAX_NAME_LENGTH = 30;
 
     public Player(String name, PieceColor color) {
-        if (name.isEmpty()) {
+        String trimmedName = name.trim();
+        if (trimmedName.isEmpty()) {
             throw new IllegalArgumentException("name must not be blank");
         }
         if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException("name must not exceed 30 characters");
         }
-        this.name = name.trim();
+        this.name = trimmedName;
         this.color = color;
     }
 
