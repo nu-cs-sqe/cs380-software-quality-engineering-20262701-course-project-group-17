@@ -23,6 +23,18 @@ public class TurnResignDrawTest {
         assertEquals(EndReason.AGREEMENT, result.getReason());
     }
 
+    @Test
+    public void agreeToDraw_blackTurn_endsInDraw() {
+        Turn turn = newTurn();
+        playWhitePawnMove(turn);
+
+        turn.agreeToDraw();
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(Optional.empty(), result.getWinner());
+        assertEquals(EndReason.AGREEMENT, result.getReason());
+    }
+
     private static final Position WHITE_PAWN = new Position(6, 4);
     private static final Position WHITE_PAWN_TARGET = new Position(4, 4);
 
