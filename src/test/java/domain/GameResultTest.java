@@ -28,4 +28,12 @@ public class GameResultTest {
 
         assertEquals(EndReason.RESIGNATION, result.getReason());
     }
+
+    @Test
+    public void win_nullWinner_throwsNullPointerException() {
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> GameResult.win(null, EndReason.RESIGNATION));
+
+        assertEquals("winner must not be null", exception.getMessage());
+    }
 }
