@@ -97,4 +97,14 @@ public class CapturedPiecesTest {
 
         assertThrows(UnsupportedOperationException.class, () -> captured.add(WHITE_QUEEN));
     }
+
+    @Test
+    public void getCapturedBy_listTakenEarlier_doesNotChange() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+        List<Piece> capturedBefore = capturedPieces.getCapturedBy(PieceColor.WHITE);
+
+        capturedPieces.add(BLACK_PAWN);
+
+        assertEquals(List.of(), capturedBefore);
+    }
 }
