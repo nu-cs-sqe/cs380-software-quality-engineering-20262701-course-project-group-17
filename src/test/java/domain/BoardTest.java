@@ -367,6 +367,19 @@ public class BoardTest {
         assertPiece(PieceType.KNIGHT, PieceColor.BLACK, board.getPiece(new Position(0, 1)));
     }
 
+    @Test
+    public void movePiece_blackCapturesInCorner_capturesWhitePiece() {
+        Board board = new Board();
+        board.placePiece(new Position(0, 0), new Piece(PieceType.ROOK, PieceColor.BLACK));
+        board.placePiece(new Position(7, 7), new Piece(PieceType.ROOK, PieceColor.WHITE));
+
+        Optional<Piece> captured = board.movePiece(new Position(0, 0), new Position(7, 7));
+
+        assertEquals(Optional.of(new Piece(PieceType.ROOK, PieceColor.WHITE)), captured);
+        assertPiece(PieceType.ROOK, PieceColor.BLACK, board.getPiece(new Position(7, 7)));
+        assertTrue(board.isEmpty(new Position(0, 0)));
+    }
+
     private static Piece whiteKing() {
         return new Piece(PieceType.KING, PieceColor.WHITE);
     }
