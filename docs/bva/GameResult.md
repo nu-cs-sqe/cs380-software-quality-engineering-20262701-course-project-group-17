@@ -19,15 +19,15 @@ All tests are in `src/test/java/domain/GameResultTest.java`.
 ### Methods under test: `win(PieceColor winner, EndReason reason)`, `getWinner()`, `getReason()`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC1 | `win(BLACK, RESIGNATION)` | `getWinner()` is `Optional.of(BLACK)` | `win_black_hasBlackWinner` | ❌ |
-| TC2 | `win(WHITE, RESIGNATION)` | `getWinner()` is `Optional.of(WHITE)` | `win_white_hasWhiteWinner` | ❌ |
-| TC3 | `win(BLACK, RESIGNATION)` | `getReason()` is `RESIGNATION` | `win_resignation_hasResignationReason` | ❌ |
-| TC4 | `win(null, RESIGNATION)` | `NullPointerException`: "winner must not be null" | `win_nullWinner_throwsNullPointerException` | ❌ |
-| TC5 | `win(WHITE, null)` | `NullPointerException`: "reason must not be null" | `win_nullReason_throwsNullPointerException` | ❌ |
+| TC1 | `win(BLACK, RESIGNATION)` | `getWinner()` is `Optional.of(BLACK)` | `win_black_hasBlackWinner` | ✅ |
+| TC2 | `win(WHITE, RESIGNATION)` | `getWinner()` is `Optional.of(WHITE)` | `win_white_hasWhiteWinner` | ✅ |
+| TC3 | `win(BLACK, RESIGNATION)` | `getReason()` is `RESIGNATION` | `win_resignation_hasResignationReason` | ✅ |
+| TC4 | `win(null, RESIGNATION)` | `NullPointerException`: "winner must not be null" | `win_nullWinner_throwsNullPointerException` | ✅ |
+| TC5 | `win(WHITE, null)` | `NullPointerException`: "reason must not be null" | `win_nullReason_throwsNullPointerException` | ✅ |
 
 ### Methods under test: `draw(EndReason reason)`, `getWinner()`, `getReason()`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC6 | `draw(AGREEMENT)` | `getWinner()` is `Optional.empty()` | `draw_agreement_hasNoWinner` | ❌ |
-| TC7 | `draw(AGREEMENT)` | `getReason()` is `AGREEMENT` | `draw_agreement_hasAgreementReason` | ❌ |
-| TC8 | `draw(null)` | `NullPointerException`: "reason must not be null" | `draw_nullReason_throwsNullPointerException` | ❌ |
+| TC6 | `draw(AGREEMENT)` | `getWinner()` is `Optional.empty()` | `draw_agreement_hasNoWinner` | ✅ |
+| TC7 | `draw(AGREEMENT)` | `getReason()` is `AGREEMENT` | `draw_agreement_hasAgreementReason` | ✅ |
+| TC8 | `draw(null)` | `NullPointerException`: "reason must not be null" | `draw_nullReason_throwsNullPointerException` | ✅ |

@@ -69,14 +69,14 @@ These tests are in `src/test/java/domain/TurnResignDrawTest.java`, because `Turn
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC24 | new turn | `getResult()` is `Optional.empty()` | `getResult_newTurn_isEmpty` | ❌ |
-| TC25 | new turn; white calls `resign()` | the result has winner `BLACK` and reason `RESIGNATION` | `resign_white_blackWins` | ❌ |
-| TC26 | white moved (6,4) to (4,4); black calls `resign()` | the result has winner `WHITE` and reason `RESIGNATION` | `resign_black_whiteWins` | ❌ |
-| TC27 | new turn; `agreeToDraw()` | the result has no winner and reason `AGREEMENT` | `agreeToDraw_newTurn_endsInDraw` | ❌ |
-| TC28 | white moved (6,4) to (4,4); `agreeToDraw()` on black's turn | the result has no winner and reason `AGREEMENT` | `agreeToDraw_blackTurn_endsInDraw` | ❌ |
-| TC29 | white resigned; `resign()` again | `IllegalStateException`: "game is already over"; the winner is still `BLACK` | `resign_gameOver_throwsIllegalStateException` | ❌ |
-| TC30 | white resigned; `agreeToDraw()` | `IllegalStateException`: "game is already over"; the winner is still `BLACK` | `agreeToDraw_afterResign_throwsIllegalStateException` | ❌ |
-| TC31 | draw agreed; `resign()` | `IllegalStateException`: "game is already over"; the result is still a draw | `resign_afterDraw_throwsIllegalStateException` | ❌ |
-| TC32 | white resigned | `getCurrentColor()` is still `WHITE` and the board is unchanged | `resign_white_keepsBoardAndTurn` | ❌ |
+| TC24 | new turn | `getResult()` is `Optional.empty()` | `getResult_newTurn_isEmpty` | ✅ |
+| TC25 | new turn; white calls `resign()` | the result has winner `BLACK` and reason `RESIGNATION` | `resign_white_blackWins` | ✅ |
+| TC26 | white moved (6,4) to (4,4); black calls `resign()` | the result has winner `WHITE` and reason `RESIGNATION` | `resign_black_whiteWins` | ✅ |
+| TC27 | new turn; `agreeToDraw()` | the result has no winner and reason `AGREEMENT` | `agreeToDraw_newTurn_endsInDraw` | ✅ |
+| TC28 | white moved (6,4) to (4,4); `agreeToDraw()` on black's turn | the result has no winner and reason `AGREEMENT` | `agreeToDraw_blackTurn_endsInDraw` | ✅ |
+| TC29 | white resigned; `resign()` again | `IllegalStateException`: "game is already over"; the winner is still `BLACK` | `resign_gameOver_throwsIllegalStateException` | ✅ |
+| TC30 | white resigned; `agreeToDraw()` | `IllegalStateException`: "game is already over"; the winner is still `BLACK` | `agreeToDraw_afterResign_throwsIllegalStateException` | ✅ |
+| TC31 | draw agreed; `resign()` | `IllegalStateException`: "game is already over"; the result is still a draw | `resign_afterDraw_throwsIllegalStateException` | ✅ |
+| TC32 | white resigned | `getCurrentColor()` is still `WHITE` and the board is unchanged | `resign_white_keepsBoardAndTurn` | ✅ |
 
 TC25 and TC26 cover "confirming ends the game with the opponent as the winner" for both players. TC27 and TC28 cover "accepting ends the game as a draw". TC29 to TC31 cover "both buttons are disabled once the game has ended" in the domain, in case a button is not disabled.
