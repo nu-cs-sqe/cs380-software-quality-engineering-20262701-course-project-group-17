@@ -17,4 +17,14 @@ public class CapturedPiecesTest {
         assertEquals(List.of(), capturedPieces.getCapturedBy(PieceColor.WHITE));
         assertEquals(List.of(), capturedPieces.getCapturedBy(PieceColor.BLACK));
     }
+
+    @Test
+    public void getCapturedBy_nullCapturer_throwsNullPointerException() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> capturedPieces.getCapturedBy(null));
+
+        assertEquals("capturer must not be null", exception.getMessage());
+    }
 }
