@@ -5,6 +5,7 @@ import domain.piece.PieceColor;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 public class Turn {
     private final Board board;
@@ -50,5 +51,9 @@ public class Turn {
 
     public List<Piece> getCapturedBy(PieceColor capturer) {
         return capturedPieces.getCapturedBy(capturer);
+    }
+
+    public Optional<GameResult> getResult() {
+        return Optional.empty();
     }
 }
