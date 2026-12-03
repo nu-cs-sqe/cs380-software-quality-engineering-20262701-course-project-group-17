@@ -6,6 +6,7 @@ import domain.piece.PieceColor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class CapturedPieces {
     private final List<Piece> pieces = new ArrayList<>();
@@ -16,6 +17,8 @@ public class CapturedPieces {
 
     public List<Piece> getCapturedBy(PieceColor capturer) {
         Objects.requireNonNull(capturer, "capturer must not be null");
-        return pieces;
+        return pieces.stream()
+                .filter(piece -> piece.getColor() != capturer)
+                .collect(Collectors.toUnmodifiableList());
     }
 }
