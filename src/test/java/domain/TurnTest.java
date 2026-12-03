@@ -225,6 +225,16 @@ public class TurnTest {
         assertEquals(31, countPieces());
     }
 
+    @Test
+    public void click_capture_switchesTurn() {
+        expectCaptureMoves();
+        Turn turn = newTurn();
+
+        playWhitePawnCapture(turn);
+
+        assertEquals(PieceColor.BLACK, turn.getCurrentColor());
+    }
+
     private void expectMoves(Position position, Set<Position> moves) {
         expect(legalMoves.from(board, position)).andStubReturn(moves);
     }
