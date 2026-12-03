@@ -17,7 +17,7 @@ public final class Player {
             throw new IllegalArgumentException("name must not exceed 30 characters");
         }
         this.name = trimmedName;
-        this.color = color;
+        this.color = Objects.requireNonNull(color, "color must not be null");
     }
 
     public String getName() {
