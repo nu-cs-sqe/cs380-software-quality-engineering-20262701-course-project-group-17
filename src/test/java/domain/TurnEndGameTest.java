@@ -44,6 +44,16 @@ public class TurnEndGameTest {
         assertNothingSelected();
     }
 
+    @Test
+    public void resign_withSelectedPiece_clearsSelection() {
+        Turn turn = newTurn();
+        turn.click(WHITE_PAWN);
+
+        turn.resign();
+
+        assertNothingSelected();
+    }
+
     private void assertNothingSelected() {
         assertEquals(Optional.empty(), selection.getSelected());
         assertEquals(Set.of(), selection.getHighlights());
