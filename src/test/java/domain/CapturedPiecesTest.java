@@ -68,4 +68,14 @@ public class CapturedPiecesTest {
 
         assertEquals(List.of(BLACK_PAWN, blackKnight), capturedPieces.getCapturedBy(PieceColor.WHITE));
     }
+
+    @Test
+    public void add_twoEqualPieces_keepsBoth() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        capturedPieces.add(BLACK_PAWN);
+        capturedPieces.add(new Piece(PieceType.PAWN, PieceColor.BLACK));
+
+        assertEquals(2, capturedPieces.getCapturedBy(PieceColor.WHITE).size());
+    }
 }
