@@ -27,4 +27,11 @@ public class GameTest {
 
         assertEquals("A", game.getWhitePlayer().getName());
     }
+
+    @Test
+    public void constructor_singleCharacterPlayer2Name_storesName() {
+        Game game = new Game("Alice", "B");
+
+        assertEquals("B", game.getBlackPlayer().getName());
+    }
 }
