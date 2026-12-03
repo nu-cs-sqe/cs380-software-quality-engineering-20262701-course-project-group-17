@@ -353,6 +353,20 @@ public class BoardTest {
         assertPiece(PieceType.QUEEN, PieceColor.WHITE, board.getPiece(new Position(3, 5)));
     }
 
+    @Test
+    public void movePiece_ontoBlackPiece_throwsIllegalArgumentException() {
+        Board board = new Board();
+        board.placePiece(new Position(0, 0), new Piece(PieceType.ROOK, PieceColor.BLACK));
+        board.placePiece(new Position(0, 1), new Piece(PieceType.KNIGHT, PieceColor.BLACK));
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> board.movePiece(new Position(0, 0), new Position(0, 1)));
+
+        assertEquals("to must not hold a piece of the same color", exception.getMessage());
+        assertPiece(PieceType.ROOK, PieceColor.BLACK, board.getPiece(new Position(0, 0)));
+        assertPiece(PieceType.KNIGHT, PieceColor.BLACK, board.getPiece(new Position(0, 1)));
+    }
+
     private static Piece whiteKing() {
         return new Piece(PieceType.KING, PieceColor.WHITE);
     }
