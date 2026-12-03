@@ -1,6 +1,7 @@
 package domain;
 
 import domain.piece.PieceColor;
+import java.util.Objects;
 
 public final class Player {
     private final String name;
@@ -8,7 +9,7 @@ public final class Player {
     private static final int MAX_NAME_LENGTH = 30;
 
     public Player(String name, PieceColor color) {
-        String trimmedName = name.trim();
+        String trimmedName = Objects.requireNonNull(name, "name must not be null").trim();
         if (trimmedName.isEmpty()) {
             throw new IllegalArgumentException("name must not be blank");
         }
