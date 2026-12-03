@@ -1,0 +1,43 @@
+@startuml
+title Resign or Agree to a Draw - Class Diagram
+
+package domain {
+    class Turn {
+        - board: Board
+        - selection: PieceSelection
+        - capturedPieces: CapturedPieces
+        - currentColor: PieceColor
+        - result: GameResult
+        + Turn(board: Board, selection: PieceSelection)
+        + click(position: Position): void
+        + getCurrentColor(): PieceColor
+        + getCapturedBy(capturer: PieceColor): List<Piece>
+        + resign(): void
+        + agreeToDraw(): void
+        + getResult(): Optional<GameResult>
+    }
+
+    class GameResult {
+        - winner: PieceColor
+        - reason: EndReason
+        + {static} win(winner: PieceColor, reason: EndReason): GameResult
+        + {static} draw(reason: EndReason): GameResult
+        + getWinner(): Optional<PieceColor>
+        + getReason(): EndReason
+    }
+
+    enum EndReason {
+        RESIGNATION
+        AGREEMENT
+    }
+
+    enum PieceColor {
+        WHITE
+        BLACK
+    }
+}
+
+Turn --> "0..1" GameResult
+GameResult --> EndReason
+GameResult --> "0..1" PieceColor
+@enduml

@@ -74,3 +74,19 @@ This design implements issue #27. The class diagram source is [capture-piece.pum
 2. `Board` is the last guard against a move onto its own color, so even a wrong highlight can't remove a player's own piece.
 3. A captured piece always belongs to the other player, so `CapturedPieces` only stores pieces and works out the capturer from their color.
 4. Showing the captured pieces on the game screen is UI wiring and will be done when the Swing views are merged.
+
+# Design: Resign or Agree to a Draw
+
+This design implements issue #28. The class diagram source is [resign-draw.puml](resign-draw.puml).
+
+| Class | Responsibility | Owner |
+|-------|----------------|-------|
+| `EndReason` (enum) | Why the game ended: `RESIGNATION` or `AGREEMENT`. Checkmate and stalemate can be added when those features are built. | Max |
+| `GameResult` | Immutable result of a finished game. `win(winner, reason)` and `draw(reason)` create it; `getWinner()` is empty for a draw. | Max |
+| `Turn` | New `resign()` ends the game with the opponent of the current player as the winner. New `agreeToDraw()` ends it as a draw. `getResult()` is empty while the game is still going. Both methods throw `IllegalStateException` once the game is over. | Max |
+
+## Design decisions
+1. `Turn` already knows whose turn it is, so it acts for the player whose turn it is. Nobody has to pass in a color, and a player can't resign for the opponent.
+2. Asking for confirmation and asking the opponent to accept the draw are dialogs, so they belong to the UI. The domain is only told about a confirmed resignation or an accepted draw. A cancelled resignation or a declined draw calls nothing, so the game simply continues with the same player to move.
+3. `getResult()` returns an `Optional<GameResult>`, following *Clean Code* Ch. 7. The UI disables both buttons when the result is present, and `Turn` still refuses a second ending in case a button is not disabled.
+4. Showing the result and blocking moves after the game ends belong to issue #29 (end the game and start a new one). When `Game` (Cindy) is built, it can map the winning color to the white or black `Player`.
