@@ -62,6 +62,10 @@ public class Turn {
         result = GameResult.win(opponent(), EndReason.RESIGNATION);
     }
 
+    public void agreeToDraw() {
+        result = GameResult.draw(EndReason.AGREEMENT);
+    }
+
     public Optional<GameResult> getResult() {
         return Optional.ofNullable(result);
     }
