@@ -21,7 +21,7 @@ public class Turn {
 
     public void click(Position position) {
         Objects.requireNonNull(position, "position must not be null");
-        if (result != null) {
+        if (isGameOver()) {
             return;
         }
         if (isHighlighted(position)) {
@@ -72,9 +72,13 @@ public class Turn {
     }
 
     private void requireGameNotOver() {
-        if (result != null) {
+        if (isGameOver()) {
             throw new IllegalStateException("game is already over");
         }
+    }
+
+    private boolean isGameOver() {
+        return result != null;
     }
 
     public Optional<GameResult> getResult() {
