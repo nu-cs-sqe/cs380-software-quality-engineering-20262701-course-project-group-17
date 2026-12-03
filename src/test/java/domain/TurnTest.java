@@ -263,6 +263,21 @@ public class TurnTest {
         assertEquals(List.of(), turn.getCapturedBy(PieceColor.BLACK));
     }
 
+    @Test
+    public void click_highlightedOwnPiece_throwsAndKeepsTurn() {
+        Position ownPawn = new Position(6, 3);
+        expectMoves(WHITE_PAWN, Set.of(ownPawn));
+        Turn turn = newTurn();
+        turn.click(WHITE_PAWN);
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> turn.click(ownPawn));
+
+        assertEquals("to must not hold a piece of the same color", exception.getMessage());
+        assertBoardIsStandard();
+        assertEquals(PieceColor.WHITE, turn.getCurrentColor());
+    }
+
     private void expectMoves(Position position, Set<Position> moves) {
         expect(legalMoves.from(board, position)).andStubReturn(moves);
     }
