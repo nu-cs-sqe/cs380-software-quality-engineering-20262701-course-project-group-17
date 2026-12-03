@@ -13,7 +13,7 @@ public final class Player {
         if (trimmedName.isEmpty()) {
             throw new IllegalArgumentException("name must not be blank");
         }
-        if (name.length() > MAX_NAME_LENGTH) {
+        if (trimmedName.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException("name must not exceed 30 characters");
         }
         this.name = trimmedName;
