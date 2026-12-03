@@ -73,4 +73,12 @@ public class PlayerTest {
 
         assertEquals("name must not be null", exception.getMessage());
     }
+
+    @Test
+    public void constructor_nullColor_throwsNullPointerException() {
+        NullPointerException exception =
+                assertThrows(NullPointerException.class, () -> new Player("Alice", null));
+
+        assertEquals("color must not be null", exception.getMessage());
+    }
 }
