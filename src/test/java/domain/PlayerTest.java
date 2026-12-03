@@ -34,4 +34,12 @@ public class PlayerTest {
 
         assertEquals("name must not exceed 30 characters", exception.getMessage());
     }
+
+    @Test
+    public void constructor_blackColor_storesBlackColor() {
+        Player player = new Player("Alice", BLACK);
+
+        assertEquals("Alice", player.getName());
+        assertEquals(BLACK, player.getColor());
+    }
 }
