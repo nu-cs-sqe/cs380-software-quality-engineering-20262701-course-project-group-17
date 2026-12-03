@@ -63,13 +63,16 @@ public class Turn {
 
     public void resign() {
         requireGameNotOver();
-        result = GameResult.win(opponent(), EndReason.RESIGNATION);
-        selection.clear();
+        endGame(GameResult.win(opponent(), EndReason.RESIGNATION));
     }
 
     public void agreeToDraw() {
         requireGameNotOver();
-        result = GameResult.draw(EndReason.AGREEMENT);
+        endGame(GameResult.draw(EndReason.AGREEMENT));
+    }
+
+    private void endGame(GameResult gameResult) {
+        result = gameResult;
         selection.clear();
     }
 
