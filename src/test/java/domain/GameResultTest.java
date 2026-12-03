@@ -44,4 +44,11 @@ public class GameResultTest {
 
         assertEquals("reason must not be null", exception.getMessage());
     }
+
+    @Test
+    public void draw_agreement_hasNoWinner() {
+        GameResult result = GameResult.draw(EndReason.AGREEMENT);
+
+        assertEquals(Optional.empty(), result.getWinner());
+    }
 }
