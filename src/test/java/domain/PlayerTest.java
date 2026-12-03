@@ -65,4 +65,12 @@ public class PlayerTest {
 
         assertEquals("name must not be blank", exception.getMessage());
     }
+
+    @Test
+    public void constructor_nullName_throwsNullPointerException() {
+        NullPointerException exception =
+                assertThrows(NullPointerException.class, () -> new Player(null, WHITE));
+
+        assertEquals("name must not be null", exception.getMessage());
+    }
 }
