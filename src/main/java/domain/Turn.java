@@ -66,6 +66,9 @@ public class Turn {
     }
 
     public void agreeToDraw() {
+        if (result != null) {
+            throw new IllegalStateException("game is already over");
+        }
         result = GameResult.draw(EndReason.AGREEMENT);
     }
 
