@@ -51,4 +51,11 @@ public class GameResultTest {
 
         assertEquals(Optional.empty(), result.getWinner());
     }
+
+    @Test
+    public void draw_agreement_hasAgreementReason() {
+        GameResult result = GameResult.draw(EndReason.AGREEMENT);
+
+        assertEquals(EndReason.AGREEMENT, result.getReason());
+    }
 }
