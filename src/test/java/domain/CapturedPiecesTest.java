@@ -27,4 +27,13 @@ public class CapturedPiecesTest {
 
         assertEquals("capturer must not be null", exception.getMessage());
     }
+
+    @Test
+    public void add_blackPiece_countsForWhite() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        capturedPieces.add(BLACK_PAWN);
+
+        assertEquals(List.of(BLACK_PAWN), capturedPieces.getCapturedBy(PieceColor.WHITE));
+    }
 }
