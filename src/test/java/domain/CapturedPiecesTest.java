@@ -56,4 +56,16 @@ public class CapturedPiecesTest {
         assertEquals(List.of(WHITE_QUEEN), capturedPieces.getCapturedBy(PieceColor.BLACK));
         assertEquals(List.of(), capturedPieces.getCapturedBy(PieceColor.WHITE));
     }
+
+    @Test
+    public void add_piecesOfBothColors_keepsCaptureOrder() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+        Piece blackKnight = new Piece(PieceType.KNIGHT, PieceColor.BLACK);
+
+        capturedPieces.add(BLACK_PAWN);
+        capturedPieces.add(WHITE_QUEEN);
+        capturedPieces.add(blackKnight);
+
+        assertEquals(List.of(BLACK_PAWN, blackKnight), capturedPieces.getCapturedBy(PieceColor.WHITE));
+    }
 }
