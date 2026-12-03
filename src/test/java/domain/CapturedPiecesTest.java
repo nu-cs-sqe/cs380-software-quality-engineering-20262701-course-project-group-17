@@ -88,4 +88,13 @@ public class CapturedPiecesTest {
 
         assertEquals("piece must not be null", exception.getMessage());
     }
+
+    @Test
+    public void getCapturedBy_returnedList_cannotBeChanged() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+        capturedPieces.add(BLACK_PAWN);
+        List<Piece> captured = capturedPieces.getCapturedBy(PieceColor.WHITE);
+
+        assertThrows(UnsupportedOperationException.class, () -> captured.add(WHITE_QUEEN));
+    }
 }
