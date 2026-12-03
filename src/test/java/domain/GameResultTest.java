@@ -58,4 +58,12 @@ public class GameResultTest {
 
         assertEquals(EndReason.AGREEMENT, result.getReason());
     }
+
+    @Test
+    public void draw_nullReason_throwsNullPointerException() {
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> GameResult.draw(null));
+
+        assertEquals("reason must not be null", exception.getMessage());
+    }
 }
