@@ -52,4 +52,13 @@ public class GameTest {
 
         assertEquals(name, game.getBlackPlayer().getName());
     }
+
+    @Test
+    public void constructor_paddedThirtyCharacterPlayer1Name_trimsBeforeValidation() {
+        String name = "A".repeat(30);
+
+        Game game = new Game(" " + name + " ", "Bob");
+
+        assertEquals(name, game.getWhitePlayer().getName());
+    }
 }
