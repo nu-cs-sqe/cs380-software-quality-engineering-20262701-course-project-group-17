@@ -6,6 +6,7 @@ import domain.piece.PieceType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -78,6 +79,30 @@ public class TurnEndGameTest {
         assertEquals(Optional.of(new Piece(PieceType.PAWN, PieceColor.WHITE)), board.getPiece(WHITE_PAWN));
         assertTrue(board.isEmpty(WHITE_PAWN_TARGET));
         assertEquals(PieceColor.WHITE, turn.getCurrentColor());
+    }
+
+    @Test
+    public void newTurn_afterFinishedGame_startsFresh() {
+        newTurn().resign();
+        Board newBoard = Board.createStandard();
+
+        Turn newGame = new Turn(newBoard, new PieceSelection(newBoard, legalMoves));
+
+        assertEquals(Optional.empty(), newGame.getResult());
+        assertEquals(PieceColor.WHITE, newGame.getCurrentColor());
+        assertEquals(List.of(), newGame.getCapturedBy(PieceColor.WHITE));
+        assertEquals(List.of(), newGame.getCapturedBy(PieceColor.BLACK));
+        assertBoardIsStandard(newBoard);
+    }
+
+    private void assertBoardIsStandard(Board actual) {
+        Board standard = Board.createStandard();
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                Position position = new Position(row, col);
+                assertEquals(standard.getPiece(position), actual.getPiece(position));
+            }
+        }
     }
 
     private void assertNothingSelected() {
