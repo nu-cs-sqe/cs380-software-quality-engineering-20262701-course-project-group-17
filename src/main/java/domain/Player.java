@@ -11,7 +11,7 @@ public final class Player {
         if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException("name must not exceed 30 characters");
         }
-        this.name = name;
+        this.name = name.trim();
         this.color = color;
     }
 
