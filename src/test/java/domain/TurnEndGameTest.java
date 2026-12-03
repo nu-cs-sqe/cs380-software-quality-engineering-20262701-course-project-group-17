@@ -54,6 +54,16 @@ public class TurnEndGameTest {
         assertNothingSelected();
     }
 
+    @Test
+    public void agreeToDraw_withSelectedPiece_clearsSelection() {
+        Turn turn = newTurn();
+        turn.click(WHITE_PAWN);
+
+        turn.agreeToDraw();
+
+        assertNothingSelected();
+    }
+
     private void assertNothingSelected() {
         assertEquals(Optional.empty(), selection.getSelected());
         assertEquals(Set.of(), selection.getHighlights());
