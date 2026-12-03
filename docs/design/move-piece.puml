@@ -19,7 +19,7 @@ package domain {
     }
 
     class Board {
-        + movePiece(from: Position, to: Position): void
+        + movePiece(from: Position, to: Position): Optional<Piece>
     }
 
     class Position

@@ -58,3 +58,19 @@ This design implements issue #26. The class diagram source is [move-piece.puml](
 1. A move is only allowed onto a highlighted square, so `Turn` never checks movement rules itself. The rules stay behind `LegalMoves`.
 2. `Turn` is the one place that changes the current color. When `Game` (Cindy) is built, it can keep a `Turn` and map `getCurrentColor()` to the white or black `Player`.
 3. Showing the new turn on the game screen is UI wiring and will be done when the Swing views are merged.
+
+# Design: Capture a Piece
+
+This design implements issue #27. The class diagram source is [capture-piece.puml](capture-piece.puml).
+
+| Class | Responsibility | Owner |
+|-------|----------------|-------|
+| `Board` | `movePiece(from, to)` now returns the captured piece as an `Optional<Piece>` and rejects a move onto a piece of the same color. | Max |
+| `CapturedPieces` | Remembers every captured piece. `getCapturedBy(PieceColor)` returns the pieces that player has taken, in capture order, as an unmodifiable list. | Max |
+| `Turn` | Adds each captured piece to its `CapturedPieces`, and exposes `getCapturedBy(PieceColor)` for the game screen. | Max |
+
+## Design decisions
+1. A capture is just a move onto an opponent's piece, so it goes through the same highlighted-square click as #26 and passes the turn the same way. Which captures are legal stays behind `LegalMoves`.
+2. `Board` is the last guard against a move onto its own color, so even a wrong highlight can't remove a player's own piece.
+3. A captured piece always belongs to the other player, so `CapturedPieces` only stores pieces and works out the capturer from their color.
+4. Showing the captured pieces on the game screen is UI wiring and will be done when the Swing views are merged.
