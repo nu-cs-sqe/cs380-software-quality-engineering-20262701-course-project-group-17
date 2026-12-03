@@ -78,4 +78,14 @@ public class CapturedPiecesTest {
 
         assertEquals(2, capturedPieces.getCapturedBy(PieceColor.WHITE).size());
     }
+
+    @Test
+    public void add_nullPiece_throwsNullPointerException() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> capturedPieces.add(null));
+
+        assertEquals("piece must not be null", exception.getMessage());
+    }
 }
