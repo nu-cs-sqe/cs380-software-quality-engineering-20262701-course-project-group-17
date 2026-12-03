@@ -1,9 +1,11 @@
 package domain;
 
 import org.junit.jupiter.api.Test;
+import domain.piece.Piece;
 
 import static domain.piece.PieceColor.*;
 import static org.junit.jupiter.api.Assertions.*;
+import static domain.piece.PieceType.KING;
 
 public class GameTest {
 
@@ -174,6 +176,22 @@ public class GameTest {
 
         assertSame(board, game.getBoard());
         assertBoardsEqual(Board.createStandard(), board);
+    }
+
+    @Test
+    public void constructor_twoGames_createsIndependentState() {
+        Game first = new Game("Alice", "Bob");
+        Game second = new Game("Alice", "Bob");
+        Position middle = new Position(4, 4);
+
+        assertNotSame(first.getBoard(), second.getBoard());
+        assertNotSame(first.getWhitePlayer(), second.getWhitePlayer());
+        assertNotSame(first.getBlackPlayer(), second.getBlackPlayer());
+
+        first.getBoard().placePiece(middle, new Piece(KING, WHITE));
+
+        assertFalse(first.getBoard().isEmpty(middle));
+        assertTrue(second.getBoard().isEmpty(middle));
     }
 
 
