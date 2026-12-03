@@ -124,4 +124,13 @@ public class GameTest {
 
         assertEquals("name must not be blank", exception.getMessage());
     }
+
+    @Test
+    public void constructor_nullPlayer1Name_throwsNullPointerException() {
+        NullPointerException exception = assertThrows(
+                NullPointerException.class,
+                () -> new Game(null, "Bob"));
+
+        assertEquals("name must not be null", exception.getMessage());
+    }
 }
