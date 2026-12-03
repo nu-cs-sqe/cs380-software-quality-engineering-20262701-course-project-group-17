@@ -53,11 +53,13 @@ public class Board {
         grid[position.getRow()][position.getCol()] = piece;
     }
 
-    public void movePiece(Position from, Position to) {
+    public Optional<Piece> movePiece(Position from, Position to) {
         requireDifferentPositions(from, to);
         Piece piece = getPiece(from).orElseThrow(() -> new IllegalArgumentException("from must hold a piece"));
+        Optional<Piece> captured = getPiece(to);
         placePiece(to, piece);
         removePiece(from);
+        return captured;
     }
 
     private static void requireDifferentPositions(Position from, Position to) {
