@@ -70,6 +70,7 @@ public class Turn {
     public void agreeToDraw() {
         requireGameNotOver();
         result = GameResult.draw(EndReason.AGREEMENT);
+        selection.clear();
     }
 
     private void requireGameNotOver() {
