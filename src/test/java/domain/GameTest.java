@@ -156,4 +156,25 @@ public class GameTest {
         assertEquals("Alex", blackPlayer.getName());
         assertEquals(BLACK, blackPlayer.getColor());
     }
+
+    private static void assertBoardsEqual(Board expected, Board actual) {
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                Position position = new Position(row, col);
+                assertEquals(expected.getPiece(position), actual.getPiece(position));
+            }
+        }
+    }
+
+    @Test
+    public void getBoard_newGame_returnsStandardBoard() {
+        Game game = new Game("Alice", "Bob");
+
+        Board board = game.getBoard();
+
+        assertSame(board, game.getBoard());
+        assertBoardsEqual(Board.createStandard(), board);
+    }
+
+
 }
