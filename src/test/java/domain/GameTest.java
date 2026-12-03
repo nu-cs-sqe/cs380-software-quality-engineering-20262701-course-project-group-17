@@ -43,4 +43,13 @@ public class GameTest {
 
         assertEquals(name, game.getWhitePlayer().getName());
     }
+
+    @Test
+    public void constructor_thirtyCharacterPlayer2Name_storesName() {
+        String name = "B".repeat(30);
+
+        Game game = new Game("Alice", name);
+
+        assertEquals(name, game.getBlackPlayer().getName());
+    }
 }
