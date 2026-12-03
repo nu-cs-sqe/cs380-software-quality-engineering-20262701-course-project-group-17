@@ -59,6 +59,9 @@ public class Turn {
     }
 
     public void resign() {
+        if (result != null) {
+            throw new IllegalStateException("game is already over");
+        }
         result = GameResult.win(opponent(), EndReason.RESIGNATION);
     }
 
