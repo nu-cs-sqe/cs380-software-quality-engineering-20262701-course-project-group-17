@@ -57,6 +57,9 @@ public class Board {
         requireDifferentPositions(from, to);
         Piece piece = getPiece(from).orElseThrow(() -> new IllegalArgumentException("from must hold a piece"));
         Optional<Piece> captured = getPiece(to);
+        if (captured.filter(piece::isSameColorAs).isPresent()) {
+            throw new IllegalArgumentException("to must not hold a piece of the same color");
+        }
         placePiece(to, piece);
         removePiece(from);
         return captured;
