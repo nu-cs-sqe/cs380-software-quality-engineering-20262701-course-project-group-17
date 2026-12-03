@@ -106,4 +106,13 @@ public class GameTest {
 
         assertEquals("name must not be blank", exception.getMessage());
     }
+
+    @Test
+    public void constructor_whitespaceOnlyPlayer1Name_throwsIllegalArgumentException() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> new Game(" \t\n ", "Bob"));
+
+        assertEquals("name must not be blank", exception.getMessage());
+    }
 }
