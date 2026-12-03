@@ -278,6 +278,16 @@ public class TurnTest {
         assertEquals(PieceColor.WHITE, turn.getCurrentColor());
     }
 
+    @Test
+    public void getCapturedBy_nullCapturer_throwsNullPointerException() {
+        Turn turn = newTurn();
+
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> turn.getCapturedBy(null));
+
+        assertEquals("capturer must not be null", exception.getMessage());
+    }
+
     private void expectMoves(Position position, Set<Position> moves) {
         expect(legalMoves.from(board, position)).andStubReturn(moves);
     }
