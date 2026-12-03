@@ -11,6 +11,49 @@ import static org.easymock.EasyMock.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TurnResignDrawTest {
+    private static final Position WHITE_PAWN = new Position(6, 4);
+    private static final Position WHITE_PAWN_TARGET = new Position(4, 4);
+
+    private Board board;
+    private LegalMoves legalMoves;
+    private PieceSelection selection;
+
+    @BeforeEach
+    public void setUp() {
+        board = Board.createStandard();
+        legalMoves = createMock(LegalMoves.class);
+        selection = new PieceSelection(board, legalMoves);
+    }
+
+    @Test
+    public void getResult_newTurn_isEmpty() {
+        Turn turn = newTurn();
+
+        assertEquals(Optional.empty(), turn.getResult());
+    }
+
+    @Test
+    public void resign_white_blackWins() {
+        Turn turn = newTurn();
+
+        turn.resign();
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(Optional.of(PieceColor.BLACK), result.getWinner());
+        assertEquals(EndReason.RESIGNATION, result.getReason());
+    }
+
+    @Test
+    public void resign_black_whiteWins() {
+        Turn turn = newTurn();
+        playWhitePawnMove(turn);
+
+        turn.resign();
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(Optional.of(PieceColor.WHITE), result.getWinner());
+        assertEquals(EndReason.RESIGNATION, result.getReason());
+    }
 
     @Test
     public void agreeToDraw_newTurn_endsInDraw() {
@@ -75,6 +118,15 @@ public class TurnResignDrawTest {
         turn.resign();
 
         assertEquals(PieceColor.WHITE, turn.getCurrentColor());
+        assertBoardIsStandard();
+    }
+
+    private void playWhitePawnMove(Turn turn) {
+        turn.click(WHITE_PAWN);
+        turn.click(WHITE_PAWN_TARGET);
+    }
+
+    private void assertBoardIsStandard() {
         Board standard = Board.createStandard();
         for (int row = 0; row < Position.BOARD_SIZE; row++) {
             for (int col = 0; col < Position.BOARD_SIZE; col++) {
@@ -82,56 +134,6 @@ public class TurnResignDrawTest {
                 assertEquals(standard.getPiece(position), board.getPiece(position));
             }
         }
-    }
-
-    private static final Position WHITE_PAWN = new Position(6, 4);
-    private static final Position WHITE_PAWN_TARGET = new Position(4, 4);
-
-
-    @Test
-    public void resign_white_blackWins() {
-        Turn turn = newTurn();
-
-        turn.resign();
-
-        GameResult result = turn.getResult().orElseThrow();
-        assertEquals(Optional.of(PieceColor.BLACK), result.getWinner());
-        assertEquals(EndReason.RESIGNATION, result.getReason());
-    }
-
-    @Test
-    public void resign_black_whiteWins() {
-        Turn turn = newTurn();
-        playWhitePawnMove(turn);
-
-        turn.resign();
-
-        GameResult result = turn.getResult().orElseThrow();
-        assertEquals(Optional.of(PieceColor.WHITE), result.getWinner());
-        assertEquals(EndReason.RESIGNATION, result.getReason());
-    }
-
-    private Board board;
-    private LegalMoves legalMoves;
-    private PieceSelection selection;
-
-    @BeforeEach
-    public void setUp() {
-        board = Board.createStandard();
-        legalMoves = createMock(LegalMoves.class);
-        selection = new PieceSelection(board, legalMoves);
-    }
-
-    @Test
-    public void getResult_newTurn_isEmpty() {
-        Turn turn = newTurn();
-
-        assertEquals(Optional.empty(), turn.getResult());
-    }
-
-    private void playWhitePawnMove(Turn turn) {
-        turn.click(WHITE_PAWN);
-        turn.click(WHITE_PAWN_TARGET);
     }
 
     private Turn newTurn() {
