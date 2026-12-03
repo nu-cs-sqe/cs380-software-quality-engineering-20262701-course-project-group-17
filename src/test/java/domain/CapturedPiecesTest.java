@@ -36,4 +36,13 @@ public class CapturedPiecesTest {
 
         assertEquals(List.of(BLACK_PAWN), capturedPieces.getCapturedBy(PieceColor.WHITE));
     }
+
+    @Test
+    public void add_blackPiece_notCountedForBlack() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        capturedPieces.add(BLACK_PAWN);
+
+        assertEquals(List.of(), capturedPieces.getCapturedBy(PieceColor.BLACK));
+    }
 }
