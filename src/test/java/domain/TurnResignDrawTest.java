@@ -35,6 +35,17 @@ public class TurnResignDrawTest {
         assertEquals(EndReason.AGREEMENT, result.getReason());
     }
 
+    @Test
+    public void resign_gameOver_throwsIllegalStateException() {
+        Turn turn = newTurn();
+        turn.resign();
+
+        IllegalStateException exception = assertThrows(IllegalStateException.class, turn::resign);
+
+        assertEquals("game is already over", exception.getMessage());
+        assertEquals(Optional.of(PieceColor.BLACK), turn.getResult().orElseThrow().getWinner());
+    }
+
     private static final Position WHITE_PAWN = new Position(6, 4);
     private static final Position WHITE_PAWN_TARGET = new Position(4, 4);
 
