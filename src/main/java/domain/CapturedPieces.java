@@ -12,7 +12,7 @@ public class CapturedPieces {
     private final List<Piece> pieces = new ArrayList<>();
 
     public void add(Piece piece) {
-        pieces.add(piece);
+        pieces.add(Objects.requireNonNull(piece, "piece must not be null"));
     }
 
     public List<Piece> getCapturedBy(PieceColor capturer) {
