@@ -36,4 +36,12 @@ public class GameResultTest {
 
         assertEquals("winner must not be null", exception.getMessage());
     }
+
+    @Test
+    public void win_nullReason_throwsNullPointerException() {
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> GameResult.win(PieceColor.WHITE, null));
+
+        assertEquals("reason must not be null", exception.getMessage());
+    }
 }
