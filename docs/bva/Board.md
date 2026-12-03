@@ -68,6 +68,8 @@ All tests are in `src/test/java/domain/BoardTest.java`.
 | TC24 | call `createStandard()` twice; place a white king on (4,4) of the first board | (4,4) on the second board is still empty | `createStandard_calledTwice_returnsIndependentBoards` | ✅ |
 
 ### Method under test: `movePiece(Position from, Position to)`
+These tests are in `src/test/java/domain/BoardMovePieceTest.java`, which keeps `BoardTest.java` under the 400-line limit.
+
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC25 | (3,4) holds a white king; move (3,4) to (3,5) | (3,5) holds the white king and (3,4) is empty | `movePiece_toNeighbour_movesPieceAndEmptiesFrom` | ✅ |
