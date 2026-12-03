@@ -11,6 +11,18 @@ import static org.easymock.EasyMock.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TurnResignDrawTest {
+
+    @Test
+    public void agreeToDraw_newTurn_endsInDraw() {
+        Turn turn = newTurn();
+
+        turn.agreeToDraw();
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(Optional.empty(), result.getWinner());
+        assertEquals(EndReason.AGREEMENT, result.getReason());
+    }
+
     private static final Position WHITE_PAWN = new Position(6, 4);
     private static final Position WHITE_PAWN_TARGET = new Position(4, 4);
 
