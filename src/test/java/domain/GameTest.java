@@ -1,0 +1,23 @@
+package domain;
+
+import org.junit.jupiter.api.Test;
+
+import static domain.piece.PieceColor.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class GameTest {
+
+    @Test
+    public void constructor_distinctValidNames_assignsColorsAndWhiteStarts() {
+        Game game = new Game("Alice", "Bob");
+
+        Player whitePlayer = game.getWhitePlayer();
+        Player blackPlayer = game.getBlackPlayer();
+
+        assertEquals("Alice", whitePlayer.getName());
+        assertEquals(WHITE, whitePlayer.getColor());
+        assertEquals("Bob", blackPlayer.getName());
+        assertEquals(BLACK, blackPlayer.getColor());
+        assertSame(whitePlayer, game.getCurrentPlayer());
+    }
+}
