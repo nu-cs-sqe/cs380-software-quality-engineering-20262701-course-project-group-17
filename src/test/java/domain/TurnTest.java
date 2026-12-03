@@ -17,6 +17,8 @@ public class TurnTest {
     private static final Set<Position> WHITE_PAWN_MOVES = Set.of(new Position(5, 4), WHITE_PAWN_TARGET);
     private static final Position BLACK_PAWN = new Position(1, 4);
     private static final Position BLACK_PAWN_TARGET = new Position(3, 4);
+    private static final Position BLACK_D_PAWN = new Position(1, 3);
+    private static final Position CAPTURE_SQUARE = new Position(3, 3);
 
     private Board board;
     private LegalMoves legalMoves;
@@ -191,8 +193,33 @@ public class TurnTest {
         assertEquals(List.of(), turn.getCapturedBy(PieceColor.BLACK));
     }
 
+    @Test
+    public void click_highlightedOpponentPiece_capturesIt() {
+        expectCaptureMoves();
+        Turn turn = newTurn();
+
+        playWhitePawnCapture(turn);
+
+        assertEquals(Optional.of(new Piece(PieceType.PAWN, PieceColor.WHITE)), board.getPiece(CAPTURE_SQUARE));
+        assertTrue(board.isEmpty(WHITE_PAWN_TARGET));
+    }
+
     private void expectMoves(Position position, Set<Position> moves) {
         expect(legalMoves.from(board, position)).andStubReturn(moves);
+    }
+
+    private void expectCaptureMoves() {
+        expectMoves(WHITE_PAWN, WHITE_PAWN_MOVES);
+        expectMoves(BLACK_D_PAWN, Set.of(new Position(2, 3), CAPTURE_SQUARE));
+        expectMoves(WHITE_PAWN_TARGET, Set.of(new Position(3, 4), CAPTURE_SQUARE));
+    }
+
+    private void playWhitePawnCapture(Turn turn) {
+        playWhitePawnMove(turn);
+        turn.click(BLACK_D_PAWN);
+        turn.click(CAPTURE_SQUARE);
+        turn.click(WHITE_PAWN_TARGET);
+        turn.click(CAPTURE_SQUARE);
     }
 
     private void playWhitePawnMove(Turn turn) {
