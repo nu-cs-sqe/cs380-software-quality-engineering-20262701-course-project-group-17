@@ -39,7 +39,11 @@ public class Turn {
     }
 
     private void passTurn() {
-        currentColor = isWhiteTurn() ? PieceColor.BLACK : PieceColor.WHITE;
+        currentColor = opponent();
+    }
+
+    private PieceColor opponent() {
+        return isWhiteTurn() ? PieceColor.BLACK : PieceColor.WHITE;
     }
 
     private boolean isWhiteTurn() {
@@ -55,7 +59,7 @@ public class Turn {
     }
 
     public void resign() {
-        result = GameResult.win(isWhiteTurn() ? PieceColor.BLACK : PieceColor.WHITE, EndReason.RESIGNATION);
+        result = GameResult.win(opponent(), EndReason.RESIGNATION);
     }
 
     public Optional<GameResult> getResult() {
