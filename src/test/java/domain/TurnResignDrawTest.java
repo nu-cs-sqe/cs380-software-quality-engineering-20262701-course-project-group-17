@@ -5,11 +5,15 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
+import java.util.Set;
 
 import static org.easymock.EasyMock.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TurnResignDrawTest {
+    private static final Position WHITE_PAWN = new Position(6, 4);
+    private static final Position WHITE_PAWN_TARGET = new Position(4, 4);
+
 
     @Test
     public void resign_white_blackWins() {
@@ -19,6 +23,18 @@ public class TurnResignDrawTest {
 
         GameResult result = turn.getResult().orElseThrow();
         assertEquals(Optional.of(PieceColor.BLACK), result.getWinner());
+        assertEquals(EndReason.RESIGNATION, result.getReason());
+    }
+
+    @Test
+    public void resign_black_whiteWins() {
+        Turn turn = newTurn();
+        playWhitePawnMove(turn);
+
+        turn.resign();
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(Optional.of(PieceColor.WHITE), result.getWinner());
         assertEquals(EndReason.RESIGNATION, result.getReason());
     }
 
@@ -40,7 +56,13 @@ public class TurnResignDrawTest {
         assertEquals(Optional.empty(), turn.getResult());
     }
 
+    private void playWhitePawnMove(Turn turn) {
+        turn.click(WHITE_PAWN);
+        turn.click(WHITE_PAWN_TARGET);
+    }
+
     private Turn newTurn() {
+        expect(legalMoves.from(board, WHITE_PAWN)).andStubReturn(Set.of(WHITE_PAWN_TARGET));
         replay(legalMoves);
         return new Turn(board, selection);
     }
