@@ -1,5 +1,8 @@
 package domain;
 
+import domain.piece.Piece;
+import domain.piece.PieceColor;
+import domain.piece.PieceType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -62,6 +65,19 @@ public class TurnEndGameTest {
         turn.agreeToDraw();
 
         assertNothingSelected();
+    }
+
+    @Test
+    public void click_highlightedSquareAfterDraw_movesNothing() {
+        Turn turn = newTurn();
+        turn.click(WHITE_PAWN);
+        turn.agreeToDraw();
+
+        turn.click(WHITE_PAWN_TARGET);
+
+        assertEquals(Optional.of(new Piece(PieceType.PAWN, PieceColor.WHITE)), board.getPiece(WHITE_PAWN));
+        assertTrue(board.isEmpty(WHITE_PAWN_TARGET));
+        assertEquals(PieceColor.WHITE, turn.getCurrentColor());
     }
 
     private void assertNothingSelected() {
