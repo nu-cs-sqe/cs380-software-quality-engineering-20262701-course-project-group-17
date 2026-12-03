@@ -6,16 +6,22 @@ import java.util.Optional;
 
 public final class GameResult {
     private final PieceColor winner;
+    private final EndReason reason;
 
-    private GameResult(PieceColor winner) {
+    private GameResult(PieceColor winner, EndReason reason) {
         this.winner = winner;
+        this.reason = reason;
     }
 
     public static GameResult win(PieceColor winner, EndReason reason) {
-        return new GameResult(winner);
+        return new GameResult(winner, reason);
     }
 
     public Optional<PieceColor> getWinner() {
         return Optional.of(winner);
+    }
+
+    public EndReason getReason() {
+        return reason;
     }
 }
