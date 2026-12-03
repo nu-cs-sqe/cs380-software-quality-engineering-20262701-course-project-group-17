@@ -1,5 +1,6 @@
 package domain;
 
+import domain.piece.PieceColor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -9,6 +10,18 @@ import static org.easymock.EasyMock.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TurnResignDrawTest {
+
+    @Test
+    public void resign_white_blackWins() {
+        Turn turn = newTurn();
+
+        turn.resign();
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(Optional.of(PieceColor.BLACK), result.getWinner());
+        assertEquals(EndReason.RESIGNATION, result.getReason());
+    }
+
     private Board board;
     private LegalMoves legalMoves;
     private PieceSelection selection;
