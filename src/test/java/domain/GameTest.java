@@ -20,4 +20,11 @@ public class GameTest {
         assertEquals(BLACK, blackPlayer.getColor());
         assertSame(whitePlayer, game.getCurrentPlayer());
     }
+
+    @Test
+    public void constructor_singleCharacterPlayer1Name_storesName() {
+        Game game = new Game("A", "Bob");
+
+        assertEquals("A", game.getWhitePlayer().getName());
+    }
 }
