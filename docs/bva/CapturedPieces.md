@@ -19,17 +19,17 @@ All tests are in `src/test/java/domain/CapturedPiecesTest.java`.
 ### Methods under test: `CapturedPieces()`, `getCapturedBy(PieceColor capturer)`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC1 | nothing added | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `getCapturedBy_nothingAdded_isEmpty` | ❌ |
-| TC2 | nothing added; `getCapturedBy(null)` | `NullPointerException`: "capturer must not be null" | `getCapturedBy_nullCapturer_throwsNullPointerException` | ❌ |
-| TC3 | a black pawn added; add a white queen to the returned list | `UnsupportedOperationException` | `getCapturedBy_returnedList_cannotBeChanged` | ❌ |
-| TC4 | take `getCapturedBy(WHITE)`, then add a black pawn | the list taken earlier is still empty | `getCapturedBy_listTakenEarlier_doesNotChange` | ❌ |
+| TC1 | nothing added | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `getCapturedBy_nothingAdded_isEmpty` | ✅ |
+| TC2 | nothing added; `getCapturedBy(null)` | `NullPointerException`: "capturer must not be null" | `getCapturedBy_nullCapturer_throwsNullPointerException` | ✅ |
+| TC3 | a black pawn added; add a white queen to the returned list | `UnsupportedOperationException` | `getCapturedBy_returnedList_cannotBeChanged` | ✅ |
+| TC4 | take `getCapturedBy(WHITE)`, then add a black pawn | the list taken earlier is still empty | `getCapturedBy_listTakenEarlier_doesNotChange` | ✅ |
 
 ### Method under test: `add(Piece piece)`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC5 | add a black pawn | `getCapturedBy(WHITE)` is [black pawn] | `add_blackPiece_countsForWhite` | ❌ |
-| TC6 | add a black pawn | `getCapturedBy(BLACK)` is empty | `add_blackPiece_notCountedForBlack` | ❌ |
-| TC7 | add a white queen | `getCapturedBy(BLACK)` is [white queen] and `getCapturedBy(WHITE)` is empty | `add_whitePiece_countsForBlack` | ❌ |
-| TC8 | add a black pawn, a white queen, then a black knight | `getCapturedBy(WHITE)` is [black pawn, black knight], in capture order | `add_piecesOfBothColors_keepsCaptureOrder` | ❌ |
-| TC9 | add two equal black pawns | `getCapturedBy(WHITE)` has 2 pieces | `add_twoEqualPieces_keepsBoth` | ❌ |
-| TC10 | `add(null)` | `NullPointerException`: "piece must not be null" | `add_nullPiece_throwsNullPointerException` | ❌ |
+| TC5 | add a black pawn | `getCapturedBy(WHITE)` is [black pawn] | `add_blackPiece_countsForWhite` | ✅ |
+| TC6 | add a black pawn | `getCapturedBy(BLACK)` is empty | `add_blackPiece_notCountedForBlack` | ✅ |
+| TC7 | add a white queen | `getCapturedBy(BLACK)` is [white queen] and `getCapturedBy(WHITE)` is empty | `add_whitePiece_countsForBlack` | ✅ |
+| TC8 | add a black pawn, a white queen, then a black knight | `getCapturedBy(WHITE)` is [black pawn, black knight], in capture order | `add_piecesOfBothColors_keepsCaptureOrder` | ✅ |
+| TC9 | add two equal black pawns | `getCapturedBy(WHITE)` has 2 pieces | `add_twoEqualPieces_keepsBoth` | ✅ |
+| TC10 | `add(null)` | `NullPointerException`: "piece must not be null" | `add_nullPiece_throwsNullPointerException` | ✅ |

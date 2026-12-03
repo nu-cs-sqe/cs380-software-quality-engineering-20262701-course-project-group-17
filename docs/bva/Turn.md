@@ -51,14 +51,14 @@ The capture tests play 1. e4 d5 2. exd5 from the standard board: white moves (6,
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC15 | 1. e4 d5; white clicks the highlighted (3,3) holding the black pawn | (3,3) holds the white pawn and (4,4) is empty | `click_highlightedOpponentPiece_capturesIt` | ❌ |
-| TC16 | 1. e4 d5 2. exd5 | `getCapturedBy(WHITE)` is [black pawn] and `getCapturedBy(BLACK)` is empty | `click_capture_recordsCapturedPiece` | ❌ |
-| TC17 | 1. e4 d5 2. exd5 | the board holds 31 pieces, one fewer than the 32 before the capture | `click_capture_leavesOneFewerPiece` | ❌ |
-| TC18 | 1. e4 d5 2. exd5 | `getCurrentColor()` is `BLACK` | `click_capture_switchesTurn` | ❌ |
-| TC19 | 1. e4 d5 2. exd5; the black queen on (0,3) is highlighted {(3,3)} and clicks (3,3) | (3,3) holds the black queen, `getCapturedBy(BLACK)` is [white pawn], `getCapturedBy(WHITE)` is still [black pawn] and `getCurrentColor()` is `WHITE` | `click_blackRecaptures_recordsWhitePiece` | ❌ |
-| TC20 | new turn | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `getCapturedBy_newTurn_isEmpty` | ❌ |
-| TC21 | white moved (6,4) to the empty (4,4) | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `click_moveToEmptySquare_capturesNothing` | ❌ |
-| TC22 | (6,4) is selected and the mock wrongly highlights {(6,3)}, which holds a white pawn; click (6,3) | `IllegalArgumentException`: "to must not hold a piece of the same color"; both white pawns stay and `getCurrentColor()` is `WHITE` | `click_highlightedOwnPiece_throwsAndKeepsTurn` | ❌ |
-| TC23 | new turn; `getCapturedBy(null)` | `NullPointerException`: "capturer must not be null" | `getCapturedBy_nullCapturer_throwsNullPointerException` | ❌ |
+| TC15 | 1. e4 d5; white clicks the highlighted (3,3) holding the black pawn | (3,3) holds the white pawn and (4,4) is empty | `click_highlightedOpponentPiece_capturesIt` | ✅ |
+| TC16 | 1. e4 d5 2. exd5 | `getCapturedBy(WHITE)` is [black pawn] and `getCapturedBy(BLACK)` is empty | `click_capture_recordsCapturedPiece` | ✅ |
+| TC17 | 1. e4 d5 2. exd5 | the board holds 31 pieces, one fewer than the 32 before the capture | `click_capture_leavesOneFewerPiece` | ✅ |
+| TC18 | 1. e4 d5 2. exd5 | `getCurrentColor()` is `BLACK` | `click_capture_switchesTurn` | ✅ |
+| TC19 | 1. e4 d5 2. exd5; the black queen on (0,3) is highlighted {(3,3)} and clicks (3,3) | (3,3) holds the black queen, `getCapturedBy(BLACK)` is [white pawn], `getCapturedBy(WHITE)` is still [black pawn] and `getCurrentColor()` is `WHITE` | `click_blackRecaptures_recordsWhitePiece` | ✅ |
+| TC20 | new turn | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `getCapturedBy_newTurn_isEmpty` | ✅ |
+| TC21 | white moved (6,4) to the empty (4,4) | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `click_moveToEmptySquare_capturesNothing` | ✅ |
+| TC22 | (6,4) is selected and the mock wrongly highlights {(6,3)}, which holds a white pawn; click (6,3) | `IllegalArgumentException`: "to must not hold a piece of the same color"; both white pawns stay and `getCurrentColor()` is `WHITE` | `click_highlightedOwnPiece_throwsAndKeepsTurn` | ✅ |
+| TC23 | new turn; `getCapturedBy(null)` | `NullPointerException`: "capturer must not be null" | `getCapturedBy_nullCapturer_throwsNullPointerException` | ✅ |
 
 TC15 to TC19 cover the acceptance criteria that a capture removes the opponent's piece, leaves one fewer piece on the board, counts as the player's move and is recorded for that player. TC22 covers "a piece can never move onto a square holding a piece of its own color", even if `LegalMoves` highlights one by mistake.

@@ -78,10 +78,10 @@ These tests are in `src/test/java/domain/BoardMovePieceTest.java`, which keeps `
 | TC28 | (3,4) holds a white king; move (3,4) to (3,4) | `IllegalArgumentException`: "from and to must be different"; (3,4) still holds the white king | `movePiece_sameFromAndTo_throwsIllegalArgumentException` | ✅ |
 | TC29 | empty board; `movePiece(null, (3,5))` | `NullPointerException`: "from must not be null" | `movePiece_nullFrom_throwsNullPointerException` | ✅ |
 | TC30 | (3,4) holds a white king; `movePiece((3,4), null)` | `NullPointerException`: "to must not be null" | `movePiece_nullTo_throwsNullPointerException` | ✅ |
-| TC31 | (3,4) holds a white king and (3,5) a black queen; move (3,4) to (3,5) | (3,5) holds the white king, (3,4) is empty and the result is `Optional.of(black queen)` | `movePiece_ontoOpponentPiece_capturesIt` | ❌ |
-| TC32 | (3,4) holds a white king; move (3,4) to the empty (3,5) | the result is `Optional.empty()` | `movePiece_toEmptySquare_capturesNothing` | ❌ |
-| TC33 | (3,4) holds a white king and (3,5) a white queen; move (3,4) to (3,5) | `IllegalArgumentException`: "to must not hold a piece of the same color"; (3,4) still holds the white king and (3,5) the white queen | `movePiece_ontoWhitePiece_throwsIllegalArgumentException` | ❌ |
-| TC34 | (0,0) holds a black rook and (0,1) a black knight; move (0,0) to (0,1) | `IllegalArgumentException`: "to must not hold a piece of the same color"; both pieces stay | `movePiece_ontoBlackPiece_throwsIllegalArgumentException` | ❌ |
-| TC35 | (0,0) holds a black rook and (7,7) a white rook; move (0,0) to (7,7) | (7,7) holds the black rook, (0,0) is empty and the result is `Optional.of(white rook)` | `movePiece_blackCapturesInCorner_capturesWhitePiece` | ❌ |
+| TC31 | (3,4) holds a white king and (3,5) a black queen; move (3,4) to (3,5) | (3,5) holds the white king, (3,4) is empty and the result is `Optional.of(black queen)` | `movePiece_ontoOpponentPiece_capturesIt` | ✅ |
+| TC32 | (3,4) holds a white king; move (3,4) to the empty (3,5) | the result is `Optional.empty()` | `movePiece_toEmptySquare_capturesNothing` | ✅ |
+| TC33 | (3,4) holds a white king and (3,5) a white queen; move (3,4) to (3,5) | `IllegalArgumentException`: "to must not hold a piece of the same color"; (3,4) still holds the white king and (3,5) the white queen | `movePiece_ontoWhitePiece_throwsIllegalArgumentException` | ✅ |
+| TC34 | (0,0) holds a black rook and (0,1) a black knight; move (0,0) to (0,1) | `IllegalArgumentException`: "to must not hold a piece of the same color"; both pieces stay | `movePiece_ontoBlackPiece_throwsIllegalArgumentException` | ✅ |
+| TC35 | (0,0) holds a black rook and (7,7) a white rook; move (0,0) to (7,7) | (7,7) holds the black rook, (0,0) is empty and the result is `Optional.of(white rook)` | `movePiece_blackCapturesInCorner_capturesWhitePiece` | ✅ |
 
 TC31 to TC35 come from #27: a capture removes the opponent's piece and the moving piece takes its square (TC31, TC35), and a piece can never move onto its own color (TC33, TC34).
