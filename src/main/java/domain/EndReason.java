@@ -1,5 +1,6 @@
 package domain;
 
 public enum EndReason {
-    RESIGNATION
+    RESIGNATION,
+    AGREEMENT
 }

@@ -18,8 +18,12 @@ public final class GameResult {
         return new GameResult(Objects.requireNonNull(winner, "winner must not be null"), reason);
     }
 
+    public static GameResult draw(EndReason reason) {
+        return new GameResult(null, reason);
+    }
+
     public Optional<PieceColor> getWinner() {
-        return Optional.of(winner);
+        return Optional.ofNullable(winner);
     }
 
     public EndReason getReason() {
