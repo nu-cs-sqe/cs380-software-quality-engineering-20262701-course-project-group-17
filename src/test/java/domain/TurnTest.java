@@ -235,6 +235,23 @@ public class TurnTest {
         assertEquals(PieceColor.BLACK, turn.getCurrentColor());
     }
 
+    @Test
+    public void click_blackRecaptures_recordsWhitePiece() {
+        expectCaptureMoves();
+        Position blackQueen = new Position(0, 3);
+        expectMoves(blackQueen, Set.of(new Position(1, 3), new Position(2, 3), CAPTURE_SQUARE));
+        Turn turn = newTurn();
+        playWhitePawnCapture(turn);
+        turn.click(blackQueen);
+
+        turn.click(CAPTURE_SQUARE);
+
+        assertEquals(Optional.of(new Piece(PieceType.QUEEN, PieceColor.BLACK)), board.getPiece(CAPTURE_SQUARE));
+        assertEquals(List.of(new Piece(PieceType.PAWN, PieceColor.WHITE)), turn.getCapturedBy(PieceColor.BLACK));
+        assertEquals(List.of(new Piece(PieceType.PAWN, PieceColor.BLACK)), turn.getCapturedBy(PieceColor.WHITE));
+        assertEquals(PieceColor.WHITE, turn.getCurrentColor());
+    }
+
     private void expectMoves(Position position, Set<Position> moves) {
         expect(legalMoves.from(board, position)).andStubReturn(moves);
     }
