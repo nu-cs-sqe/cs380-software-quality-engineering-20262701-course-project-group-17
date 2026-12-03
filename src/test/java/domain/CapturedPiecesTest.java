@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class CapturedPiecesTest {
     private static final Piece BLACK_PAWN = new Piece(PieceType.PAWN, PieceColor.BLACK);
+    private static final Piece WHITE_QUEEN = new Piece(PieceType.QUEEN, PieceColor.WHITE);
 
     @Test
     public void getCapturedBy_nothingAdded_isEmpty() {
@@ -44,5 +45,15 @@ public class CapturedPiecesTest {
         capturedPieces.add(BLACK_PAWN);
 
         assertEquals(List.of(), capturedPieces.getCapturedBy(PieceColor.BLACK));
+    }
+
+    @Test
+    public void add_whitePiece_countsForBlack() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        capturedPieces.add(WHITE_QUEEN);
+
+        assertEquals(List.of(WHITE_QUEEN), capturedPieces.getCapturedBy(PieceColor.BLACK));
+        assertEquals(List.of(), capturedPieces.getCapturedBy(PieceColor.WHITE));
     }
 }
