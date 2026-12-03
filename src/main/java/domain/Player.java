@@ -5,8 +5,12 @@ import domain.piece.PieceColor;
 public final class Player {
     private final String name;
     private final PieceColor color;
+    private static final int MAX_NAME_LENGTH = 30;
 
     public Player(String name, PieceColor color) {
+        if (name.length() > MAX_NAME_LENGTH) {
+            throw new IllegalArgumentException("name must not exceed 30 characters");
+        }
         this.name = name;
         this.color = color;
     }
