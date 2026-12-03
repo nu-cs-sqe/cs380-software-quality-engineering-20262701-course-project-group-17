@@ -81,4 +81,14 @@ public class PlayerTest {
 
         assertEquals("color must not be null", exception.getMessage());
     }
+
+    @Test
+    public void constructor_thirtyCharacterNameWithSurroundingWhitespace_trimsBeforeLengthValidation() {
+        String name = "A".repeat(30);
+
+        Player player = new Player(" " + name + " ", WHITE);
+
+        assertEquals(name, player.getName());
+        assertEquals(WHITE, player.getColor());
+    }
 }
