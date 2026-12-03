@@ -59,17 +59,19 @@ public class Turn {
     }
 
     public void resign() {
-        if (result != null) {
-            throw new IllegalStateException("game is already over");
-        }
+        requireGameNotOver();
         result = GameResult.win(opponent(), EndReason.RESIGNATION);
     }
 
     public void agreeToDraw() {
+        requireGameNotOver();
+        result = GameResult.draw(EndReason.AGREEMENT);
+    }
+
+    private void requireGameNotOver() {
         if (result != null) {
             throw new IllegalStateException("game is already over");
         }
-        result = GameResult.draw(EndReason.AGREEMENT);
     }
 
     public Optional<GameResult> getResult() {
