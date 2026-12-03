@@ -49,4 +49,12 @@ public class PlayerTest {
 
         assertEquals("Alice  Smith", player.getName());
     }
+
+    @Test
+    public void constructor_emptyName_throwsIllegalArgumentException() {
+        IllegalArgumentException exception =
+                assertThrows(IllegalArgumentException.class, () -> new Player("", WHITE));
+
+        assertEquals("name must not be blank", exception.getMessage());
+    }
 }
