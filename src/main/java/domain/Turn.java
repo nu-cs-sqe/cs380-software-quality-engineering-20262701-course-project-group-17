@@ -1,7 +1,9 @@
 package domain;
 
+import domain.piece.Piece;
 import domain.piece.PieceColor;
 
+import java.util.List;
 import java.util.Objects;
 
 public class Turn {
@@ -43,5 +45,9 @@ public class Turn {
 
     public PieceColor getCurrentColor() {
         return currentColor;
+    }
+
+    public List<Piece> getCapturedBy(PieceColor capturer) {
+        return List.of();
     }
 }
