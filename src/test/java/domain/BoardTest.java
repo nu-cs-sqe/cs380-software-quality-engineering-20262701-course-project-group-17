@@ -329,6 +329,16 @@ public class BoardTest {
         assertTrue(board.isEmpty(new Position(3, 4)));
     }
 
+    @Test
+    public void movePiece_toEmptySquare_capturesNothing() {
+        Board board = new Board();
+        board.placePiece(new Position(3, 4), whiteKing());
+
+        Optional<Piece> captured = board.movePiece(new Position(3, 4), new Position(3, 5));
+
+        assertEquals(Optional.empty(), captured);
+    }
+
     private static Piece whiteKing() {
         return new Piece(PieceType.KING, PieceColor.WHITE);
     }
