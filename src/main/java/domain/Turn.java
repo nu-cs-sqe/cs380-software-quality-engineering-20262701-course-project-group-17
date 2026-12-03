@@ -55,7 +55,7 @@ public class Turn {
     }
 
     public void resign() {
-        result = GameResult.win(PieceColor.BLACK, EndReason.RESIGNATION);
+        result = GameResult.win(isWhiteTurn() ? PieceColor.BLACK : PieceColor.WHITE, EndReason.RESIGNATION);
     }
 
     public Optional<GameResult> getResult() {
