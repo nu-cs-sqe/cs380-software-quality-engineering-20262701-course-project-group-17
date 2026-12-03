@@ -215,6 +215,16 @@ public class TurnTest {
         assertEquals(List.of(), turn.getCapturedBy(PieceColor.BLACK));
     }
 
+    @Test
+    public void click_capture_leavesOneFewerPiece() {
+        expectCaptureMoves();
+        Turn turn = newTurn();
+
+        playWhitePawnCapture(turn);
+
+        assertEquals(31, countPieces());
+    }
+
     private void expectMoves(Position position, Set<Position> moves) {
         expect(legalMoves.from(board, position)).andStubReturn(moves);
     }
@@ -236,6 +246,18 @@ public class TurnTest {
     private void playWhitePawnMove(Turn turn) {
         turn.click(WHITE_PAWN);
         turn.click(WHITE_PAWN_TARGET);
+    }
+
+    private int countPieces() {
+        int count = 0;
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                if (!board.isEmpty(new Position(row, col))) {
+                    count++;
+                }
+            }
+        }
+        return count;
     }
 
     private void assertBoardIsStandard() {
