@@ -64,6 +64,7 @@ public class Turn {
     public void resign() {
         requireGameNotOver();
         result = GameResult.win(opponent(), EndReason.RESIGNATION);
+        selection.clear();
     }
 
     public void agreeToDraw() {
