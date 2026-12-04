@@ -201,6 +201,21 @@ public class WelcomeViewTest {
         });
     }
 
+    @Test
+    public void constructor_englishBundle_displaysEnglishText() throws Exception {
+        onEdt(() -> {
+            ResourceBundle messages = ResourceBundle.getBundle("messages", Locale.ENGLISH);
+            WelcomeView view = new WelcomeView(messages, game -> {
+            });
+
+            JLabel title = component(view, JLabel.class, "welcome-title");
+            JButton start = component(view, JButton.class, "start-game");
+
+            assertEquals("Chess", title.getText());
+            assertEquals("Start Game", start.getText());
+        });
+    }
+
 
 
     private static <T extends Component> T component(
