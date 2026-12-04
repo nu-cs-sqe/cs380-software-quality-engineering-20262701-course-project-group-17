@@ -51,6 +51,18 @@ public class WelcomeViewTest {
         });
     }
 
+    @Test
+    public void constructor_messages_displaysStartGameButton() throws Exception {
+        onEdt(() -> {
+            WelcomeView view = new WelcomeView(new TestMessages(), game -> {
+            });
+
+            JButton button = component(view, JButton.class, "start-game");
+
+            assertEquals("Start Game", button.getText());
+        });
+    }
+
     private static <T extends Component> T component(
             Container root, Class<T> type, String name) {
         return descendants(root)
@@ -93,7 +105,8 @@ public class WelcomeViewTest {
             return new Object[][] {
                     {"welcome.title", "Chess"},
                     {"welcome.playerOne", "Player 1 name (White)"},
-                    {"welcome.playerTwo", "Player 2 name (Black)"}
+                    {"welcome.playerTwo", "Player 2 name (Black)"},
+                    {"welcome.start", "Start Game"}
             };
         }
     }
