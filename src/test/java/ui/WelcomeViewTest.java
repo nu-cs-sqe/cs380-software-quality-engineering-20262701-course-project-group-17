@@ -159,6 +159,26 @@ public class WelcomeViewTest {
         });
     }
 
+    @Test
+    public void startGame_afterCorrectingName_clearsErrorAndStartsGame() throws Exception {
+        onEdt(() -> {
+            AtomicInteger startCount = new AtomicInteger();
+            WelcomeView view = new WelcomeView(new TestMessages(), game -> startCount.incrementAndGet());
+
+            component(view, JTextField.class, "player-one-name").setText("");
+            component(view, JTextField.class, "player-two-name").setText("Bob");
+            component(view, JButton.class, "start-game").doClick(0);
+            assertTrue(component(view, JLabel.class, "validation-message").isVisible());
+
+            component(view, JTextField.class, "player-one-name").setText("Alice");
+            component(view, JButton.class, "start-game").doClick(0);
+
+            assertEquals(1, startCount.get());
+            assertFalse(component(view, JLabel.class, "validation-message").isVisible());
+        });
+    }
+
+
     private static <T extends Component> T component(
             Container root, Class<T> type, String name) {
         return descendants(root)
