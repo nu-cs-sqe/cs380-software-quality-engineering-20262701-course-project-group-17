@@ -9,44 +9,57 @@ import java.util.function.Consumer;
 public final class WelcomeView extends JPanel {
     private static final long serialVersionUID = 1L;
 
+    private final JTextField playerOneNameField;
+    private final JTextField playerTwoNameField;
+    private final JLabel errorLabel;
+
     public WelcomeView(ResourceBundle messages, Consumer<Game> onGameStarted) {
+        playerOneNameField = createNameField("player-one-name");
+        playerTwoNameField = createNameField("player-two-name");
+        errorLabel = createErrorLabel();
+
+        addTitle(messages);
+        addNameInput(messages.getString("welcome.playerOne"), playerOneNameField);
+        addNameInput(messages.getString("welcome.playerTwo"), playerTwoNameField);
+        add(errorLabel);
+        addStartButton(messages, onGameStarted);
+    }
+
+    private void addTitle(ResourceBundle messages) {
         JLabel title = new JLabel(messages.getString("welcome.title"));
         title.setName("welcome-title");
         add(title);
-        addPlayerOneInput(messages);
-        addPlayerTwoInput(messages);
-        addStartButton(messages);
-        addValidationMessage();
     }
 
-    private void addPlayerOneInput(ResourceBundle messages) {
+    private JTextField createNameField(String componentName) {
         JTextField field = new JTextField();
-        field.setName("player-one-name");
-        JLabel label = new JLabel(messages.getString("welcome.playerOne"));
-        label.setLabelFor(field);
-        add(label);
-        add(field);
+        field.setName(componentName);
+        return field;
     }
 
-    private void addPlayerTwoInput(ResourceBundle messages) {
-        JTextField field = new JTextField();
-        field.setName("player-two-name");
-        JLabel label = new JLabel(messages.getString("welcome.playerTwo"));
-        label.setLabelFor(field);
-        add(label);
-        add(field);
-    }
-
-    private void addStartButton(ResourceBundle messages) {
-        JButton button = new JButton(messages.getString("welcome.start"));
-        button.setName("start-game");
-        add(button);
-    }
-
-    private void addValidationMessage() {
+    private JLabel createErrorLabel() {
         JLabel error = new JLabel("");
         error.setName("validation-message");
         error.setVisible(false);
-        add(error);
+        return error;
+    }
+
+    private void addNameInput(String labelText, JTextField field) {
+        JLabel label = new JLabel(labelText);
+        label.setLabelFor(field);
+        add(label);
+        add(field);
+    }
+
+    private void addStartButton(ResourceBundle messages, Consumer<Game> onGameStarted) {
+        JButton button = new JButton(messages.getString("welcome.start"));
+        button.setName("start-game");
+        button.addActionListener(event -> startGame(onGameStarted));
+        add(button);
+    }
+
+    private void startGame(Consumer<Game> onGameStarted) {
+        Game game = new Game(playerOneNameField.getText(), playerTwoNameField.getText());
+        onGameStarted.accept(game);
     }
 }
