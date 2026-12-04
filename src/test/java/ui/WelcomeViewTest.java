@@ -190,6 +190,16 @@ public class WelcomeViewTest {
         });
     }
 
+    @Test
+    public void constructor_nullCallback_throwsNullPointerException() throws Exception {
+        onEdt(() -> {
+            NullPointerException exception = assertThrows(
+                    NullPointerException.class,
+                    () -> new WelcomeView(new TestMessages(), null));
+
+            assertEquals("game started callback must not be null", exception.getMessage());
+        });
+    }
 
 
 
