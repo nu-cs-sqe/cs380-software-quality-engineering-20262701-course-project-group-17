@@ -63,6 +63,19 @@ public class WelcomeViewTest {
         });
     }
 
+    @Test
+    public void constructor_newView_hidesValidationMessage() throws Exception {
+        onEdt(() -> {
+            WelcomeView view = new WelcomeView(new TestMessages(), game -> {
+            });
+
+            JLabel error = component(view, JLabel.class, "validation-message");
+
+            assertFalse(error.isVisible());
+            assertEquals("", error.getText());
+        });
+    }
+
     private static <T extends Component> T component(
             Container root, Class<T> type, String name) {
         return descendants(root)
