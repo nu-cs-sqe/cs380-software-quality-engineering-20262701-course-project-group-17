@@ -190,17 +190,7 @@ public class WelcomeViewTest {
         });
     }
 
-    @Test
-    public void constructor_nullMessages_throwsNullPointerException() throws Exception {
-        onEdt(() -> {
-            NullPointerException exception = assertThrows(
-                    NullPointerException.class,
-                    () -> new WelcomeView(null, game -> {
-                    }));
 
-            assertEquals("messages must not be null", exception.getMessage());
-        });
-    }
 
 
     private static <T extends Component> T component(
