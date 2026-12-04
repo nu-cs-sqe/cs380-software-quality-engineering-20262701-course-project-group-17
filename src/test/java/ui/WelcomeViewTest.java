@@ -144,6 +144,21 @@ public class WelcomeViewTest {
         });
     }
 
+    @Test
+    public void startGame_overlongPlayerTwo_showsErrorWithoutStartingGame() throws Exception {
+        onEdt(() -> {
+            AtomicInteger startCount = new AtomicInteger();
+            WelcomeView view = new WelcomeView(new TestMessages(), game -> startCount.incrementAndGet());
+
+            component(view, JTextField.class, "player-one-name").setText("Alice");
+            component(view, JTextField.class, "player-two-name").setText("B".repeat(31));
+            component(view, JButton.class, "start-game").doClick(0);
+
+            assertEquals(0, startCount.get());
+            assertTrue(component(view, JLabel.class, "validation-message").isVisible());
+        });
+    }
+
     private static <T extends Component> T component(
             Container root, Class<T> type, String name) {
         return descendants(root)
