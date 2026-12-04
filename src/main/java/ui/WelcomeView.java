@@ -14,12 +14,22 @@ public final class WelcomeView extends JPanel {
         title.setName("welcome-title");
         add(title);
         addPlayerOneInput(messages);
+        addPlayerTwoInput(messages);
     }
 
     private void addPlayerOneInput(ResourceBundle messages) {
         JTextField field = new JTextField();
         field.setName("player-one-name");
         JLabel label = new JLabel(messages.getString("welcome.playerOne"));
+        label.setLabelFor(field);
+        add(label);
+        add(field);
+    }
+
+    private void addPlayerTwoInput(ResourceBundle messages) {
+        JTextField field = new JTextField();
+        field.setName("player-two-name");
+        JLabel label = new JLabel(messages.getString("welcome.playerTwo"));
         label.setLabelFor(field);
         add(label);
         add(field);
