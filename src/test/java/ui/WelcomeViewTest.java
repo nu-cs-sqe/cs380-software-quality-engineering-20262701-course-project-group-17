@@ -6,7 +6,9 @@ import javax.swing.*;
 import java.util.*;
 import java.awt.*;
 import java.util.stream.Stream;
+import domain.Game;
 
+import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class WelcomeViewTest {
@@ -73,6 +75,23 @@ public class WelcomeViewTest {
 
             assertFalse(error.isVisible());
             assertEquals("", error.getText());
+        });
+    }
+
+    @Test
+    public void startGame_validNames_notifiesWithInitializedGame() throws Exception {
+        onEdt(() -> {
+            AtomicReference<Game> startedGame = new AtomicReference<>();
+            WelcomeView view = new WelcomeView(new TestMessages(), startedGame::set);
+
+            component(view, JTextField.class, "player-one-name").setText("  Alice  ");
+            component(view, JTextField.class, "player-two-name").setText("  Bob  ");
+            component(view, JButton.class, "start-game").doClick(0);
+
+            Game game = startedGame.get();
+            assertNotNull(game);
+            assertEquals("Alice", game.getWhitePlayer().getName());
+            assertEquals("Bob", game.getBlackPlayer().getName());
         });
     }
 
