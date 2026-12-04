@@ -62,10 +62,16 @@ public final class WelcomeView extends JPanel {
     private void startGame(Consumer<Game> onGameStarted, String invalidNameMessage) {
         try {
             Game game = new Game(playerOneNameField.getText(), playerTwoNameField.getText());
+            clearError();
             onGameStarted.accept(game);
         } catch (IllegalArgumentException ignored) {
             showError(invalidNameMessage);
         }
+    }
+
+    private void clearError() {
+        errorLabel.setText("");
+        errorLabel.setVisible(false);
     }
 
     private void showError(String message) {
