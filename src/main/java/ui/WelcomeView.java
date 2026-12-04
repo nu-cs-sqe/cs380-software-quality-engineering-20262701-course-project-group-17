@@ -15,6 +15,7 @@ public final class WelcomeView extends JPanel {
         add(title);
         addPlayerOneInput(messages);
         addPlayerTwoInput(messages);
+        addStartButton(messages);
     }
 
     private void addPlayerOneInput(ResourceBundle messages) {
@@ -33,5 +34,11 @@ public final class WelcomeView extends JPanel {
         label.setLabelFor(field);
         add(label);
         add(field);
+    }
+
+    private void addStartButton(ResourceBundle messages) {
+        JButton button = new JButton(messages.getString("welcome.start"));
+        button.setName("start-game");
+        add(button);
     }
 }
