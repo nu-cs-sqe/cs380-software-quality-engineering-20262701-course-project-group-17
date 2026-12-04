@@ -53,13 +53,25 @@ public final class WelcomeView extends JPanel {
 
     private void addStartButton(ResourceBundle messages, Consumer<Game> onGameStarted) {
         JButton button = new JButton(messages.getString("welcome.start"));
+        String invalidNameMessage = messages.getString("welcome.error.invalidName");
         button.setName("start-game");
-        button.addActionListener(event -> startGame(onGameStarted));
+        button.addActionListener(event -> startGame(onGameStarted, invalidNameMessage));
         add(button);
     }
 
-    private void startGame(Consumer<Game> onGameStarted) {
-        Game game = new Game(playerOneNameField.getText(), playerTwoNameField.getText());
-        onGameStarted.accept(game);
+    private void startGame(Consumer<Game> onGameStarted, String invalidNameMessage) {
+        try {
+            Game game = new Game(playerOneNameField.getText(), playerTwoNameField.getText());
+            onGameStarted.accept(game);
+        } catch (IllegalArgumentException ignored) {
+            showError(invalidNameMessage);
+        }
     }
+
+    private void showError(String message) {
+        errorLabel.setText(message);
+        errorLabel.setVisible(true);
+    }
+
+
 }
