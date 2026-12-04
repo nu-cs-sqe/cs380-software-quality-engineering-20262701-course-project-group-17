@@ -5,6 +5,7 @@ import domain.Game;
 import javax.swing.*;
 import java.util.ResourceBundle;
 import java.util.function.Consumer;
+import java.util.Objects;
 
 public final class WelcomeView extends JPanel {
     private static final long serialVersionUID = 1L;
@@ -14,6 +15,7 @@ public final class WelcomeView extends JPanel {
     private final JLabel errorLabel;
 
     public WelcomeView(ResourceBundle messages, Consumer<Game> onGameStarted) {
+        Objects.requireNonNull(messages, "messages must not be null");
         playerOneNameField = createNameField("player-one-name");
         playerTwoNameField = createNameField("player-two-name");
         errorLabel = createErrorLabel();
