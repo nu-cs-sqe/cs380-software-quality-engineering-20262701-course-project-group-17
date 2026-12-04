@@ -18,6 +18,7 @@ public final class WelcomeView extends JPanel {
     public WelcomeView(ResourceBundle messages, Consumer<Game> onGameStarted) {
         Objects.requireNonNull(messages, "messages must not be null");
         Objects.requireNonNull(messages, "messages must not be null");
+        Objects.requireNonNull(onGameStarted, "game started callback must not be null");
         playerOneNameField = createNameField("player-one-name");
         playerTwoNameField = createNameField("player-two-name");
         errorLabel = createErrorLabel();
