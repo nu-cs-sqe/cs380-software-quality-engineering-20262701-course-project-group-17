@@ -10,6 +10,7 @@ import domain.Game;
 
 import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class WelcomeViewTest {
 
@@ -95,6 +96,23 @@ public class WelcomeViewTest {
         });
     }
 
+    @Test
+    public void startGame_blankPlayerOne_showsErrorWithoutStartingGame() throws Exception {
+        onEdt(() -> {
+            AtomicInteger startCount = new AtomicInteger();
+            WelcomeView view = new WelcomeView(new TestMessages(), game -> startCount.incrementAndGet());
+
+            component(view, JTextField.class, "player-one-name").setText("   ");
+            component(view, JTextField.class, "player-two-name").setText("Bob");
+            component(view, JButton.class, "start-game").doClick(0);
+
+            JLabel error = component(view, JLabel.class, "validation-message");
+            assertEquals(0, startCount.get());
+            assertTrue(error.isVisible());
+            assertEquals("Enter both player names. Each name must contain 1 to 30 characters.", error.getText());
+        });
+    }
+
     private static <T extends Component> T component(
             Container root, Class<T> type, String name) {
         return descendants(root)
@@ -138,7 +156,9 @@ public class WelcomeViewTest {
                     {"welcome.title", "Chess"},
                     {"welcome.playerOne", "Player 1 name (White)"},
                     {"welcome.playerTwo", "Player 2 name (Black)"},
-                    {"welcome.start", "Start Game"}
+                    {"welcome.start", "Start Game"},
+                    {"welcome.error.invalidName",
+                            "Enter both player names. Each name must contain 1 to 30 characters."}
             };
         }
     }
