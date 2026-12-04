@@ -279,10 +279,12 @@ public class WelcomeViewTest {
                     {"welcome.playerTwo", "Player 2 name (Black)"},
                     {"welcome.start", "Start Game"},
                     {"welcome.error.invalidName",
-                            "Enter both player names. Each name must contain 1 to 30 characters."}
+                        "Enter both player names. Each name must contain 1 to 30 characters."}
+
             };
         }
     }
 
 
 }
+

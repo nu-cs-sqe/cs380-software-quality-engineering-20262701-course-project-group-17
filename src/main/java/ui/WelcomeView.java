@@ -111,3 +111,4 @@ public final class WelcomeView extends JPanel {
         repaint();
     }
 }
+
