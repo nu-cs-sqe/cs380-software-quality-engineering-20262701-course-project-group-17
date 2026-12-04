@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
 import java.util.*;
+import java.awt.*;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,19 +17,56 @@ public class WelcomeViewTest {
             WelcomeView view = new WelcomeView(new TestMessages(), game -> {
             });
 
-            JLabel title = findTitle(view);
+            JLabel title = component(view, JLabel.class, "welcome-title");
 
             assertEquals("Chess", title.getText());
         });
     }
 
-    private static JLabel findTitle(WelcomeView view) {
-        return Arrays.stream(view.getComponents())
+    @Test
+    public void constructor_messages_displaysPlayerOneNameInput() throws Exception {
+        onEdt(() -> {
+            WelcomeView view = new WelcomeView(new TestMessages(), game -> {
+            });
+
+            JTextField field = component(view, JTextField.class, "player-one-name");
+            JLabel label = labelFor(view, field);
+
+            assertEquals("", field.getText());
+            assertEquals("Player 1 name (White)", label.getText());
+        });
+    }
+
+    private static <T extends Component> T component(
+            Container root, Class<T> type, String name) {
+        return descendants(root)
+                .filter(type::isInstance)
+                .map(type::cast)
+                .filter(child -> name.equals(child.getName()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("missing component: " + name));
+    }
+
+    private static Stream<Component> descendants(Container root) {
+        return Arrays.stream(root.getComponents())
+                .flatMap(WelcomeViewTest::componentAndDescendants);
+    }
+
+    private static Stream<Component> componentAndDescendants(Component component) {
+        Stream<Component> current = Stream.of(component);
+        if (component instanceof Container) {
+            return Stream.concat(current, descendants((Container) component));
+        }
+        return current;
+    }
+
+    private static JLabel labelFor(Container root, JTextField field) {
+        return descendants(root)
                 .filter(JLabel.class::isInstance)
                 .map(JLabel.class::cast)
-                .filter(label -> "welcome-title".equals(label.getName()))
+                .filter(label -> field.equals(label.getLabelFor()))
                 .findFirst()
-                .orElseThrow(() -> new AssertionError("missing welcome title"));
+                .orElseThrow(() -> new AssertionError("missing field label"));
     }
 
     private static void onEdt(Runnable action) throws Exception {
@@ -38,8 +77,11 @@ public class WelcomeViewTest {
         @Override
         protected Object[][] getContents() {
             return new Object[][] {
-                    {"welcome.title", "Chess"}
+                    {"welcome.title", "Chess"},
+                    {"welcome.playerOne", "Player 1 name (White)"}
             };
         }
     }
+
+
 }
