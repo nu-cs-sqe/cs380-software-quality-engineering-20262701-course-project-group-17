@@ -37,6 +37,20 @@ public class WelcomeViewTest {
         });
     }
 
+    @Test
+    public void constructor_messages_displaysPlayerTwoNameInput() throws Exception {
+        onEdt(() -> {
+            WelcomeView view = new WelcomeView(new TestMessages(), game -> {
+            });
+
+            JTextField field = component(view, JTextField.class, "player-two-name");
+            JLabel label = labelFor(view, field);
+
+            assertEquals("", field.getText());
+            assertEquals("Player 2 name (Black)", label.getText());
+        });
+    }
+
     private static <T extends Component> T component(
             Container root, Class<T> type, String name) {
         return descendants(root)
@@ -78,7 +92,8 @@ public class WelcomeViewTest {
         protected Object[][] getContents() {
             return new Object[][] {
                     {"welcome.title", "Chess"},
-                    {"welcome.playerOne", "Player 1 name (White)"}
+                    {"welcome.playerOne", "Player 1 name (White)"},
+                    {"welcome.playerTwo", "Player 2 name (Black)"}
             };
         }
     }
