@@ -1,4 +1,17 @@
 package ui;
 
-public class WelcomeView {
+import domain.Game;
+
+import javax.swing.*;
+import java.util.ResourceBundle;
+import java.util.function.Consumer;
+
+public final class WelcomeView extends JPanel {
+    private static final long serialVersionUID = 1L;
+
+    public WelcomeView(ResourceBundle messages, Consumer<Game> onGameStarted) {
+        JLabel title = new JLabel(messages.getString("welcome.title"));
+        title.setName("welcome-title");
+        add(title);
+    }
 }
