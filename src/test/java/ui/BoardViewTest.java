@@ -24,6 +24,35 @@ public class BoardViewTest {
         });
     }
 
+    @Test
+    public void constructor_board_namesEverySquareByPosition() throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(new Board());
+
+            for (int row = 0; row < 8; row++) {
+                for (int col = 0; col < 8; col++) {
+                    assertEquals(
+                            "square-" + row + "-" + col,
+                            square(view, row, col).getName());
+                }
+            }
+        });
+    }
+
+    private static JButton square(Container root, int row, int col) {
+        return component(root, JButton.class, "square-" + row + "-" + col);
+    }
+
+    private static <T extends Component> T component(
+            Container root, Class<T> type, String name) {
+        return descendants(root)
+                .filter(type::isInstance)
+                .map(type::cast)
+                .filter(child -> name.equals(child.getName()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("missing component: " + name));
+    }
+
     private static Stream<JButton> buttons(Container root) {
         return descendants(root)
                 .filter(JButton.class::isInstance)
