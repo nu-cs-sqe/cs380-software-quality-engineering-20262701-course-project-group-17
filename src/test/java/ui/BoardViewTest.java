@@ -39,6 +39,25 @@ public class BoardViewTest {
         });
     }
 
+    @Test
+    public void constructor_board_displaysAlternatingSquareColors() throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(new Board());
+            Color first = square(view, 0, 0).getBackground();
+            Color second = square(view, 0, 1).getBackground();
+
+            assertNotEquals(first, second);
+            for (int row = 0; row < 8; row++) {
+                for (int col = 0; col < 8; col++) {
+                    Color expected = (row + col) % 2 == 0 ? first : second;
+                    assertEquals(expected, square(view, row, col).getBackground());
+                }
+            }
+            assertTrue(square(view, 0, 0).isOpaque());
+            assertFalse(square(view, 0, 0).isBorderPainted());
+        });
+    }
+
     private static JButton square(Container root, int row, int col) {
         return component(root, JButton.class, "square-" + row + "-" + col);
     }
