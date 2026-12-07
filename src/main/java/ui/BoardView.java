@@ -7,6 +7,8 @@ import java.awt.*;
 
 public final class BoardView extends JPanel {
     private static final long serialVersionUID = 1L;
+    private static final Color LIGHT_SQUARE = new Color(240, 217, 181);
+    private static final Color DARK_SQUARE = new Color(181, 136, 99);
 
     public BoardView(Board board) {
         setLayout(new GridLayout(Position.BOARD_SIZE, Position.BOARD_SIZE));
@@ -25,7 +27,17 @@ public final class BoardView extends JPanel {
     private JButton createSquare(Position position) {
         JButton square = new JButton();
         square.setName(squareName(position));
+        square.setBackground(squareColor(position));
+        square.setOpaque(true);
+        square.setBorderPainted(false);
         return square;
+    }
+
+    private static Color squareColor(Position position) {
+        if ((position.getRow() + position.getCol()) % 2 == 0) {
+            return LIGHT_SQUARE;
+        }
+        return DARK_SQUARE;
     }
 
     private static String squareName(Position position) {
