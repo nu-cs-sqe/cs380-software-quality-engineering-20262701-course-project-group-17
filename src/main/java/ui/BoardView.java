@@ -1,6 +1,7 @@
 package ui;
 
 import domain.*;
+import java.util.Objects;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,6 +12,7 @@ public final class BoardView extends JPanel {
     private static final Color DARK_SQUARE = new Color(181, 136, 99);
 
     public BoardView(Board board) {
+        Objects.requireNonNull(board, "board must not be null");
         setLayout(new GridLayout(Position.BOARD_SIZE, Position.BOARD_SIZE));
         addSquares();
     }
