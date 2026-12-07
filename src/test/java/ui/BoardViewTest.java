@@ -58,6 +58,17 @@ public class BoardViewTest {
         });
     }
 
+    @Test
+    public void constructor_nullBoard_throwsNullPointerException() throws Exception {
+        onEdt(() -> {
+            NullPointerException exception = assertThrows(
+                    NullPointerException.class,
+                    () -> new BoardView(null));
+
+            assertEquals("board must not be null", exception.getMessage());
+        });
+    }
+
     private static JButton square(Container root, int row, int col) {
         return component(root, JButton.class, "square-" + row + "-" + col);
     }
