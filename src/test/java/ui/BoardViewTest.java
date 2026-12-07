@@ -69,6 +69,15 @@ public class BoardViewTest {
         });
     }
 
+    @Test
+    public void constructor_emptyBoard_displaysNoPieces() throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(new Board());
+
+            buttons(view).forEach(button -> assertEquals("", button.getText()));
+        });
+    }
+
     private static JButton square(Container root, int row, int col) {
         return component(root, JButton.class, "square-" + row + "-" + col);
     }
