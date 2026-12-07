@@ -84,18 +84,18 @@ public class BoardViewTest {
 
     @ParameterizedTest
     @CsvSource({
-            "KING, WHITE, ♔",
-            "QUEEN, WHITE, ♕",
-            "ROOK, WHITE, ♖",
-            "BISHOP, WHITE, ♗",
-            "KNIGHT, WHITE, ♘",
-            "PAWN, WHITE, ♙",
-            "KING, BLACK, ♚",
-            "QUEEN, BLACK, ♛",
-            "ROOK, BLACK, ♜",
-            "BISHOP, BLACK, ♝",
-            "KNIGHT, BLACK, ♞",
-            "PAWN, BLACK, ♟"
+        "KING, WHITE, ♔",
+        "QUEEN, WHITE, ♕",
+        "ROOK, WHITE, ♖",
+        "BISHOP, WHITE, ♗",
+        "KNIGHT, WHITE, ♘",
+        "PAWN, WHITE, ♙",
+        "KING, BLACK, ♚",
+        "QUEEN, BLACK, ♛",
+        "ROOK, BLACK, ♜",
+        "BISHOP, BLACK, ♝",
+        "KNIGHT, BLACK, ♞",
+        "PAWN, BLACK, ♟"
     })
     public void constructor_piece_displaysUnicodeSymbol(
             PieceType type, PieceColor color, String symbol) throws Exception {
