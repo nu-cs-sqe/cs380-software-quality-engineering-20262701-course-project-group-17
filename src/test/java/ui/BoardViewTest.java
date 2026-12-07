@@ -1,6 +1,7 @@
 package ui;
 
-import domain.Board;
+import domain.*;
+import domain.piece.*;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
@@ -8,7 +9,10 @@ import java.awt.*;
 import java.util.Arrays;
 import java.util.stream.Stream;
 
+
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 public class BoardViewTest {
     @Test
@@ -75,6 +79,33 @@ public class BoardViewTest {
             BoardView view = new BoardView(new Board());
 
             buttons(view).forEach(button -> assertEquals("", button.getText()));
+        });
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "KING, WHITE, ♔",
+            "QUEEN, WHITE, ♕",
+            "ROOK, WHITE, ♖",
+            "BISHOP, WHITE, ♗",
+            "KNIGHT, WHITE, ♘",
+            "PAWN, WHITE, ♙",
+            "KING, BLACK, ♚",
+            "QUEEN, BLACK, ♛",
+            "ROOK, BLACK, ♜",
+            "BISHOP, BLACK, ♝",
+            "KNIGHT, BLACK, ♞",
+            "PAWN, BLACK, ♟"
+    })
+    public void constructor_piece_displaysUnicodeSymbol(
+            PieceType type, PieceColor color, String symbol) throws Exception {
+        onEdt(() -> {
+            Board board = new Board();
+            board.placePiece(new Position(3, 4), new Piece(type, color));
+
+            BoardView view = new BoardView(board);
+
+            assertEquals(symbol, square(view, 3, 4).getText());
         });
     }
 
