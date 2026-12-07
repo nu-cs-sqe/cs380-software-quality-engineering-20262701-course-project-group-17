@@ -16,8 +16,19 @@ public final class BoardView extends JPanel {
     private void addSquares() {
         for (int row = 0; row < Position.BOARD_SIZE; row++) {
             for (int col = 0; col < Position.BOARD_SIZE; col++) {
-                add(new JButton());
+                Position position = new Position(row, col);
+                add(createSquare(position));
             }
         }
+    }
+
+    private JButton createSquare(Position position) {
+        JButton square = new JButton();
+        square.setName(squareName(position));
+        return square;
+    }
+
+    private static String squareName(Position position) {
+        return "square-" + position.getRow() + "-" + position.getCol();
     }
 }
