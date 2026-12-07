@@ -109,6 +109,36 @@ public class BoardViewTest {
         });
     }
 
+    @Test
+    public void constructor_standardBoard_displaysStandardStartingPosition()
+            throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(Board.createStandard());
+
+            assertEquals("♜♞♝♛♚♝♞♜", rowText(view, 0));
+            assertEquals("♟♟♟♟♟♟♟♟", rowText(view, 1));
+            assertEquals("", rowText(view, 2));
+            assertEquals("", rowText(view, 3));
+            assertEquals("", rowText(view, 4));
+            assertEquals("", rowText(view, 5));
+            assertEquals("♙♙♙♙♙♙♙♙", rowText(view, 6));
+            assertEquals("♖♘♗♕♔♗♘♖", rowText(view, 7));
+            assertEquals(
+                    32L,
+                    buttons(view)
+                            .filter(button -> !button.getText().isEmpty())
+                            .count());
+        });
+    }
+
+    private static String rowText(Container root, int row) {
+        StringBuilder text = new StringBuilder();
+        for (int col = 0; col < 8; col++) {
+            text.append(square(root, row, col).getText());
+        }
+        return text.toString();
+    }
+
     private static JButton square(Container root, int row, int col) {
         return component(root, JButton.class, "square-" + row + "-" + col);
     }
