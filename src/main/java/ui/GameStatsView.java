@@ -61,21 +61,30 @@ public final class GameStatsView extends JPanel {
     }
 
     private String statusText() {
-        if (turn.getResult().isEmpty()) {
-            return messages.getString("game.status.playing");
-        }
-        return winnerText(turn.getResult().orElseThrow());
+        return turn.getResult()
+                .map(this::resultText)
+                .orElseGet(() ->
+                        messages.getString(
+                                "game.status.playing"));
     }
 
-    private String winnerText(GameResult result) {
-        PieceColor winner =
-                result.getWinner().orElseThrow();
+    private String resultText(GameResult result) {
+        String reason = reasonText(result);
+        return result.getWinner()
+                .map(winner ->
+                        winnerText(winner, reason))
+                .orElseGet(() ->
+                        format("game.result.draw", reason));
+    }
+
+    private String winnerText(
+            PieceColor winner, String reason) {
         Player player = playerFor(winner);
         return format(
                 "game.result.win",
                 player.getName(),
                 colorText(winner),
-                reasonText(result));
+                reason);
     }
 
     private String reasonText(GameResult result) {
