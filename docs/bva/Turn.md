@@ -1,0 +1,82 @@
+# BVA: `domain.Turn`
+
+`Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)`, `getCurrentColor()`, `getCapturedBy(PieceColor)`, `resign()`, `agreeToDraw()` and `getResult()`. Captures and `getCapturedBy` were added for issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27). `resign`, `agreeToDraw` and `getResult` were added for issue [#28 feature: resign or agree to a draw](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/28).
+
+The behavior comes from the acceptance criteria in issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26). The tests use a real `Board` and a real `PieceSelection`. `LegalMoves` is an EasyMock mock, so the tests decide which squares are highlighted without needing the movement rules (#19 to #22).
+
+## Steps 1-3: Input analysis
+| Input | Kind | Valid range | Values tested |
+|-------|------|-------------|---------------|
+| `board` in `Turn` | `Board` reference | any board; not `null` | the standard board, `null` |
+| `selection` in `Turn` | `PieceSelection` reference | a selection on the same board; not `null` | a new selection, `null` |
+| `position` in `click` | `Position` reference | any on-board square; not `null` | an own piece, an opponent's piece, a highlighted square, a square that is not highlighted, the square a piece just left, a separate but equal `Position`, `null` |
+| Current color | enum state | `WHITE` or `BLACK` | `WHITE` (new turn), `BLACK` (after one move), `WHITE` again (after two moves) |
+| Selected square | optional state | nothing selected, or one square | nothing selected, one square selected |
+| Highlighted square clicked | square state | empty or holding an opponent's piece | empty, an opponent's piece, an own piece (a broken `LegalMoves`) |
+| `capturer` in `getCapturedBy` | `PieceColor` reference | `WHITE` or `BLACK`; not `null` | `WHITE`, `BLACK`, `null` |
+| Game result | optional state | still playing, or over | still playing, over by resignation, over by agreement |
+
+`Position` already rejects off-board squares (see [Position.md](Position.md)), so `click` has no off-board cases. A null argument throws `NullPointerException` with a message that names the argument.
+
+A click on a highlighted square moves the selected piece there, clears the selection and passes the turn. Any other click goes to `PieceSelection.select` with the current color, so a player can only select, and therefore only move, a piece of their own color (see [PieceSelection.md](PieceSelection.md)). Highlights only exist while a piece is selected, so a move always has a piece to move.
+
+## Step 4: Test cases
+All tests are in `src/test/java/domain/TurnTest.java`.
+
+### Methods under test: `Turn(Board board, PieceSelection selection)`, `getCurrentColor()`
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC1 | new turn on the standard board | `getCurrentColor()` is `WHITE` | `constructor_newTurn_whiteMovesFirst` | ✅ |
+| TC2 | construct with `null`, a new selection | `NullPointerException`: "board must not be null" | `constructor_nullBoard_throwsNullPointerException` | ✅ |
+| TC3 | construct with the standard board, `null` | `NullPointerException`: "selection must not be null" | `constructor_nullSelection_throwsNullPointerException` | ✅ |
+
+### Method under test: `click(Position position)`
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC4 | new turn; click the white pawn on (6,4); mock returns {(5,4), (4,4)} | (6,4) is selected; `getCurrentColor()` is still `WHITE` | `click_ownPiece_selectsWithoutSwitchingTurn` | ✅ |
+| TC5 | (6,4) is selected; click the highlighted (4,4) | (4,4) holds a white pawn and (6,4) is empty | `click_highlightedSquare_movesPiece` | ✅ |
+| TC6 | (6,4) is selected; click the highlighted (4,4) | `getSelected()` is `Optional.empty()` and `getHighlights()` is empty | `click_highlightedSquare_clearsSelection` | ✅ |
+| TC7 | (6,4) is selected; click the highlighted (4,4) | `getCurrentColor()` is `BLACK` | `click_highlightedSquare_switchesTurnToBlack` | ✅ |
+| TC8 | white moved (6,4) to (4,4); black selects (1,4) and clicks the highlighted (3,4) | (3,4) holds a black pawn and `getCurrentColor()` is `WHITE` | `click_blackMoves_switchesTurnBackToWhite` | ✅ |
+| TC9 | (6,4) is selected; click (3,3), which is empty and not highlighted | the board is unchanged, (6,4) is still selected and `getCurrentColor()` is `WHITE` | `click_squareNotHighlighted_doesNotMove` | ✅ |
+| TC10 | new turn; click the black pawn on (1,4) | nothing is selected, the board is unchanged and `getCurrentColor()` is `WHITE` | `click_blackPieceOnFirstTurn_doesNothing` | ✅ |
+| TC11 | white moved (6,4) to (4,4); black clicks the white pawn on (4,4) | nothing is selected and `getCurrentColor()` is `BLACK` | `click_opponentPieceAfterMove_doesNothing` | ✅ |
+| TC12 | white moved (6,4) to (4,4); black clicks the now empty (6,4) | nothing is selected, (6,4) is still empty and `getCurrentColor()` is `BLACK` | `click_squarePieceLeft_doesNothing` | ✅ |
+| TC13 | (6,4) is selected; click a separate `new Position(4,4)` | (4,4) holds a white pawn and `getCurrentColor()` is `BLACK` | `click_separateEqualPosition_movesPiece` | ✅ |
+| TC14 | new turn; `click(null)` | `NullPointerException`: "position must not be null" | `click_nullPosition_throwsNullPointerException` | ✅ |
+
+TC9 to TC12 cover the acceptance criteria that a click on a square that isn't highlighted moves nothing and that nobody can move the opponent's pieces. TC1 and TC10 cover "white moves first".
+
+### Captures (issue #27)
+The capture tests play 1. e4 d5 2. exd5 from the standard board: white moves (6,4) to (4,4), black moves (1,3) to (3,3), then white selects (4,4) with highlights {(3,4), (3,3)} and clicks (3,3).
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC15 | 1. e4 d5; white clicks the highlighted (3,3) holding the black pawn | (3,3) holds the white pawn and (4,4) is empty | `click_highlightedOpponentPiece_capturesIt` | ✅ |
+| TC16 | 1. e4 d5 2. exd5 | `getCapturedBy(WHITE)` is [black pawn] and `getCapturedBy(BLACK)` is empty | `click_capture_recordsCapturedPiece` | ✅ |
+| TC17 | 1. e4 d5 2. exd5 | the board holds 31 pieces, one fewer than the 32 before the capture | `click_capture_leavesOneFewerPiece` | ✅ |
+| TC18 | 1. e4 d5 2. exd5 | `getCurrentColor()` is `BLACK` | `click_capture_switchesTurn` | ✅ |
+| TC19 | 1. e4 d5 2. exd5; the black queen on (0,3) is highlighted {(3,3)} and clicks (3,3) | (3,3) holds the black queen, `getCapturedBy(BLACK)` is [white pawn], `getCapturedBy(WHITE)` is still [black pawn] and `getCurrentColor()` is `WHITE` | `click_blackRecaptures_recordsWhitePiece` | ✅ |
+| TC20 | new turn | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `getCapturedBy_newTurn_isEmpty` | ✅ |
+| TC21 | white moved (6,4) to the empty (4,4) | `getCapturedBy(WHITE)` and `getCapturedBy(BLACK)` are empty | `click_moveToEmptySquare_capturesNothing` | ✅ |
+| TC22 | (6,4) is selected and the mock wrongly highlights {(6,3)}, which holds a white pawn; click (6,3) | `IllegalArgumentException`: "to must not hold a piece of the same color"; both white pawns stay and `getCurrentColor()` is `WHITE` | `click_highlightedOwnPiece_throwsAndKeepsTurn` | ✅ |
+| TC23 | new turn; `getCapturedBy(null)` | `NullPointerException`: "capturer must not be null" | `getCapturedBy_nullCapturer_throwsNullPointerException` | ✅ |
+
+TC15 to TC19 cover the acceptance criteria that a capture removes the opponent's piece, leaves one fewer piece on the board, counts as the player's move and is recorded for that player. TC22 covers "a piece can never move onto a square holding a piece of its own color", even if `LegalMoves` highlights one by mistake.
+
+### Resign or agree to a draw (issue #28)
+These tests are in `src/test/java/domain/TurnResignDrawTest.java`, because `TurnTest` is close to the 400-line Checkstyle limit. `resign()` acts for the player whose turn it is, so the opponent wins. Confirming a resignation and accepting a draw happen in the UI; a cancelled resignation or a declined draw calls nothing, so the game continues with the same player to move (TC24).
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC24 | new turn | `getResult()` is `Optional.empty()` | `getResult_newTurn_isEmpty` | ✅ |
+| TC25 | new turn; white calls `resign()` | the result has winner `BLACK` and reason `RESIGNATION` | `resign_white_blackWins` | ✅ |
+| TC26 | white moved (6,4) to (4,4); black calls `resign()` | the result has winner `WHITE` and reason `RESIGNATION` | `resign_black_whiteWins` | ✅ |
+| TC27 | new turn; `agreeToDraw()` | the result has no winner and reason `AGREEMENT` | `agreeToDraw_newTurn_endsInDraw` | ✅ |
+| TC28 | white moved (6,4) to (4,4); `agreeToDraw()` on black's turn | the result has no winner and reason `AGREEMENT` | `agreeToDraw_blackTurn_endsInDraw` | ✅ |
+| TC29 | white resigned; `resign()` again | `IllegalStateException`: "game is already over"; the winner is still `BLACK` | `resign_gameOver_throwsIllegalStateException` | ✅ |
+| TC30 | white resigned; `agreeToDraw()` | `IllegalStateException`: "game is already over"; the winner is still `BLACK` | `agreeToDraw_afterResign_throwsIllegalStateException` | ✅ |
+| TC31 | draw agreed; `resign()` | `IllegalStateException`: "game is already over"; the result is still a draw | `resign_afterDraw_throwsIllegalStateException` | ✅ |
+| TC32 | white resigned | `getCurrentColor()` is still `WHITE` and the board is unchanged | `resign_white_keepsBoardAndTurn` | ✅ |
+
+TC25 and TC26 cover "confirming ends the game with the opponent as the winner" for both players. TC27 and TC28 cover "accepting ends the game as a draw". TC29 to TC31 cover "both buttons are disabled once the game has ended" in the domain, in case a button is not disabled.

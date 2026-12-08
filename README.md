@@ -39,6 +39,7 @@ Reports: `build/reports/tests`, `build/reports/jacoco`, `build/reports/checkstyl
 ### Mutation Testing
 `ui.*` and enums are excluded. No equivalent mutants so far.
 ### Static Analysis
-SpotBugs checks all main and test code. No exclusions in `config/spotbugs/exclude.xml` so far.
+SpotBugs checks all main and test code. `config/spotbugs/exclude.xml` has one exclusion:
+- `EI_EXPOSE_REP` on `domain.Game.getBoard()`. Once `Board` gained `movePiece`, SpotBugs treats it as mutable and flags returning it. `Game` shares its one live board on purpose, so moves made during the game show up on the board the UI draws. Returning a copy would hide every move.
 ### Others
 N/A
