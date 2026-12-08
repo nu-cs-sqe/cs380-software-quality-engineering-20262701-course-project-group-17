@@ -1,5 +1,7 @@
 package ui;
 
+import domain.Game;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.Objects;
@@ -18,11 +20,33 @@ public final class Main {
                 new JPanel(new BorderLayout());
         WelcomeView welcome = new WelcomeView(
                 checkedMessages,
-                game -> {
-                });
+                game -> showGame(
+                        content,
+                        checkedMessages,
+                        game));
         content.add(
                 welcome,
                 BorderLayout.CENTER);
         return content;
+    }
+
+    private static void showGame(
+            JPanel content,
+            ResourceBundle messages,
+            Game game) {
+        replaceContent(
+                content,
+                new MainView(messages, game));
+    }
+
+    private static void replaceContent(
+            JPanel content,
+            JComponent view) {
+        content.removeAll();
+        content.add(
+                view,
+                BorderLayout.CENTER);
+        content.revalidate();
+        content.repaint();
     }
 }
