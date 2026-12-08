@@ -52,6 +52,16 @@ public class CheckDetectorTest {
         assertEquals(before, snapshot(board));
     }
 
+    @Test
+    public void isInCheck_enemyKnightPinnedToOwnKing_returnsTrue() {
+        Board board = boardWithKing(at(3, 4), WHITE);
+        place(board, at(1, 3), piece(KNIGHT, BLACK));
+        place(board, at(0, 3), piece(KING, BLACK));
+        place(board, at(7, 3), piece(ROOK, WHITE));
+
+        assertTrue(detector.isInCheck(board, WHITE));
+    }
+
     private static Board rookLineBoard() {
         Board board = boardWithKing(at(0, 0), WHITE);
         place(board, at(0, 7), piece(ROOK, BLACK));
