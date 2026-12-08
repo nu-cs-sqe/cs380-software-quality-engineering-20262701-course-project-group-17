@@ -62,6 +62,20 @@ public class CheckDetectorTest {
         assertTrue(detector.isInCheck(board, WHITE));
     }
 
+    @Test
+    public void isInCheck_pawnPositions_useForwardDiagonalAttackPattern() {
+        Board whiteChecked = boardWithKing(at(4, 4), WHITE);
+        place(whiteChecked, at(3, 3), piece(PAWN, BLACK));
+        Board blackChecked = boardWithKing(at(3, 5), BLACK);
+        place(blackChecked, at(4, 4), piece(PAWN, WHITE));
+        Board directlyAhead = boardWithKing(at(4, 4), WHITE);
+        place(directlyAhead, at(3, 4), piece(PAWN, BLACK));
+
+        assertTrue(detector.isInCheck(whiteChecked, WHITE));
+        assertTrue(detector.isInCheck(blackChecked, BLACK));
+        assertFalse(detector.isInCheck(directlyAhead, WHITE));
+    }
+
     private static Board rookLineBoard() {
         Board board = boardWithKing(at(0, 0), WHITE);
         place(board, at(0, 7), piece(ROOK, BLACK));
