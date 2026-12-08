@@ -11,7 +11,8 @@ public final class CheckDetector {
             Set.of(
                     PieceType.ROOK,
                     PieceType.BISHOP,
-                    PieceType.QUEEN);
+                    PieceType.QUEEN,
+                    PieceType.KNIGHT);
 
     private final PieceMoves pieceMoves = new PieceMoves();
 
