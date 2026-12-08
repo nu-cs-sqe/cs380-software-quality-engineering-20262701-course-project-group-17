@@ -22,6 +22,10 @@ public class GameStatsViewTest {
             new Position(6, 4);
     private static final Position WHITE_PAWN_TARGET =
             new Position(4, 4);
+    private static final Position BLACK_PAWN =
+            new Position(1, 3);
+    private static final Position CAPTURE_SQUARE =
+            new Position(3, 3);
 
     @Test
     public void constructor_game_displaysWhitePlayerAndColor() throws Exception {
@@ -86,6 +90,24 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void refresh_afterWhiteCaptures_displaysBlackPawn()
+            throws Exception {
+        onEdt(() -> {
+            Fixture fixture = new Fixture();
+            playWhiteCapture(fixture.turn);
+
+            fixture.view.refresh();
+
+            assertEquals(
+                    "TAKEN Alice / black-pawn",
+                    text(fixture.view, "white-captures"));
+            assertEquals(
+                    "TAKEN Bob / nothing",
+                    text(fixture.view, "black-captures"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves =
                 (board, position) -> movesFrom(position);
@@ -98,7 +120,19 @@ public class GameStatsViewTest {
         if (WHITE_PAWN.equals(position)) {
             return Set.of(WHITE_PAWN_TARGET);
         }
+        if (BLACK_PAWN.equals(position)
+                || WHITE_PAWN_TARGET.equals(position)) {
+            return Set.of(CAPTURE_SQUARE);
+        }
         return Set.of();
+    }
+
+    private static void playWhiteCapture(Turn turn) {
+        playWhiteMove(turn);
+        turn.click(BLACK_PAWN);
+        turn.click(CAPTURE_SQUARE);
+        turn.click(WHITE_PAWN_TARGET);
+        turn.click(CAPTURE_SQUARE);
     }
 
     private static void playWhiteMove(Turn turn) {
@@ -157,6 +191,7 @@ public class GameStatsViewTest {
                     {"game.currentTurn", "MOVE {0} / {1}"},
                     {"game.captured", "TAKEN {0} / {1}"},
                     {"game.none", "nothing"},
+                    {"game.piece.black.pawn", "black-pawn"},
             };
         }
     }
