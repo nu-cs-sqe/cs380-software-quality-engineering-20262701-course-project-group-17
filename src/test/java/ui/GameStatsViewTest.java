@@ -4,6 +4,7 @@ import domain.Game;
 import domain.LegalMoves;
 import domain.PieceSelection;
 import domain.Turn;
+import domain.Position;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
@@ -13,7 +14,8 @@ import java.util.ListResourceBundle;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.stream.Stream;
-import domain.Position;
+import java.util.Locale;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -250,6 +252,34 @@ public class GameStatsViewTest {
             assertEquals(
                     "turn must not be null",
                     exception.getMessage());
+        });
+    }
+
+    @Test
+    public void constructor_englishBundle_displaysEnglishText()
+            throws Exception {
+        onEdt(() -> {
+            ResourceBundle messages =
+                    ResourceBundle.getBundle(
+                            "messages", Locale.ENGLISH);
+            Game game = new Game("Alice", "Bob");
+            Turn turn = newTurn(game);
+            GameStatsView view =
+                    new GameStatsView(messages, game, turn);
+
+            assertEquals(
+                    "Alice (White)",
+                    text(view, "white-player"));
+            assertEquals(
+                    "Turn: Alice (White)",
+                    text(view, "current-turn"));
+            assertEquals(
+                    "Alice captured: none",
+                    text(view, "white-captures"));
+            view.showCheck();
+            assertEquals(
+                    "Check",
+                    text(view, "game-status"));
         });
     }
 
