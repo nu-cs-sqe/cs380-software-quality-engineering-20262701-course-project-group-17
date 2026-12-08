@@ -18,6 +18,9 @@ public final class GameStatsView extends JPanel {
         add(createLabel(
                 "white-player",
                 playerText(messages, game.getWhitePlayer())));
+        add(createLabel(
+                "black-player",
+                playerText(messages, game.getBlackPlayer())));
     }
 
     private static JLabel createLabel(String name, String text) {
