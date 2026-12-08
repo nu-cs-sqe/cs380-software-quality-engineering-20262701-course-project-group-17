@@ -20,6 +20,7 @@ public final class CheckDetector {
 
     public boolean isInCheck(Board board, PieceColor kingColor) {
         Objects.requireNonNull(board, "board must not be null");
+        Objects.requireNonNull(kingColor, "kingColor must not be null");
         Position king = findKing(board, kingColor);
         return positions()
                 .filter(position -> isDetectedPiece(board, position))
