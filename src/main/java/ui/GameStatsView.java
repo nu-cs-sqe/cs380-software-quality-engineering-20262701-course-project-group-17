@@ -24,11 +24,13 @@ public final class GameStatsView extends JPanel {
     private final JLabel currentTurnLabel;
     private final JLabel whiteCapturesLabel;
     private final JLabel blackCapturesLabel;
+    private final JLabel statusLabel;
 
     public GameStatsView(ResourceBundle messages, Game game, Turn turn) {
         this.messages = messages;
         this.game = game;
         this.turn = turn;
+        statusLabel = addLabel("game-status");
         setLayout(new GridLayout(0, 1, GAP, GAP));
         add(createLabel(
                 "white-player",
@@ -48,6 +50,11 @@ public final class GameStatsView extends JPanel {
                 capturedText(PieceColor.WHITE));
         blackCapturesLabel.setText(
                 capturedText(PieceColor.BLACK));
+        statusLabel.setText(statusText());
+    }
+
+    private String statusText() {
+        return messages.getString("game.status.playing");
     }
 
     private String capturedText(PieceColor capturer) {
