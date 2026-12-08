@@ -12,5 +12,7 @@ public final class MainView extends JPanel {
     public MainView(ResourceBundle messages, Game game) {
         Objects.requireNonNull(
                 messages, "messages must not be null");
+        Objects.requireNonNull(
+                game, "game must not be null");
     }
 }
