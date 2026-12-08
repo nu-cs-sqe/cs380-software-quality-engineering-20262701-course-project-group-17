@@ -260,26 +260,15 @@ public class GameStatsViewTest {
             throws Exception {
         onEdt(() -> {
             ResourceBundle messages =
-                    ResourceBundle.getBundle(
-                            "messages", Locale.ENGLISH);
+                    ResourceBundle.getBundle("messages", Locale.ENGLISH);
             Game game = new Game("Alice", "Bob");
             Turn turn = newTurn(game);
-            GameStatsView view =
-                    new GameStatsView(messages, game, turn);
-
-            assertEquals(
-                    "Alice (White)",
-                    text(view, "white-player"));
-            assertEquals(
-                    "Turn: Alice (White)",
-                    text(view, "current-turn"));
-            assertEquals(
-                    "Alice captured: none",
-                    text(view, "white-captures"));
+            GameStatsView view = new GameStatsView(messages, game, turn);
+            assertText(view, "white-player", "Alice (White)");
+            assertText(view, "current-turn", "Turn: Alice (White)");
+            assertText(view, "white-captures", "Alice captured: none");
             view.showCheck();
-            assertEquals(
-                    "Check",
-                    text(view, "game-status"));
+            assertText(view, "game-status", "Check");
         });
     }
 
@@ -287,31 +276,17 @@ public class GameStatsViewTest {
     public void constructor_chineseBundle_displaysChineseText()
             throws Exception {
         onEdt(() -> {
-            ResourceBundle messages =
-                    ResourceBundle.getBundle(
-                            "messages",
-                            Locale.SIMPLIFIED_CHINESE);
+            ResourceBundle messages = ResourceBundle.getBundle(
+                    "messages", Locale.SIMPLIFIED_CHINESE);
             Game game = new Game("Alice", "Bob");
             Turn turn = newTurn(game);
-            GameStatsView view =
-                    new GameStatsView(messages, game, turn);
-
-            assertEquals(
-                    "Alice（白方）",
-                    text(view, "white-player"));
-            assertEquals(
-                    "当前回合：Alice（白方）",
-                    text(view, "current-turn"));
-            assertEquals(
-                    "Alice 已吃棋子：无",
-                    text(view, "white-captures"));
-
+            GameStatsView view = new GameStatsView(messages, game, turn);
+            assertText(view, "white-player", "Alice（白方）");
+            assertText(view, "current-turn", "当前回合：Alice（白方）");
+            assertText(view, "white-captures", "Alice 已吃棋子：无");
             turn.resign();
             view.refresh();
-
-            assertEquals(
-                    "Bob（黑方）因认输获胜。",
-                    text(view, "game-status"));
+            assertText(view, "game-status", "Bob（黑方）因认输获胜。");
         });
     }
 
@@ -355,6 +330,11 @@ public class GameStatsViewTest {
 
     private static String text(Container root, String name) {
         return component(root, JLabel.class, name).getText();
+    }
+
+    private static void assertText(
+            Container root, String name, String expected) {
+        assertEquals(expected, text(root, name));
     }
 
     private static <T extends Component> T component(
