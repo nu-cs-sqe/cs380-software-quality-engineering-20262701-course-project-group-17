@@ -21,6 +21,22 @@ public final class GameStatsView extends JPanel {
         add(createLabel(
                 "black-player",
                 playerText(messages, game.getBlackPlayer())));
+
+        Player currentPlayer =
+                playerFor(game, turn.getCurrentColor());
+        add(createLabel(
+                "current-turn",
+                format(
+                        messages,
+                        "game.currentTurn",
+                        currentPlayer.getName(),
+                        colorText(messages, currentPlayer.getColor()))));
+    }
+
+    private static Player playerFor(Game game, PieceColor color) {
+        return color == PieceColor.WHITE
+                ? game.getWhitePlayer()
+                : game.getBlackPlayer();
     }
 
     private static JLabel createLabel(String name, String text) {
