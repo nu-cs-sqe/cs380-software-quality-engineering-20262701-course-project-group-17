@@ -93,6 +93,16 @@ public class CheckDetectorTest {
         assertEquals("board must not be null", exception.getMessage());
     }
 
+    @Test
+    public void isInCheck_nullKingColor_throwsNullPointerException() {
+        Board board = boardWithKing(at(4, 4), WHITE);
+
+        NullPointerException exception = assertThrows(
+                NullPointerException.class,
+                () -> detector.isInCheck(board, null));
+        assertEquals("kingColor must not be null", exception.getMessage());
+    }
+
     private static Board rookLineBoard() {
         Board board = boardWithKing(at(0, 0), WHITE);
         place(board, at(0, 7), piece(ROOK, BLACK));
