@@ -31,7 +31,7 @@ public final class CheckDetector {
         return positions()
                 .filter(position -> isKing(board, position, kingColor))
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow(() -> invalidKingCount(kingColor));
     }
 
     private static boolean isKing(Board board, Position position, PieceColor color) {
@@ -39,6 +39,11 @@ public final class CheckDetector {
                 .filter(piece -> piece.getColor() == color)
                 .filter(piece -> piece.getType() == PieceType.KING)
                 .isPresent();
+    }
+
+    private static IllegalArgumentException invalidKingCount(PieceColor kingColor) {
+        return new IllegalArgumentException(
+                "board must contain exactly one " + kingColor + " king");
     }
 
     private static boolean isDetectedPiece(Board board, Position position) {
