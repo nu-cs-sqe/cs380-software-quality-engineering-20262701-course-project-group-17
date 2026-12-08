@@ -11,6 +11,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.text.MessageFormat;
 import java.util.ResourceBundle;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 public final class GameStatsView extends JPanel {
     private static final long serialVersionUID = 1L;
@@ -53,9 +55,20 @@ public final class GameStatsView extends JPanel {
         List<Piece> captured = turn.getCapturedBy(capturer);
         String pieces = captured.isEmpty()
                 ? messages.getString("game.none")
-                : "";
+                : captured.stream()
+                .map(this::pieceText)
+                .collect(Collectors.joining(" "));
         return format(
                 "game.captured", player.getName(), pieces);
+    }
+
+    private String pieceText(Piece piece) {
+        String color = piece.getColor()
+                .name().toLowerCase(Locale.ROOT);
+        String type = piece.getType()
+                .name().toLowerCase(Locale.ROOT);
+        return messages.getString(
+                "game.piece." + color + "." + type);
     }
 
     private JLabel addLabel(String name) {
