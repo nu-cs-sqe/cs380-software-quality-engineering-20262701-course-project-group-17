@@ -12,60 +12,75 @@ import java.util.ResourceBundle;
 
 public final class GameStatsView extends JPanel {
     private static final long serialVersionUID = 1L;
+    private static final int GAP = 8;
+
+    private final transient ResourceBundle messages;
+    private final transient Game game;
+    private final transient Turn turn;
+    private final JLabel currentTurnLabel;
 
     public GameStatsView(ResourceBundle messages, Game game, Turn turn) {
-        setLayout(new GridLayout(0, 1));
+        this.messages = messages;
+        this.game = game;
+        this.turn = turn;
+        setLayout(new GridLayout(0, 1, GAP, GAP));
         add(createLabel(
                 "white-player",
-                playerText(messages, game.getWhitePlayer())));
+                playerText(game.getWhitePlayer())));
         add(createLabel(
                 "black-player",
-                playerText(messages, game.getBlackPlayer())));
-
-        Player currentPlayer =
-                playerFor(game, turn.getCurrentColor());
-        add(createLabel(
-                "current-turn",
-                format(
-                        messages,
-                        "game.currentTurn",
-                        currentPlayer.getName(),
-                        colorText(messages, currentPlayer.getColor()))));
+                playerText(game.getBlackPlayer())));
+        currentTurnLabel = addLabel("current-turn");
+        refresh();
     }
 
-    private static Player playerFor(Game game, PieceColor color) {
-        return color == PieceColor.WHITE
-                ? game.getWhitePlayer()
-                : game.getBlackPlayer();
+    public void refresh() {
+        currentTurnLabel.setText(currentTurnText());
     }
 
-    private static JLabel createLabel(String name, String text) {
+    private JLabel addLabel(String name) {
+        JLabel label = createLabel(name, "");
+        add(label);
+        return label;
+    }
+
+    private static JLabel createLabel(
+            String name, String text) {
         JLabel label = new JLabel(text);
         label.setName(name);
         return label;
     }
 
-    private static String playerText(
-            ResourceBundle messages, Player player) {
+    private String playerText(Player player) {
         return format(
-                messages,
                 "game.player",
                 player.getName(),
-                colorText(messages, player.getColor()));
+                colorText(player.getColor()));
     }
 
-    private static String colorText(
-            ResourceBundle messages, PieceColor color) {
+    private String currentTurnText() {
+        Player player = playerFor(turn.getCurrentColor());
+        return format(
+                "game.currentTurn",
+                player.getName(),
+                colorText(player.getColor()));
+    }
+
+    private Player playerFor(PieceColor color) {
+        return color == PieceColor.WHITE
+                ? game.getWhitePlayer()
+                : game.getBlackPlayer();
+    }
+
+    private String colorText(PieceColor color) {
         String key = color == PieceColor.WHITE
                 ? "game.color.white"
                 : "game.color.black";
         return messages.getString(key);
     }
 
-    private static String format(
-            ResourceBundle messages,
-            String key,
-            Object... arguments) {
+    private String format(
+            String key, Object... arguments) {
         return MessageFormat.format(
                 messages.getString(key), arguments);
     }
