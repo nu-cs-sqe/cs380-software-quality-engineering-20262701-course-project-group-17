@@ -3,6 +3,8 @@ package domain;
 import domain.piece.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.*;
+
 import static domain.piece.PieceColor.*;
 import static domain.piece.PieceType.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -40,6 +42,16 @@ public class CheckDetectorTest {
         assertTrue(detector.isInCheck(board, BLACK));
     }
 
+    @Test
+    public void isInCheck_enemyQueenAttacksKing_reportsCheckWithoutChangingBoard() {
+        Board board = boardWithKing(at(3, 7), WHITE);
+        place(board, at(3, 0), piece(QUEEN, BLACK));
+        List<Optional<Piece>> before = snapshot(board);
+
+        assertTrue(detector.isInCheck(board, WHITE));
+        assertEquals(before, snapshot(board));
+    }
+
     private static Board rookLineBoard() {
         Board board = boardWithKing(at(0, 0), WHITE);
         place(board, at(0, 7), piece(ROOK, BLACK));
@@ -50,6 +62,16 @@ public class CheckDetectorTest {
         Board board = new Board();
         place(board, position, piece(KING, color));
         return board;
+    }
+
+    private static List<Optional<Piece>> snapshot(Board board) {
+        List<Optional<Piece>> pieces = new ArrayList<>();
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                pieces.add(board.getPiece(at(row, col)));
+            }
+        }
+        return List.copyOf(pieces);
     }
 
     private static void place(Board board, Position position, Piece piece) {
