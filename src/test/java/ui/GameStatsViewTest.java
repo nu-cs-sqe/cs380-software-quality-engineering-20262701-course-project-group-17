@@ -71,6 +71,21 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void constructor_newTurn_displaysNoCapturedPieces()
+            throws Exception {
+        onEdt(() -> {
+            Fixture fixture = new Fixture();
+
+            assertEquals(
+                    "TAKEN Alice / nothing",
+                    text(fixture.view, "white-captures"));
+            assertEquals(
+                    "TAKEN Bob / nothing",
+                    text(fixture.view, "black-captures"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves =
                 (board, position) -> movesFrom(position);
@@ -140,6 +155,8 @@ public class GameStatsViewTest {
                     {"game.color.white", "LIGHT"},
                     {"game.color.black", "DARK"},
                     {"game.currentTurn", "MOVE {0} / {1}"},
+                    {"game.captured", "TAKEN {0} / {1}"},
+                    {"game.none", "nothing"},
             };
         }
     }
