@@ -18,6 +18,26 @@ public class CheckDetectorTest {
         assertFalse(detector.isInCheck(board, WHITE));
     }
 
+    @Test
+    public void isInCheck_rookLineClearOrBlocked_stopsAtFirstOccupiedSquare() {
+        Board clear = rookLineBoard();
+        place(clear, at(7, 6), piece(KNIGHT, BLACK));
+        Board blackBlocker = rookLineBoard();
+        place(blackBlocker, at(0, 4), piece(KNIGHT, BLACK));
+        Board whiteBlocker = rookLineBoard();
+        place(whiteBlocker, at(0, 4), piece(KNIGHT, WHITE));
+
+        assertTrue(detector.isInCheck(clear, WHITE));
+        assertFalse(detector.isInCheck(blackBlocker, WHITE));
+        assertFalse(detector.isInCheck(whiteBlocker, WHITE));
+    }
+
+    private static Board rookLineBoard() {
+        Board board = boardWithKing(at(0, 0), WHITE);
+        place(board, at(0, 7), piece(ROOK, BLACK));
+        return board;
+    }
+
     private static Board boardWithKing(Position position, PieceColor color) {
         Board board = new Board();
         place(board, position, piece(KING, color));
