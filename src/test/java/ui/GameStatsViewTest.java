@@ -221,6 +221,21 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void constructor_nullGame_throwsNullPointerException()
+            throws Exception {
+        onEdt(() -> {
+            NullPointerException exception = assertThrows(
+                    NullPointerException.class,
+                    () -> new GameStatsView(
+                            new TestMessages(), null, null));
+
+            assertEquals(
+                    "game must not be null",
+                    exception.getMessage());
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves =
                 (board, position) -> movesFrom(position);
