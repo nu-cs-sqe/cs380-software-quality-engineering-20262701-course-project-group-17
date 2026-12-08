@@ -14,6 +14,7 @@ import java.text.MessageFormat;
 import java.util.ResourceBundle;
 import java.util.Locale;
 import java.util.stream.Collectors;
+import java.util.Objects;
 
 
 public final class GameStatsView extends JPanel {
@@ -29,7 +30,8 @@ public final class GameStatsView extends JPanel {
     private final JLabel statusLabel;
 
     public GameStatsView(ResourceBundle messages, Game game, Turn turn) {
-        this.messages = messages;
+        this.messages = Objects.requireNonNull(
+                messages, "messages must not be null");
         this.game = game;
         this.turn = turn;
         statusLabel = addLabel("game-status");
