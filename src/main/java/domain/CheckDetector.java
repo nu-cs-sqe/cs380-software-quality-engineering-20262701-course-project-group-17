@@ -13,7 +13,8 @@ public final class CheckDetector {
                     PieceType.BISHOP,
                     PieceType.QUEEN,
                     PieceType.KNIGHT,
-                    PieceType.PAWN);
+                    PieceType.PAWN,
+                    PieceType.KING);
 
     private final PieceMoves pieceMoves = new PieceMoves();
 
