@@ -11,6 +11,14 @@ public final class Main {
     private Main() {
     }
 
+    public static void main(String[] args) {
+        launch(Main::showApplication);
+    }
+
+    static void launch(Runnable action) {
+        SwingUtilities.invokeLater(action);
+    }
+
     static JPanel createContent(ResourceBundle messages) {
         ResourceBundle checkedMessages =
                 Objects.requireNonNull(
@@ -48,5 +56,25 @@ public final class Main {
                 BorderLayout.CENTER);
         content.revalidate();
         content.repaint();
+
+        Window window =
+                SwingUtilities.getWindowAncestor(content);
+        if (window != null) {
+            window.pack();
+        }
+    }
+
+    private static void showApplication() {
+        ResourceBundle messages =
+                ResourceBundle.getBundle("messages");
+        JFrame frame = new JFrame(
+                messages.getString("welcome.title"));
+        frame.setDefaultCloseOperation(
+                JFrame.EXIT_ON_CLOSE);
+        frame.setContentPane(
+                createContent(messages));
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
     }
 }
