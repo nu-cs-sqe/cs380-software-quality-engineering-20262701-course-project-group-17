@@ -27,6 +27,71 @@ public class MainTest {
         });
     }
 
+    @Test
+    public void createContent_validNames_displaysGameScreen()
+            throws Exception {
+        onEdt(() -> {
+            JPanel content =
+                    Main.createContent(new TestMessages());
+
+            enterNamesAndStart(
+                    content, "Alice", "Bob");
+
+            MainView gameScreen =
+                    descendant(content, MainView.class);
+
+            assertEquals(
+                    "PLAYER Alice / LIGHT",
+                    component(
+                            gameScreen,
+                            JLabel.class,
+                            "white-player").getText());
+            assertEquals(
+                    "♜",
+                    component(
+                            gameScreen,
+                            JButton.class,
+                            "square-0-0").getText());
+            assertFalse(
+                    hasComponent(
+                            content,
+                            WelcomeView.class));
+        });
+    }
+
+    private static void enterNamesAndStart(
+            Container root,
+            String playerOne,
+            String playerTwo) {
+        component(
+                root,
+                JTextField.class,
+                "player-one-name").setText(playerOne);
+        component(
+                root,
+                JTextField.class,
+                "player-two-name").setText(playerTwo);
+        component(
+                root,
+                JButton.class,
+                "start-game").doClick(0);
+    }
+
+    private static <T extends Component> T component(
+            Container root,
+            Class<T> type,
+            String name) {
+        return descendants(root)
+                .filter(type::isInstance)
+                .map(type::cast)
+                .filter(child ->
+                        name.equals(child.getName()))
+                .findFirst()
+                .orElseThrow(() ->
+                        new AssertionError(
+                                "missing component: " + name));
+    }
+
     private static <T extends Component> T descendant(
             Container root, Class<T> type) {
         return descendants(root)
@@ -82,6 +147,13 @@ public class MainTest {
                     {"welcome.start", "Start Game"},
                     {"welcome.error.invalidName",
                             "Invalid names"},
+                    {"game.player", "PLAYER {0} / {1}"},
+                    {"game.color.white", "LIGHT"},
+                    {"game.color.black", "DARK"},
+                    {"game.currentTurn", "MOVE {0} / {1}"},
+                    {"game.captured", "TAKEN {0} / {1}"},
+                    {"game.none", "nothing"},
+                    {"game.status.playing", "PLAYING"},
             };
         }
     }
