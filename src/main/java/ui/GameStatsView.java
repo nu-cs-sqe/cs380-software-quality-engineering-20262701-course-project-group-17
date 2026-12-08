@@ -44,6 +44,11 @@ public final class GameStatsView extends JPanel {
         refresh();
     }
 
+    public void showCheck() {
+        statusLabel.setText(
+                messages.getString("game.status.check"));
+    }
+
     public void refresh() {
         currentTurnLabel.setText(currentTurnText());
         whiteCapturesLabel.setText(
