@@ -158,6 +158,21 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void refresh_whiteResigns_displaysBlackWinner()
+            throws Exception {
+        onEdt(() -> {
+            Fixture fixture = new Fixture();
+            fixture.turn.resign();
+
+            fixture.view.refresh();
+
+            assertEquals(
+                    "WIN Bob / DARK / gave-up",
+                    text(fixture.view, "game-status"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves =
                 (board, position) -> movesFrom(position);
@@ -251,6 +266,8 @@ public class GameStatsViewTest {
                     {"game.piece.white.pawn", "white-pawn"},
                     {"game.status.playing", "PLAYING"},
                     {"game.status.check", "CHECK"},
+                    {"game.result.win", "WIN {0} / {1} / {2}"},
+                    {"game.reason.resignation", "gave-up"},
             };
         }
     }
