@@ -204,6 +204,23 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void constructor_nullMessages_throwsNullPointerException()
+            throws Exception {
+        onEdt(() -> {
+            Game game = new Game("Alice", "Bob");
+
+            NullPointerException exception = assertThrows(
+                    NullPointerException.class,
+                    () -> new GameStatsView(
+                            null, game, newTurn(game)));
+
+            assertEquals(
+                    "messages must not be null",
+                    exception.getMessage());
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves =
                 (board, position) -> movesFrom(position);
