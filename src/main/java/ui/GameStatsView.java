@@ -34,7 +34,8 @@ public final class GameStatsView extends JPanel {
                 messages, "messages must not be null");
         this.game = Objects.requireNonNull(
                 game, "game must not be null");
-        this.turn = turn;
+        this.turn = Objects.requireNonNull(
+                turn, "turn must not be null");
         statusLabel = addLabel("game-status");
         setLayout(new GridLayout(0, 1, GAP, GAP));
         add(createLabel(
