@@ -7,6 +7,7 @@ import java.awt.*;
 import java.util.Arrays;
 import java.util.ListResourceBundle;
 import java.util.stream.Stream;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -85,6 +86,19 @@ public class MainTest {
                             JLabel.class,
                             "validation-message").isVisible());
         });
+    }
+
+    @Test
+    public void launch_action_runsOnEventDispatchThread()
+            throws Exception {
+        AtomicBoolean ranOnEdt =
+                new AtomicBoolean();
+
+        Main.launch(() -> ranOnEdt.set(
+                SwingUtilities.isEventDispatchThread()));
+
+        SwingUtilities.invokeAndWait(
+                () -> assertTrue(ranOnEdt.get()));
     }
 
     private static void enterNamesAndStart(
