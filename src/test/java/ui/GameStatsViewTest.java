@@ -28,6 +28,17 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void constructor_game_displaysBlackPlayerAndColor() throws Exception {
+        onEdt(() -> {
+            Fixture fixture = new Fixture();
+
+            assertEquals(
+                    "PLAYER Bob / DARK",
+                    text(fixture.view, "black-player"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves = (board, position) -> Set.of();
         PieceSelection selection =
