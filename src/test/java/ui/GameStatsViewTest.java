@@ -128,6 +128,18 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void constructor_gameInProgress_displaysPlayingStatus()
+            throws Exception {
+        onEdt(() -> {
+            Fixture fixture = new Fixture();
+
+            assertEquals(
+                    "PLAYING",
+                    text(fixture.view, "game-status"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves =
                 (board, position) -> movesFrom(position);
@@ -219,6 +231,7 @@ public class GameStatsViewTest {
                     {"game.none", "nothing"},
                     {"game.piece.black.pawn", "black-pawn"},
                     {"game.piece.white.pawn", "white-pawn"},
+                    {"game.status.playing", "PLAYING"},
             };
         }
     }
