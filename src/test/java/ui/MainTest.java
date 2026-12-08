@@ -34,7 +34,6 @@ public class MainTest {
         onEdt(() -> {
             JPanel content =
                     Main.createContent(new TestMessages());
-
             enterNamesAndStart(
                     content, "Alice", "Bob");
 
@@ -43,20 +42,12 @@ public class MainTest {
 
             assertEquals(
                     "PLAYER Alice / LIGHT",
-                    component(
-                            gameScreen,
-                            JLabel.class,
-                            "white-player").getText());
+                    labelText(gameScreen, "white-player"));
             assertEquals(
                     "♜",
-                    component(
-                            gameScreen,
-                            JButton.class,
-                            "square-0-0").getText());
+                    buttonText(gameScreen, "square-0-0"));
             assertFalse(
-                    hasComponent(
-                            content,
-                            WelcomeView.class));
+                    hasComponent(content, WelcomeView.class));
         });
     }
 
@@ -72,19 +63,13 @@ public class MainTest {
             enterNamesAndStart(
                     content, "   ", "Bob");
 
-            WelcomeView visible =
-                    descendant(content, WelcomeView.class);
-
-            assertSame(original, visible);
+            assertSame(
+                    original,
+                    descendant(content, WelcomeView.class));
             assertFalse(
-                    hasComponent(
-                            content,
-                            MainView.class));
+                    hasComponent(content, MainView.class));
             assertTrue(
-                    component(
-                            content,
-                            JLabel.class,
-                            "validation-message").isVisible());
+                    isVisible(content, "validation-message"));
         });
     }
 
@@ -99,6 +84,30 @@ public class MainTest {
 
         SwingUtilities.invokeAndWait(
                 () -> assertTrue(ranOnEdt.get()));
+    }
+
+    private static String labelText(
+            Container root, String name) {
+        return component(
+                root,
+                JLabel.class,
+                name).getText();
+    }
+
+    private static String buttonText(
+            Container root, String name) {
+        return component(
+                root,
+                JButton.class,
+                name).getText();
+    }
+
+    private static boolean isVisible(
+            Container root, String name) {
+        return component(
+                root,
+                JLabel.class,
+                name).isVisible();
     }
 
     private static void enterNamesAndStart(
@@ -183,12 +192,12 @@ public class MainTest {
             return new Object[][] {
                     {"welcome.title", "Chess"},
                     {"welcome.playerOne",
-                            "Player 1 name (White)"},
+                        "Player 1 name (White)"},
                     {"welcome.playerTwo",
-                            "Player 2 name (Black)"},
+                        "Player 2 name (Black)"},
                     {"welcome.start", "Start Game"},
                     {"welcome.error.invalidName",
-                            "Invalid names"},
+                        "Invalid names"},
                     {"game.player", "PLAYER {0} / {1}"},
                     {"game.color.white", "LIGHT"},
                     {"game.color.black", "DARK"},

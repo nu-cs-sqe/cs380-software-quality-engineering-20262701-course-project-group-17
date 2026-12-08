@@ -73,29 +73,29 @@ public class MainViewTest {
             throws Exception {
         onEdt(() -> {
             Game game = new Game("Alice", "Bob");
-
             MainView view =
                     new MainView(new TestMessages(), game);
 
-            assertEquals(
-                    "PLAYER Alice / LIGHT",
-                    component(
-                            view,
-                            JLabel.class,
-                            "white-player").getText());
-            assertEquals(
-                    "PLAYER Bob / DARK",
-                    component(
-                            view,
-                            JLabel.class,
-                            "black-player").getText());
-            assertEquals(
-                    "MOVE Alice / LIGHT",
-                    component(
-                            view,
-                            JLabel.class,
-                            "current-turn").getText());
+            assertText(
+                    view, "white-player",
+                    "PLAYER Alice / LIGHT");
+            assertText(
+                    view, "black-player",
+                    "PLAYER Bob / DARK");
+            assertText(
+                    view, "current-turn",
+                    "MOVE Alice / LIGHT");
         });
+    }
+
+    private static void assertText(
+            Container root, String name, String expected) {
+        assertEquals(
+                expected,
+                component(
+                        root,
+                        JLabel.class,
+                        name).getText());
     }
 
     private static <T extends Component> T component(
