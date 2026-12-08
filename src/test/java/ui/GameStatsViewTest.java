@@ -173,6 +173,22 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void refresh_blackResigns_displaysWhiteWinner()
+            throws Exception {
+        onEdt(() -> {
+            Fixture fixture = new Fixture();
+            playWhiteMove(fixture.turn);
+            fixture.turn.resign();
+
+            fixture.view.refresh();
+
+            assertEquals(
+                    "WIN Alice / LIGHT / gave-up",
+                    text(fixture.view, "game-status"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves =
                 (board, position) -> movesFrom(position);
