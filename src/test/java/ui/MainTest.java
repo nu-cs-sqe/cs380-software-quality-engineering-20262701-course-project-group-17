@@ -59,6 +59,34 @@ public class MainTest {
         });
     }
 
+    @Test
+    public void createContent_invalidNames_keepsWelcomeScreen()
+            throws Exception {
+        onEdt(() -> {
+            JPanel content =
+                    Main.createContent(new TestMessages());
+            WelcomeView original =
+                    descendant(content, WelcomeView.class);
+
+            enterNamesAndStart(
+                    content, "   ", "Bob");
+
+            WelcomeView visible =
+                    descendant(content, WelcomeView.class);
+
+            assertSame(original, visible);
+            assertFalse(
+                    hasComponent(
+                            content,
+                            MainView.class));
+            assertTrue(
+                    component(
+                            content,
+                            JLabel.class,
+                            "validation-message").isVisible());
+        });
+    }
+
     private static void enterNamesAndStart(
             Container root,
             String playerOne,
