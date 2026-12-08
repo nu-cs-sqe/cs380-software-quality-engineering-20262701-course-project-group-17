@@ -1,0 +1,34 @@
+@startuml
+title Capture a Piece - Class Diagram
+
+package domain {
+    class Turn {
+        - board: Board
+        - selection: PieceSelection
+        - capturedPieces: CapturedPieces
+        - currentColor: PieceColor
+        + Turn(board: Board, selection: PieceSelection)
+        + click(position: Position): void
+        + getCurrentColor(): PieceColor
+        + getCapturedBy(capturer: PieceColor): List<Piece>
+    }
+
+    class CapturedPieces {
+        - pieces: List<Piece>
+        + add(piece: Piece): void
+        + getCapturedBy(capturer: PieceColor): List<Piece>
+    }
+
+    class Board {
+        + movePiece(from: Position, to: Position): Optional<Piece>
+    }
+
+    class PieceSelection
+    class Piece
+}
+
+Turn --> Board
+Turn --> PieceSelection
+Turn *-- CapturedPieces
+CapturedPieces o-- "0..30" Piece
+@enduml
