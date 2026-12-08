@@ -283,6 +283,38 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void constructor_chineseBundle_displaysChineseText()
+            throws Exception {
+        onEdt(() -> {
+            ResourceBundle messages =
+                    ResourceBundle.getBundle(
+                            "messages",
+                            Locale.SIMPLIFIED_CHINESE);
+            Game game = new Game("Alice", "Bob");
+            Turn turn = newTurn(game);
+            GameStatsView view =
+                    new GameStatsView(messages, game, turn);
+
+            assertEquals(
+                    "Alice（白方）",
+                    text(view, "white-player"));
+            assertEquals(
+                    "当前回合：Alice（白方）",
+                    text(view, "current-turn"));
+            assertEquals(
+                    "Alice 已吃棋子：无",
+                    text(view, "white-captures"));
+
+            turn.resign();
+            view.refresh();
+
+            assertEquals(
+                    "Bob（黑方）因认输获胜。",
+                    text(view, "game-status"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves =
                 (board, position) -> movesFrom(position);
