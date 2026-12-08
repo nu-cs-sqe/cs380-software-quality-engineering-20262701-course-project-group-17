@@ -2,7 +2,14 @@ package ui;
 
 import domain.Game;
 import org.junit.jupiter.api.Test;
+import domain.Position;
+import domain.piece.Piece;
+import domain.piece.PieceColor;
+import domain.piece.PieceType;
 
+import java.awt.*;
+import java.util.Arrays;
+import java.util.stream.Stream;
 import javax.swing.*;
 import java.util.ListResourceBundle;
 
@@ -40,7 +47,56 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void constructor_game_displaysItsBoard()
+            throws Exception {
+        onEdt(() -> {
+            Game game = new Game("Alice", "Bob");
+            game.getBoard().placePiece(
+                    new Position(3, 4),
+                    new Piece(
+                            PieceType.QUEEN,
+                            PieceColor.WHITE));
 
+            MainView view =
+                    new MainView(new TestMessages(), game);
+
+            JButton square = component(
+                    view, JButton.class, "square-3-4");
+
+            assertEquals("♕", square.getText());
+        });
+    }
+
+    private static <T extends Component> T component(
+            Container root, Class<T> type, String name) {
+        return descendants(root)
+                .filter(type::isInstance)
+                .map(type::cast)
+                .filter(child -> name.equals(child.getName()))
+                .findFirst()
+                .orElseThrow(() ->
+                        new AssertionError(
+                                "missing component: " + name));
+    }
+
+    private static Stream<Component> descendants(
+            Container root) {
+        return Arrays.stream(root.getComponents())
+                .flatMap(
+                        MainViewTest::componentAndDescendants);
+    }
+
+    private static Stream<Component> componentAndDescendants(
+            Component component) {
+        Stream<Component> current = Stream.of(component);
+        if (component instanceof Container) {
+            return Stream.concat(
+                    current,
+                    descendants((Container) component));
+        }
+        return current;
+    }
 
     private static void onEdt(Runnable action) throws Exception {
         SwingUtilities.invokeAndWait(action);
