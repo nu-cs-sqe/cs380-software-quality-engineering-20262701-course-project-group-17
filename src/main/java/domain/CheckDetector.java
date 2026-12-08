@@ -7,15 +7,6 @@ import java.util.*;
 import java.util.stream.*;
 
 public final class CheckDetector {
-    private static final Set<PieceType> DETECTED_TYPES =
-            Set.of(
-                    PieceType.ROOK,
-                    PieceType.BISHOP,
-                    PieceType.QUEEN,
-                    PieceType.KNIGHT,
-                    PieceType.PAWN,
-                    PieceType.KING);
-
     private final PieceMoves pieceMoves = new PieceMoves();
 
     public boolean isInCheck(Board board, PieceColor kingColor) {
@@ -23,7 +14,7 @@ public final class CheckDetector {
         Objects.requireNonNull(kingColor, "kingColor must not be null");
         Position king = findKing(board, kingColor);
         return positions()
-                .filter(position -> isDetectedPiece(board, position))
+                .filter(position -> isOccupied(board, position))
                 .anyMatch(position -> pieceMoves.from(board, position).contains(king));
     }
 
@@ -49,10 +40,8 @@ public final class CheckDetector {
                 "board must contain exactly one " + kingColor + " king");
     }
 
-    private static boolean isDetectedPiece(Board board, Position position) {
-        return board.getPiece(position)
-                .filter(piece -> DETECTED_TYPES.contains(piece.getType()))
-                .isPresent();
+    private static boolean isOccupied(Board board, Position position) {
+        return board.getPiece(position).isPresent();
     }
 
     private static Stream<Position> positions() {
