@@ -76,6 +76,14 @@ public class CheckDetectorTest {
         assertFalse(detector.isInCheck(directlyAhead, WHITE));
     }
 
+    @Test
+    public void isInCheck_enemyKingIsAdjacent_returnsTrue() {
+        Board board = boardWithKing(at(4, 4), WHITE);
+        place(board, at(3, 3), piece(KING, BLACK));
+
+        assertTrue(detector.isInCheck(board, WHITE));
+    }
+
     private static Board rookLineBoard() {
         Board board = boardWithKing(at(0, 0), WHITE);
         place(board, at(0, 7), piece(ROOK, BLACK));
