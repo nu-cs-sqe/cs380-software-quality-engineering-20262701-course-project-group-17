@@ -42,4 +42,10 @@ Reports: `build/reports/tests`, `build/reports/jacoco`, `build/reports/checkstyl
 SpotBugs checks all main and test code. `config/spotbugs/exclude.xml` has one exclusion:
 - `EI_EXPOSE_REP` on `domain.Game.getBoard()`. Once `Board` gained `movePiece`, SpotBugs treats it as mutable and flags returning it. `Game` shares its one live board on purpose, so moves made during the game show up on the board the UI draws. Returning a copy would hide every move.
 ### Others
-N/A
+- BoardView TC6 TDD verification exception. The RED test was committed
+  before implementation, but the GREEN implementation was committed before
+  the functional test and full quality gates were rerun. The TC6 test later
+  passed; Checkstyle found only an `@CsvSource` indentation issue, which was
+  corrected in commit `e5530c2`. Following an email exchange with Prof. Yiji
+  on December 7, 2026, the instructor granted an exception and confirmed
+  that the feature did not need to be redone.
