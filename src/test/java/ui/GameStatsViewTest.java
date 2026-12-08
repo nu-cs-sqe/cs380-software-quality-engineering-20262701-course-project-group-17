@@ -13,10 +13,16 @@ import java.util.ListResourceBundle;
 import java.util.ResourceBundle;
 import java.util.Set;
 import java.util.stream.Stream;
+import domain.Position;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GameStatsViewTest {
+    private static final Position WHITE_PAWN =
+            new Position(6, 4);
+    private static final Position WHITE_PAWN_TARGET =
+            new Position(4, 4);
+
     @Test
     public void constructor_game_displaysWhitePlayerAndColor() throws Exception {
         onEdt(() -> {
@@ -50,11 +56,39 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void refresh_afterWhiteMoves_displaysBlackToMove()
+            throws Exception {
+        onEdt(() -> {
+            Fixture fixture = new Fixture();
+            playWhiteMove(fixture.turn);
+
+            fixture.view.refresh();
+
+            assertEquals(
+                    "MOVE Bob / DARK",
+                    text(fixture.view, "current-turn"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
-        LegalMoves legalMoves = (board, position) -> Set.of();
+        LegalMoves legalMoves =
+                (board, position) -> movesFrom(position);
         PieceSelection selection =
                 new PieceSelection(game.getBoard(), legalMoves);
         return new Turn(game.getBoard(), selection);
+    }
+
+    private static Set<Position> movesFrom(Position position) {
+        if (WHITE_PAWN.equals(position)) {
+            return Set.of(WHITE_PAWN_TARGET);
+        }
+        return Set.of();
+    }
+
+    private static void playWhiteMove(Turn turn) {
+        turn.click(WHITE_PAWN);
+        turn.click(WHITE_PAWN_TARGET);
     }
 
     private static String text(Container root, String name) {
