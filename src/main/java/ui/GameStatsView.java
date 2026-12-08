@@ -5,6 +5,7 @@ import domain.Player;
 import domain.Turn;
 import domain.piece.PieceColor;
 import domain.piece.Piece;
+import domain.GameResult;
 
 import java.util.List;
 import javax.swing.*;
@@ -13,6 +14,7 @@ import java.text.MessageFormat;
 import java.util.ResourceBundle;
 import java.util.Locale;
 import java.util.stream.Collectors;
+
 
 public final class GameStatsView extends JPanel {
     private static final long serialVersionUID = 1L;
@@ -59,7 +61,28 @@ public final class GameStatsView extends JPanel {
     }
 
     private String statusText() {
-        return messages.getString("game.status.playing");
+        if (turn.getResult().isEmpty()) {
+            return messages.getString("game.status.playing");
+        }
+        return winnerText(turn.getResult().orElseThrow());
+    }
+
+    private String winnerText(GameResult result) {
+        PieceColor winner =
+                result.getWinner().orElseThrow();
+        Player player = playerFor(winner);
+        return format(
+                "game.result.win",
+                player.getName(),
+                colorText(winner),
+                reasonText(result));
+    }
+
+    private String reasonText(GameResult result) {
+        String reason = result.getReason()
+                .name().toLowerCase(Locale.ROOT);
+        return messages.getString(
+                "game.reason." + reason);
     }
 
     private String capturedText(PieceColor capturer) {
