@@ -32,6 +32,14 @@ public class CheckDetectorTest {
         assertFalse(detector.isInCheck(whiteBlocker, WHITE));
     }
 
+    @Test
+    public void isInCheck_enemyBishopConnectsOppositeCorners_returnsTrue() {
+        Board board = boardWithKing(at(0, 0), BLACK);
+        place(board, at(7, 7), piece(BISHOP, WHITE));
+
+        assertTrue(detector.isInCheck(board, BLACK));
+    }
+
     private static Board rookLineBoard() {
         Board board = boardWithKing(at(0, 0), WHITE);
         place(board, at(0, 7), piece(ROOK, BLACK));
