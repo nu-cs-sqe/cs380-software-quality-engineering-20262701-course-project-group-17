@@ -26,6 +26,8 @@ public class GameStatsViewTest {
             new Position(1, 3);
     private static final Position CAPTURE_SQUARE =
             new Position(3, 3);
+    private static final Position BLACK_QUEEN =
+            new Position(0, 3);
 
     @Test
     public void constructor_game_displaysWhitePlayerAndColor() throws Exception {
@@ -108,6 +110,24 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void refresh_afterBlackRecaptures_displaysBothPawns()
+            throws Exception {
+        onEdt(() -> {
+            Fixture fixture = new Fixture();
+            playBlackRecapture(fixture.turn);
+
+            fixture.view.refresh();
+
+            assertEquals(
+                    "TAKEN Alice / black-pawn",
+                    text(fixture.view, "white-captures"));
+            assertEquals(
+                    "TAKEN Bob / white-pawn",
+                    text(fixture.view, "black-captures"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves =
                 (board, position) -> movesFrom(position);
@@ -121,10 +141,16 @@ public class GameStatsViewTest {
             return Set.of(WHITE_PAWN_TARGET);
         }
         if (BLACK_PAWN.equals(position)
-                || WHITE_PAWN_TARGET.equals(position)) {
+                || WHITE_PAWN_TARGET.equals(position) || BLACK_QUEEN.equals(position)) {
             return Set.of(CAPTURE_SQUARE);
         }
         return Set.of();
+    }
+
+    private static void playBlackRecapture(Turn turn) {
+        playWhiteCapture(turn);
+        turn.click(BLACK_QUEEN);
+        turn.click(CAPTURE_SQUARE);
     }
 
     private static void playWhiteCapture(Turn turn) {
@@ -192,6 +218,7 @@ public class GameStatsViewTest {
                     {"game.captured", "TAKEN {0} / {1}"},
                     {"game.none", "nothing"},
                     {"game.piece.black.pawn", "black-pawn"},
+                    {"game.piece.white.pawn", "white-pawn"},
             };
         }
     }
