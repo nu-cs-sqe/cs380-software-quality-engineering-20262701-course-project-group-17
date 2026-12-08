@@ -28,10 +28,13 @@ public final class CheckDetector {
     }
 
     private static Position findKing(Board board, PieceColor kingColor) {
-        return positions()
+        List<Position> kings = positions()
                 .filter(position -> isKing(board, position, kingColor))
-                .findFirst()
-                .orElseThrow(() -> invalidKingCount(kingColor));
+                .collect(Collectors.toList());
+        if (kings.size() != 1) {
+            throw invalidKingCount(kingColor);
+        }
+        return kings.get(0);
     }
 
     private static boolean isKing(Board board, Position position, PieceColor color) {
