@@ -39,6 +39,17 @@ public class GameStatsViewTest {
         });
     }
 
+    @Test
+    public void constructor_newTurn_displaysWhiteToMove() throws Exception {
+        onEdt(() -> {
+            Fixture fixture = new Fixture();
+
+            assertEquals(
+                    "MOVE Alice / LIGHT",
+                    text(fixture.view, "current-turn"));
+        });
+    }
+
     private static Turn newTurn(Game game) {
         LegalMoves legalMoves = (board, position) -> Set.of();
         PieceSelection selection =
@@ -93,7 +104,8 @@ public class GameStatsViewTest {
             return new Object[][] {
                     {"game.player", "PLAYER {0} / {1}"},
                     {"game.color.white", "LIGHT"},
-                    {"game.color.black", "DARK"}
+                    {"game.color.black", "DARK"},
+                    {"game.currentTurn", "MOVE {0} / {1}"},
             };
         }
     }
