@@ -103,6 +103,16 @@ public class CheckDetectorTest {
         assertEquals("kingColor must not be null", exception.getMessage());
     }
 
+    @Test
+    public void isInCheck_noKingOfRequestedColor_throwsIllegalArgumentException() {
+        Board board = new Board();
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> detector.isInCheck(board, WHITE));
+        assertEquals("board must contain exactly one WHITE king", exception.getMessage());
+    }
+
     private static Board rookLineBoard() {
         Board board = boardWithKing(at(0, 0), WHITE);
         place(board, at(0, 7), piece(ROOK, BLACK));
