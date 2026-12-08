@@ -4,7 +4,9 @@ import domain.Game;
 import domain.Player;
 import domain.Turn;
 import domain.piece.PieceColor;
+import domain.piece.Piece;
 
+import java.util.List;
 import javax.swing.*;
 import java.awt.*;
 import java.text.MessageFormat;
@@ -18,6 +20,8 @@ public final class GameStatsView extends JPanel {
     private final transient Game game;
     private final transient Turn turn;
     private final JLabel currentTurnLabel;
+    private final JLabel whiteCapturesLabel;
+    private final JLabel blackCapturesLabel;
 
     public GameStatsView(ResourceBundle messages, Game game, Turn turn) {
         this.messages = messages;
@@ -31,11 +35,27 @@ public final class GameStatsView extends JPanel {
                 "black-player",
                 playerText(game.getBlackPlayer())));
         currentTurnLabel = addLabel("current-turn");
+        whiteCapturesLabel = addLabel("white-captures");
+        blackCapturesLabel = addLabel("black-captures");
         refresh();
     }
 
     public void refresh() {
         currentTurnLabel.setText(currentTurnText());
+        whiteCapturesLabel.setText(
+                capturedText(PieceColor.WHITE));
+        blackCapturesLabel.setText(
+                capturedText(PieceColor.BLACK));
+    }
+
+    private String capturedText(PieceColor capturer) {
+        Player player = playerFor(capturer);
+        List<Piece> captured = turn.getCapturedBy(capturer);
+        String pieces = captured.isEmpty()
+                ? messages.getString("game.none")
+                : "";
+        return format(
+                "game.captured", player.getName(), pieces);
     }
 
     private JLabel addLabel(String name) {
