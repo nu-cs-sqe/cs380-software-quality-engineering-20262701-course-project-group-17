@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Each exclusion needs a matching entry in the README under Exceptions. -->
 <FindBugsFilter>
+    <!-- Game shares its live Board on purpose; see README, Exceptions, Static Analysis. -->
+    <Match>
+        <Class name="domain.Game"/>
+        <Method name="getBoard"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
 </FindBugsFilter>
