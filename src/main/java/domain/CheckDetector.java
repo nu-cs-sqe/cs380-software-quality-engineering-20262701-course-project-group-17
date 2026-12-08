@@ -8,7 +8,7 @@ import java.util.stream.*;
 
 public final class CheckDetector {
     private static final Set<PieceType> DETECTED_TYPES =
-            Set.of(PieceType.ROOK);
+            Set.of(PieceType.ROOK, PieceType.BISHOP);
 
     private final PieceMoves pieceMoves = new PieceMoves();
 
