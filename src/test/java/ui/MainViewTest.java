@@ -68,6 +68,36 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void constructor_game_displaysItsPlayersAndTurn()
+            throws Exception {
+        onEdt(() -> {
+            Game game = new Game("Alice", "Bob");
+
+            MainView view =
+                    new MainView(new TestMessages(), game);
+
+            assertEquals(
+                    "PLAYER Alice / LIGHT",
+                    component(
+                            view,
+                            JLabel.class,
+                            "white-player").getText());
+            assertEquals(
+                    "PLAYER Bob / DARK",
+                    component(
+                            view,
+                            JLabel.class,
+                            "black-player").getText());
+            assertEquals(
+                    "MOVE Alice / LIGHT",
+                    component(
+                            view,
+                            JLabel.class,
+                            "current-turn").getText());
+        });
+    }
+
     private static <T extends Component> T component(
             Container root, Class<T> type, String name) {
         return descendants(root)
@@ -106,7 +136,15 @@ public class MainViewTest {
             extends ListResourceBundle {
         @Override
         protected Object[][] getContents() {
-            return new Object[0][0];
+            return new Object[][] {
+                    {"game.player", "PLAYER {0} / {1}"},
+                    {"game.color.white", "LIGHT"},
+                    {"game.color.black", "DARK"},
+                    {"game.currentTurn", "MOVE {0} / {1}"},
+                    {"game.captured", "TAKEN {0} / {1}"},
+                    {"game.none", "nothing"},
+                    {"game.status.playing", "PLAYING"},
+            };
         }
     }
 }
