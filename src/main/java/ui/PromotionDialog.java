@@ -18,8 +18,8 @@ public final class PromotionDialog implements PromotionChooser {
     }
 
     PromotionDialog(ResourceBundle messages, OptionAsker asker) {
-        this.messages = messages;
-        this.asker = asker;
+        this.messages = Objects.requireNonNull(messages, "messages must not be null");
+        this.asker = Objects.requireNonNull(asker, "asker must not be null");
     }
 
     @Override
