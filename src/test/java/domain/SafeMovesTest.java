@@ -118,6 +118,23 @@ public class SafeMovesTest {
         assertEquals("position must not be null", nullPosition.getMessage());
     }
 
+    @Test
+    public void from_enPassantExposesKing_isRemoved() {
+        Board board = enPassantOnKingsRow();
+        board.placePiece(at(3, 7), new Piece(ROOK, BLACK));
+
+        assertEquals(Set.of(at(2, 4)), safeMoves.from(board, at(3, 4)));
+    }
+
+    private static Board enPassantOnKingsRow() {
+        Board board = new Board();
+        board.placePiece(at(3, 0), new Piece(KING, WHITE));
+        board.placePiece(at(3, 4), new Piece(PAWN, WHITE));
+        board.placePiece(at(1, 3), new Piece(PAWN, BLACK));
+        board.movePiece(at(1, 3), at(3, 3));
+        return board;
+    }
+
     private static Board kingCheckedByQueen() {
         Board board = new Board();
         board.placePiece(at(7, 4), new Piece(KING, WHITE));
