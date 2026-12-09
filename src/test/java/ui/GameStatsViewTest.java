@@ -1,39 +1,23 @@
 package ui;
 
-import domain.Game;
-import domain.LegalMoves;
-import domain.PieceSelection;
-import domain.Turn;
-import domain.Position;
+import domain.*;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Arrays;
-import java.util.ListResourceBundle;
-import java.util.ResourceBundle;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Stream;
-import java.util.Locale;
-
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GameStatsViewTest {
-    private static final Position WHITE_PAWN =
-            new Position(6, 4);
-    private static final Position WHITE_PAWN_TARGET =
-            new Position(4, 4);
-    private static final Position BLACK_PAWN =
-            new Position(1, 3);
-    private static final Position CAPTURE_SQUARE =
-            new Position(3, 3);
-    private static final Position BLACK_QUEEN =
-            new Position(0, 3);
-    private static final Position BLACK_ROOK =
-            new Position(0, 0);
-    private static final Position CHECKING_ROOK =
-            new Position(5, 4);
+    private static final Position WHITE_PAWN = new Position(6, 4);
+    private static final Position WHITE_PAWN_TARGET = new Position(4, 4);
+    private static final Position BLACK_PAWN = new Position(1, 3);
+    private static final Position CAPTURE_SQUARE = new Position(3, 3);
+    private static final Position BLACK_QUEEN = new Position(0, 3);
+    private static final Position BLACK_ROOK = new Position(0, 0);
+    private static final Position CHECKING_ROOK = new Position(5, 4);
 
     @Test
     public void constructor_game_displaysWhitePlayerAndColor() throws Exception {
