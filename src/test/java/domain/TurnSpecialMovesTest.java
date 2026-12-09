@@ -4,6 +4,7 @@ import domain.move.PieceMoves;
 import domain.piece.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,6 +41,18 @@ public class TurnSpecialMovesTest {
         assertEquals(Optional.of(new Piece(PieceType.QUEEN, PieceColor.WHITE)), board.getPiece(at(0, 0)));
     }
 
+    @Test
+    public void click_whitePawnReachesLastRow_promotesToChosenPiece() {
+        Board board = whitePawnAboutToPromote();
+        RecordingChooser chooser = new RecordingChooser(PieceType.KNIGHT);
+        Turn turn = new Turn(board, realSelection(board), chooser);
+
+        play(turn, at(1, 0), at(0, 0));
+
+        assertEquals(Optional.of(new Piece(PieceType.KNIGHT, PieceColor.WHITE)), board.getPiece(at(0, 0)));
+        assertEquals(List.of(PieceColor.WHITE), chooser.askedFor);
+    }
+
     private static Board whitePawnAboutToPromote() {
         Board board = boardWithKings();
         board.placePiece(at(1, 0), WHITE_PAWN);
@@ -51,6 +64,21 @@ public class TurnSpecialMovesTest {
         board.placePiece(at(7, 7), new Piece(PieceType.KING, PieceColor.WHITE));
         board.placePiece(at(0, 7), new Piece(PieceType.KING, PieceColor.BLACK));
         return board;
+    }
+
+    private static final class RecordingChooser implements PromotionChooser {
+        private final PieceType choice;
+        private final List<PieceColor> askedFor = new ArrayList<>();
+
+        RecordingChooser(PieceType choice) {
+            this.choice = choice;
+        }
+
+        @Override
+        public PieceType choose(PieceColor color) {
+            askedFor.add(color);
+            return choice;
+        }
     }
 
     private static PieceSelection realSelection(Board board) {
