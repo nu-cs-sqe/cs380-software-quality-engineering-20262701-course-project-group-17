@@ -1,10 +1,14 @@
 package domain;
 
+import domain.piece.PieceColor;
+
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public final class SafeMoves implements LegalMoves {
     private final LegalMoves candidates;
+    private final CheckDetector checkDetector = new CheckDetector();
 
     public SafeMoves(LegalMoves candidates) {
         this.candidates = Objects.requireNonNull(candidates, "candidates must not be null");
@@ -12,6 +16,15 @@ public final class SafeMoves implements LegalMoves {
 
     @Override
     public Set<Position> from(Board board, Position position) {
-        return candidates.from(board, position);
+        PieceColor mover = board.getPiece(position).orElseThrow().getColor();
+        return candidates.from(board, position).stream()
+                .filter(destination -> keepsKingSafe(board, new Move(position, destination), mover))
+                .collect(Collectors.toSet());
+    }
+
+    private boolean keepsKingSafe(Board board, Move move, PieceColor mover) {
+        Board after = board.copy();
+        after.movePiece(move.getFrom(), move.getTo());
+        return !checkDetector.isInCheck(after, mover);
     }
 }
