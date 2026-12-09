@@ -28,6 +28,22 @@ public class SafeMovesTest {
         assertEquals(Set.of(at(5, 4), at(4, 4)), safeMoves.from(board, at(6, 4)));
     }
 
+    @Test
+    public void from_pinnedWhiteRook_staysOnPinLine() {
+        Board board = whiteRookPinnedOnFile();
+
+        assertEquals(Set.of(at(5, 4), at(4, 4), at(3, 4), at(2, 4), at(1, 4), at(0, 4)),
+                safeMoves.from(board, at(6, 4)));
+    }
+
+    private static Board whiteRookPinnedOnFile() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(6, 4), new Piece(ROOK, WHITE));
+        board.placePiece(at(0, 4), new Piece(ROOK, BLACK));
+        return board;
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
