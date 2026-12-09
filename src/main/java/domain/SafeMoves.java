@@ -16,6 +16,8 @@ public final class SafeMoves implements LegalMoves {
 
     @Override
     public Set<Position> from(Board board, Position position) {
+        Objects.requireNonNull(board, "board must not be null");
+        Objects.requireNonNull(position, "position must not be null");
         PieceColor mover = board.getPiece(position)
                 .orElseThrow(() -> new IllegalArgumentException("position must hold a piece"))
                 .getColor();
