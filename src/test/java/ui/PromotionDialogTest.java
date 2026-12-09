@@ -3,6 +3,7 @@ package ui;
 import domain.piece.*;
 import org.junit.jupiter.api.Test;
 
+import javax.swing.*;
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,6 +26,13 @@ public class PromotionDialogTest {
         PromotionDialog dialog = new PromotionDialog(new TestMessages(), new RecordingAsker(2));
 
         assertEquals(PieceType.BISHOP, dialog.choose(PieceColor.BLACK));
+    }
+
+    @Test
+    public void choose_dialogClosedWithoutPicking_returnsQueen() {
+        PromotionDialog dialog = new PromotionDialog(new TestMessages(), new RecordingAsker(JOptionPane.CLOSED_OPTION));
+
+        assertEquals(PieceType.QUEEN, dialog.choose(PieceColor.WHITE));
     }
 
     private static final class RecordingAsker implements PromotionDialog.OptionAsker {
