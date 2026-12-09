@@ -44,6 +44,7 @@ public class Board {
         for (int row = 0; row < Position.BOARD_SIZE; row++) {
             copy.grid[row] = grid[row].clone();
         }
+        copy.lastMove = lastMove;
         return copy;
     }
 
