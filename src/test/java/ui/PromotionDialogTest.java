@@ -35,6 +35,14 @@ public class PromotionDialogTest {
         assertEquals(PieceType.QUEEN, dialog.choose(PieceColor.WHITE));
     }
 
+    @Test
+    public void constructor_nullMessages_throwsNullPointerException() {
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> new PromotionDialog(null, new RecordingAsker(0)));
+
+        assertEquals("messages must not be null", exception.getMessage());
+    }
+
     private static final class RecordingAsker implements PromotionDialog.OptionAsker {
         private final int answer;
         private String title;
