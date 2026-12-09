@@ -20,6 +20,13 @@ public class PromotionDialogTest {
         assertEquals(List.of("Queen", "Rook", "Bishop", "Knight"), asker.options);
     }
 
+    @Test
+    public void choose_playerPicksBishop_returnsBishop() {
+        PromotionDialog dialog = new PromotionDialog(new TestMessages(), new RecordingAsker(2));
+
+        assertEquals(PieceType.BISHOP, dialog.choose(PieceColor.BLACK));
+    }
+
     private static final class RecordingAsker implements PromotionDialog.OptionAsker {
         private final int answer;
         private String title;
