@@ -39,6 +39,16 @@ public class BoardLastMoveTest {
         assertLastMove(board, at(6, 4), at(4, 4));
     }
 
+    @Test
+    public void copy_afterMove_keepsLastMove() {
+        Board board = Board.createStandard();
+        board.movePiece(at(6, 4), at(4, 4));
+
+        Board copy = board.copy();
+
+        assertLastMove(copy, at(6, 4), at(4, 4));
+    }
+
     private static void assertLastMove(Board board, Position from, Position to) {
         Move lastMove = board.getLastMove().orElseThrow();
         assertEquals(from, lastMove.getFrom());
