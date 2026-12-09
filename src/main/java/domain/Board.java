@@ -16,6 +16,7 @@ public class Board {
     };
 
     private final Piece[][] grid = new Piece[Position.BOARD_SIZE][Position.BOARD_SIZE];
+    private Move lastMove;
 
     public static Board createStandard() {
         Board board = new Board();
@@ -47,7 +48,7 @@ public class Board {
     }
 
     public Optional<Move> getLastMove() {
-        return Optional.empty();
+        return Optional.ofNullable(lastMove);
     }
 
     public boolean isEmpty(Position position) {
@@ -72,6 +73,7 @@ public class Board {
         requireNotSameColor(piece, captured);
         placePiece(to, piece);
         removePiece(from);
+        lastMove = new Move(from, to);
         return captured;
     }
 
