@@ -48,6 +48,31 @@ public class MoveExecutorTest {
         assertEquals(Optional.of(new Piece(PieceType.PAWN, PieceColor.BLACK)), captured);
     }
 
+    @Test
+    public void execute_blackEnPassant_removesPawnBeside() {
+        Board board = new Board();
+        board.placePiece(at(4, 3), new Piece(PieceType.PAWN, PieceColor.BLACK));
+        board.placePiece(at(6, 4), WHITE_PAWN);
+        board.movePiece(at(6, 4), at(4, 4));
+
+        Optional<Piece> captured = MoveExecutor.execute(board, new Move(at(4, 3), at(5, 4)));
+
+        assertEquals(Optional.of(new Piece(PieceType.PAWN, PieceColor.BLACK)), board.getPiece(at(5, 4)));
+        assertTrue(board.isEmpty(at(4, 4)));
+        assertEquals(Optional.of(WHITE_PAWN), captured);
+    }
+
+    @Test
+    public void execute_pawnMovesStraight_leavesPawnBeside() {
+        Board board = blackPawnJustDoubleStepped();
+
+        Optional<Piece> captured = MoveExecutor.execute(board, new Move(at(3, 4), at(2, 4)));
+
+        assertEquals(Optional.of(WHITE_PAWN), board.getPiece(at(2, 4)));
+        assertEquals(Optional.of(new Piece(PieceType.PAWN, PieceColor.BLACK)), board.getPiece(at(3, 3)));
+        assertTrue(captured.isEmpty());
+    }
+
     private static Board blackPawnJustDoubleStepped() {
         Board board = new Board();
         board.placePiece(at(3, 4), WHITE_PAWN);
