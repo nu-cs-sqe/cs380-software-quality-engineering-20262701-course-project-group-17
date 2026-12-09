@@ -73,6 +73,20 @@ public class MoveExecutorTest {
         assertTrue(captured.isEmpty());
     }
 
+    @Test
+    public void execute_nullArgument_throwsNullPointerException() {
+        Board board = Board.createStandard();
+        Move move = new Move(at(6, 4), at(4, 4));
+
+        NullPointerException nullBoard = assertThrows(NullPointerException.class,
+                () -> MoveExecutor.execute(null, move));
+        NullPointerException nullMove = assertThrows(NullPointerException.class,
+                () -> MoveExecutor.execute(board, null));
+
+        assertEquals("board must not be null", nullBoard.getMessage());
+        assertEquals("move must not be null", nullMove.getMessage());
+    }
+
     private static Board blackPawnJustDoubleStepped() {
         Board board = new Board();
         board.placePiece(at(3, 4), WHITE_PAWN);
