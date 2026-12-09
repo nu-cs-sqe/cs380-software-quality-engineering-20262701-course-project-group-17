@@ -1,5 +1,6 @@
 package domain;
 
+import domain.move.MoveExecutor;
 import domain.piece.Piece;
 import domain.piece.PieceColor;
 
@@ -37,7 +38,8 @@ public class Turn {
     }
 
     private void moveSelectedPieceTo(Position position) {
-        board.movePiece(selection.getSelected().orElseThrow(), position).ifPresent(capturedPieces::add);
+        Move move = new Move(selection.getSelected().orElseThrow(), position);
+        MoveExecutor.execute(board, move).ifPresent(capturedPieces::add);
         selection.clear();
     }
 
