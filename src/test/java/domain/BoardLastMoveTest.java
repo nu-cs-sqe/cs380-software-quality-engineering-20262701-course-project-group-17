@@ -62,6 +62,36 @@ public class BoardLastMoveTest {
         assertTrue(board.isEmpty(at(6, 4)));
     }
 
+    @Test
+    public void removePiece_emptySquare_returnsEmpty() {
+        Board board = Board.createStandard();
+
+        Optional<Piece> removed = board.removePiece(at(4, 4));
+
+        assertTrue(removed.isEmpty());
+        assertEquals(32, countPieces(board));
+    }
+
+    @Test
+    public void removePiece_nullPosition_throwsNullPointerException() {
+        Board board = Board.createStandard();
+
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> board.removePiece(null));
+
+        assertEquals("position must not be null", exception.getMessage());
+    }
+
+    private static int countPieces(Board board) {
+        int count = 0;
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                count += board.isEmpty(at(row, col)) ? 0 : 1;
+            }
+        }
+        return count;
+    }
+
     private static void assertLastMove(Board board, Position from, Position to) {
         Move lastMove = board.getLastMove().orElseThrow();
         assertEquals(from, lastMove.getFrom());
