@@ -126,6 +126,13 @@ public class SafeMovesTest {
         assertEquals(Set.of(at(2, 4)), safeMoves.from(board, at(3, 4)));
     }
 
+    @Test
+    public void from_enPassantKeepsKingSafe_isKept() {
+        Board board = enPassantOnKingsRow();
+
+        assertEquals(Set.of(at(2, 4), at(2, 3)), safeMoves.from(board, at(3, 4)));
+    }
+
     private static Board enPassantOnKingsRow() {
         Board board = new Board();
         board.placePiece(at(3, 0), new Piece(KING, WHITE));
