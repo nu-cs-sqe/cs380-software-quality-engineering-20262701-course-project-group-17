@@ -13,13 +13,19 @@ import java.util.Optional;
 public class Turn {
     private final Board board;
     private final PieceSelection selection;
+    private final PromotionChooser promotionChooser;
     private final CapturedPieces capturedPieces = new CapturedPieces();
     private PieceColor currentColor = PieceColor.WHITE;
     private GameResult result;
 
     public Turn(Board board, PieceSelection selection) {
+        this(board, selection, color -> PieceType.QUEEN);
+    }
+
+    public Turn(Board board, PieceSelection selection, PromotionChooser promotionChooser) {
         this.board = Objects.requireNonNull(board, "board must not be null");
         this.selection = Objects.requireNonNull(selection, "selection must not be null");
+        this.promotionChooser = promotionChooser;
     }
 
     public void click(Position position) {
@@ -48,7 +54,7 @@ public class Turn {
 
     private void promoteIfDue(Position position) {
         if (Promotion.isDue(board, position)) {
-            Promotion.promote(board, position, PieceType.QUEEN);
+            Promotion.promote(board, position, promotionChooser.choose(currentColor));
         }
     }
 
