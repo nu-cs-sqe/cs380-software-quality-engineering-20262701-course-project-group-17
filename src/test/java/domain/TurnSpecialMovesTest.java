@@ -91,6 +91,17 @@ public class TurnSpecialMovesTest {
         assertTrue(chooser.askedFor.isEmpty());
     }
 
+    @Test
+    public void constructor_nullPromotionChooser_throwsNullPointerException() {
+        Board board = Board.createStandard();
+        PieceSelection selection = realSelection(board);
+
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> new Turn(board, selection, null));
+
+        assertEquals("promotionChooser must not be null", exception.getMessage());
+    }
+
     private static Board whitePawnAboutToPromote() {
         Board board = boardWithKings();
         board.placePiece(at(1, 0), WHITE_PAWN);
