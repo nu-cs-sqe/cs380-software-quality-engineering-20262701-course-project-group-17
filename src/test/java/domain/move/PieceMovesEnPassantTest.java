@@ -19,6 +19,27 @@ public class PieceMovesEnPassantTest {
         assertEquals(Set.of(at(2, 4), at(2, 3)), pieceMoves.from(board, at(3, 4)));
     }
 
+    @Test
+    public void from_enPassantChanceGone_onlyNormalMoves() {
+        Board board = new Board();
+        board.placePiece(at(3, 4), new Piece(PieceType.PAWN, PieceColor.WHITE));
+        board.placePiece(at(3, 3), new Piece(PieceType.PAWN, PieceColor.BLACK));
+        board.placePiece(at(0, 6), new Piece(PieceType.KNIGHT, PieceColor.BLACK));
+        board.movePiece(at(0, 6), at(2, 7));
+
+        assertEquals(Set.of(at(2, 4)), pieceMoves.from(board, at(3, 4)));
+    }
+
+    @Test
+    public void from_notAPawn_neverGetsEnPassantSquare() {
+        Board board = blackPawnJustDoubleStepped(new Piece(PieceType.KNIGHT, PieceColor.WHITE));
+
+        Set<Position> moves = pieceMoves.from(board, at(3, 4));
+
+        assertEquals(8, moves.size());
+        assertFalse(moves.contains(at(2, 3)));
+    }
+
     private static Board blackPawnJustDoubleStepped(Piece pieceBeside) {
         Board board = new Board();
         board.placePiece(at(3, 4), pieceBeside);
