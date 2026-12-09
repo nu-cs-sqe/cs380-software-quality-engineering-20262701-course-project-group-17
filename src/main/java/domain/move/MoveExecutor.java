@@ -11,7 +11,6 @@ public final class MoveExecutor {
     }
 
     public static Optional<Piece> execute(Board board, Move move) {
-        board.movePiece(move.getFrom(), move.getTo());
-        return Optional.empty();
+        return board.movePiece(move.getFrom(), move.getTo());
     }
 }
