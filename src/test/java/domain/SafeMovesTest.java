@@ -95,6 +95,16 @@ public class SafeMovesTest {
         }
     }
 
+    @Test
+    public void from_emptySquare_throwsIllegalArgumentException() {
+        Board board = Board.createStandard();
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> safeMoves.from(board, at(4, 4)));
+
+        assertEquals("position must hold a piece", exception.getMessage());
+    }
+
     private static Board kingCheckedByQueen() {
         Board board = new Board();
         board.placePiece(at(7, 4), new Piece(KING, WHITE));
