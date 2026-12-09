@@ -19,6 +19,26 @@ public class BoardLastMoveTest {
         assertLastMove(board, at(6, 4), at(4, 4));
     }
 
+    @Test
+    public void getLastMove_afterTwoMoves_returnsTheSecond() {
+        Board board = Board.createStandard();
+
+        board.movePiece(at(6, 4), at(4, 4));
+        board.movePiece(at(1, 3), at(3, 3));
+
+        assertLastMove(board, at(1, 3), at(3, 3));
+    }
+
+    @Test
+    public void getLastMove_rejectedMove_keepsPreviousMove() {
+        Board board = Board.createStandard();
+        board.movePiece(at(6, 4), at(4, 4));
+
+        assertThrows(IllegalArgumentException.class, () -> board.movePiece(at(7, 0), at(6, 0)));
+
+        assertLastMove(board, at(6, 4), at(4, 4));
+    }
+
     private static void assertLastMove(Board board, Position from, Position to) {
         Move lastMove = board.getLastMove().orElseThrow();
         assertEquals(from, lastMove.getFrom());
