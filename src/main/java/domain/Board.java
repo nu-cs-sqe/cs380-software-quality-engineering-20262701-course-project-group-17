@@ -92,7 +92,9 @@ public class Board {
         }
     }
 
-    private void removePiece(Position position) {
+    public Optional<Piece> removePiece(Position position) {
+        Optional<Piece> removed = getPiece(position);
         grid[position.getRow()][position.getCol()] = null;
+        return removed;
     }
 }
