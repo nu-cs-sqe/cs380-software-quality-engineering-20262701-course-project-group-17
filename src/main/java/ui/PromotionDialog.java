@@ -1,0 +1,39 @@
+package ui;
+
+import domain.PromotionChooser;
+import domain.move.Promotion;
+import domain.piece.*;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.*;
+
+public final class PromotionDialog implements PromotionChooser {
+    private final ResourceBundle messages;
+    private final OptionAsker asker;
+
+    public PromotionDialog(Component parent, ResourceBundle messages) {
+        this(messages, (title, prompt, options) -> JOptionPane.showOptionDialog(parent, prompt, title,
+                JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]));
+    }
+
+    PromotionDialog(ResourceBundle messages, OptionAsker asker) {
+        this.messages = messages;
+        this.asker = asker;
+    }
+
+    @Override
+    public PieceType choose(PieceColor color) {
+        String[] options = Promotion.CHOICES.stream().map(this::label).toArray(String[]::new);
+        asker.ask(messages.getString("promotion.title"), messages.getString("promotion.prompt"), options);
+        return PieceType.QUEEN;
+    }
+
+    private String label(PieceType type) {
+        return messages.getString("promotion." + type.name().toLowerCase(Locale.ROOT));
+    }
+
+    interface OptionAsker {
+        int ask(String title, String prompt, String[] options);
+    }
+}
