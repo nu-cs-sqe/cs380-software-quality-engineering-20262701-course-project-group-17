@@ -1,0 +1,46 @@
+@startuml
+title End the Game and Start a New One - Class Diagram
+
+package domain {
+    class Turn {
+        - board: Board
+        - selection: PieceSelection
+        - capturedPieces: CapturedPieces
+        - currentColor: PieceColor
+        - result: GameResult
+        + Turn(board: Board, selection: PieceSelection)
+        + click(position: Position): void
+        + getCurrentColor(): PieceColor
+        + getCapturedBy(capturer: PieceColor): List<Piece>
+        + resign(): void
+        + agreeToDraw(): void
+        + getResult(): Optional<GameResult>
+    }
+
+    class PieceSelection {
+        + select(position: Position, turn: PieceColor): void
+        + clear(): void
+        + getSelected(): Optional<Position>
+        + getHighlights(): Set<Position>
+    }
+
+    class GameResult {
+        + getWinner(): Optional<PieceColor>
+        + getReason(): EndReason
+    }
+
+    class Board {
+        + {static} createStandard(): Board
+    }
+}
+
+note right of Turn
+  click does nothing once result is present.
+  resign and agreeToDraw clear the selection.
+  New game: new Turn(Board.createStandard(), new PieceSelection(...))
+end note
+
+Turn --> Board
+Turn --> PieceSelection
+Turn --> "0..1" GameResult
+@enduml

@@ -52,4 +52,32 @@ public class Board {
         Objects.requireNonNull(piece, "piece must not be null");
         grid[position.getRow()][position.getCol()] = piece;
     }
+
+    public Optional<Piece> movePiece(Position from, Position to) {
+        requireDifferentPositions(from, to);
+        Piece piece = getPiece(from).orElseThrow(() -> new IllegalArgumentException("from must hold a piece"));
+        Optional<Piece> captured = getPiece(to);
+        requireNotSameColor(piece, captured);
+        placePiece(to, piece);
+        removePiece(from);
+        return captured;
+    }
+
+    private static void requireDifferentPositions(Position from, Position to) {
+        Objects.requireNonNull(from, "from must not be null");
+        Objects.requireNonNull(to, "to must not be null");
+        if (from.equals(to)) {
+            throw new IllegalArgumentException("from and to must be different");
+        }
+    }
+
+    private static void requireNotSameColor(Piece moving, Optional<Piece> captured) {
+        if (captured.filter(moving::isSameColorAs).isPresent()) {
+            throw new IllegalArgumentException("to must not hold a piece of the same color");
+        }
+    }
+
+    private void removePiece(Position position) {
+        grid[position.getRow()][position.getCol()] = null;
+    }
 }
