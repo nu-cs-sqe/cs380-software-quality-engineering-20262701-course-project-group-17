@@ -1,8 +1,10 @@
 package domain;
 
 import domain.move.MoveExecutor;
+import domain.move.Promotion;
 import domain.piece.Piece;
 import domain.piece.PieceColor;
+import domain.piece.PieceType;
 
 import java.util.List;
 import java.util.Objects;
@@ -40,7 +42,14 @@ public class Turn {
     private void moveSelectedPieceTo(Position position) {
         Move move = new Move(selection.getSelected().orElseThrow(), position);
         MoveExecutor.execute(board, move).ifPresent(capturedPieces::add);
+        promoteIfDue(position);
         selection.clear();
+    }
+
+    private void promoteIfDue(Position position) {
+        if (Promotion.isDue(board, position)) {
+            Promotion.promote(board, position, PieceType.QUEEN);
+        }
     }
 
     private void passTurn() {
