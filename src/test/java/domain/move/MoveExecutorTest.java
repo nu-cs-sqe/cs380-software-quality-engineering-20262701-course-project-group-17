@@ -24,6 +24,18 @@ public class MoveExecutorTest {
         assertTrue(captured.isEmpty());
     }
 
+    @Test
+    public void execute_ontoOpponent_returnsCapturedPiece() {
+        Board board = new Board();
+        board.placePiece(at(7, 0), new Piece(PieceType.ROOK, PieceColor.WHITE));
+        board.placePiece(at(0, 0), new Piece(PieceType.KNIGHT, PieceColor.BLACK));
+
+        Optional<Piece> captured = MoveExecutor.execute(board, new Move(at(7, 0), at(0, 0)));
+
+        assertEquals(Optional.of(new Piece(PieceType.ROOK, PieceColor.WHITE)), board.getPiece(at(0, 0)));
+        assertEquals(Optional.of(new Piece(PieceType.KNIGHT, PieceColor.BLACK)), captured);
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
