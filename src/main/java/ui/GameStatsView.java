@@ -6,6 +6,7 @@ import domain.Turn;
 import domain.piece.PieceColor;
 import domain.piece.Piece;
 import domain.GameResult;
+import domain.CheckDetector;
 
 import java.util.List;
 import javax.swing.*;
@@ -20,6 +21,8 @@ import java.util.Objects;
 public final class GameStatsView extends JPanel {
     private static final long serialVersionUID = 1L;
     private static final int GAP = 8;
+    private static final CheckDetector CHECK_DETECTOR =
+            new CheckDetector();
 
     private final transient ResourceBundle messages;
     private final transient Game game;
@@ -50,10 +53,7 @@ public final class GameStatsView extends JPanel {
         refresh();
     }
 
-    public void showCheck() {
-        statusLabel.setText(
-                messages.getString("game.status.check"));
-    }
+
 
     public void refresh() {
         currentTurnLabel.setText(currentTurnText());
@@ -67,9 +67,16 @@ public final class GameStatsView extends JPanel {
     private String statusText() {
         return turn.getResult()
                 .map(this::resultText)
-                .orElseGet(() ->
-                        messages.getString(
-                                "game.status.playing"));
+                .orElseGet(this::inProgressStatusText);
+    }
+
+    private String inProgressStatusText() {
+        boolean inCheck = CHECK_DETECTOR.isInCheck(
+                game.getBoard(), turn.getCurrentColor());
+        String key = inCheck
+                ? "game.status.check"
+                : "game.status.playing";
+        return messages.getString(key);
     }
 
     private String resultText(GameResult result) {
