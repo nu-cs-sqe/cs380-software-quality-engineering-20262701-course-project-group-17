@@ -9,8 +9,4 @@ public class BoardLastMoveTest {
     public void getLastMove_noMoves_isEmpty() {
         assertTrue(Board.createStandard().getLastMove().isEmpty());
     }
-
-    private static Position at(int row, int col) {
-        return new Position(row, col);
-    }
 }

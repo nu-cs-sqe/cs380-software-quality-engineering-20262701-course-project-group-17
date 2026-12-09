@@ -46,6 +46,10 @@ public class Board {
         return copy;
     }
 
+    public Optional<Move> getLastMove() {
+        return Optional.empty();
+    }
+
     public boolean isEmpty(Position position) {
         return getPiece(position).isEmpty();
     }
