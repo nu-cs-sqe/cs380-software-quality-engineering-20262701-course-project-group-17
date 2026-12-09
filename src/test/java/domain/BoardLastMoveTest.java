@@ -1,6 +1,9 @@
 package domain;
 
+import domain.piece.*;
 import org.junit.jupiter.api.Test;
+
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -47,6 +50,16 @@ public class BoardLastMoveTest {
         Board copy = board.copy();
 
         assertLastMove(copy, at(6, 4), at(4, 4));
+    }
+
+    @Test
+    public void removePiece_occupiedSquare_returnsAndRemovesPiece() {
+        Board board = Board.createStandard();
+
+        Optional<Piece> removed = board.removePiece(at(6, 4));
+
+        assertEquals(Optional.of(new Piece(PieceType.PAWN, PieceColor.WHITE)), removed);
+        assertTrue(board.isEmpty(at(6, 4)));
     }
 
     private static void assertLastMove(Board board, Position from, Position to) {
