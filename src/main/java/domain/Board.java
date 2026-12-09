@@ -38,6 +38,14 @@ public class Board {
         }
     }
 
+    public Board copy() {
+        Board copy = new Board();
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            copy.grid[row] = grid[row].clone();
+        }
+        return copy;
+    }
+
     public boolean isEmpty(Position position) {
         return getPiece(position).isEmpty();
     }
