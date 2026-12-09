@@ -43,6 +43,18 @@ public class PromotionDialogTest {
         assertEquals("messages must not be null", exception.getMessage());
     }
 
+    @Test
+    public void choose_realBundles_haveLabelsInEnglishAndChinese() {
+        RecordingAsker english = new RecordingAsker(0);
+        RecordingAsker chinese = new RecordingAsker(0);
+
+        new PromotionDialog(ResourceBundle.getBundle("messages", Locale.ENGLISH), english).choose(PieceColor.WHITE);
+        new PromotionDialog(ResourceBundle.getBundle("messages", Locale.CHINESE), chinese).choose(PieceColor.WHITE);
+
+        assertEquals(List.of("Queen", "Rook", "Bishop", "Knight"), english.options);
+        assertEquals(List.of("后", "车", "象", "马"), chinese.options);
+    }
+
     private static final class RecordingAsker implements PromotionDialog.OptionAsker {
         private final int answer;
         private String title;
