@@ -85,3 +85,17 @@ These tests are in `src/test/java/domain/BoardMovePieceTest.java`, which keeps `
 | TC35 | (0,0) holds a black rook and (7,7) a white rook; move (0,0) to (7,7) | (7,7) holds the black rook, (0,0) is empty and the result is `Optional.of(white rook)` | `movePiece_blackCapturesInCorner_capturesWhitePiece` | ✅ |
 
 TC31 to TC35 come from #27: a capture removes the opponent's piece and the moving piece takes its square (TC31, TC35), and a piece can never move onto its own color (TC33, TC34).
+
+### Method under test: `copy()`
+`copy()` was added for the rest of issue [#48 feature: detect check](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/48). `SafeMoves` tries each move on a copy, so the real board never changes while it checks. The tests are in `src/test/java/domain/BoardCopyTest.java`.
+
+| Input | Kind | Values tested |
+|-------|------|---------------|
+| Board being copied | collection (64 squares) | the standard position (all four corners and both empty middle edges are covered by comparing every square) |
+| Later change | which board changes after the copy | the copy, the original |
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC36 | standard board; `copy()` | every one of the 64 squares of the copy holds the same piece as the original, or is empty when the original is | `copy_standardBoard_hasSamePieceOnEverySquare` | ✅ |
+| TC37 | standard board and its copy; move (6,4) to (4,4) on the copy | the original still has the white pawn on (6,4) and (4,4) is empty | `copy_moveOnCopy_leavesOriginalUnchanged` | ✅ |
+| TC38 | standard board and its copy; move (6,4) to (4,4) on the original | the copy still has the white pawn on (6,4) and (4,4) is empty | `copy_moveOnOriginal_leavesCopyUnchanged` | ✅ |
