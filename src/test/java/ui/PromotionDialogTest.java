@@ -1,0 +1,55 @@
+package ui;
+
+import domain.piece.*;
+import org.junit.jupiter.api.Test;
+
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class PromotionDialogTest {
+    @Test
+    public void choose_dialogShown_offersLocalizedChoicesInOrder() {
+        RecordingAsker asker = new RecordingAsker(0);
+        PromotionDialog dialog = new PromotionDialog(new TestMessages(), asker);
+
+        dialog.choose(PieceColor.WHITE);
+
+        assertEquals("Promote pawn", asker.title);
+        assertEquals("Choose a piece:", asker.prompt);
+        assertEquals(List.of("Queen", "Rook", "Bishop", "Knight"), asker.options);
+    }
+
+    private static final class RecordingAsker implements PromotionDialog.OptionAsker {
+        private final int answer;
+        private String title;
+        private String prompt;
+        private List<String> options;
+
+        RecordingAsker(int answer) {
+            this.answer = answer;
+        }
+
+        @Override
+        public int ask(String dialogTitle, String dialogPrompt, String[] choices) {
+            title = dialogTitle;
+            prompt = dialogPrompt;
+            options = List.of(choices);
+            return answer;
+        }
+    }
+
+    private static final class TestMessages extends ListResourceBundle {
+        @Override
+        protected Object[][] getContents() {
+            return new Object[][] {
+                {"promotion.title", "Promote pawn"},
+                {"promotion.prompt", "Choose a piece:"},
+                {"promotion.queen", "Queen"},
+                {"promotion.rook", "Rook"},
+                {"promotion.bishop", "Bishop"},
+                {"promotion.knight", "Knight"},
+            };
+        }
+    }
+}
