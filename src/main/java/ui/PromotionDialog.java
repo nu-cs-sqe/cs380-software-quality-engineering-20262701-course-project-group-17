@@ -26,7 +26,7 @@ public final class PromotionDialog implements PromotionChooser {
     public PieceType choose(PieceColor color) {
         String[] options = Promotion.CHOICES.stream().map(this::label).toArray(String[]::new);
         int picked = asker.ask(messages.getString("promotion.title"), messages.getString("promotion.prompt"), options);
-        return Promotion.CHOICES.get(picked);
+        return picked == JOptionPane.CLOSED_OPTION ? PieceType.QUEEN : Promotion.CHOICES.get(picked);
     }
 
     private String label(PieceType type) {
