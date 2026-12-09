@@ -55,3 +55,11 @@ All tests are in `src/test/java/domain/SafeMovesTest.java`. Coordinates follow
 | TC9 | the board from TC3; snapshot all 64 squares, then call `from` on (6,4) | every square holds the same piece afterward | `from_anyPosition_leavesBoardUnchanged` | ✅ |
 | TC10 | standard board; empty square (4,4) | `IllegalArgumentException`: "position must hold a piece" | `from_emptySquare_throwsIllegalArgumentException` | ✅ |
 | TC11 | `board` is `null`, or `position` is `null` | `NullPointerException`: "board must not be null" / "position must not be null" | `from_nullArgument_throwsNullPointerException` | ✅ |
+
+### En passant and check (issue #23)
+`SafeMoves` tries each move with `MoveExecutor`, so an en passant capture is checked with the captured pawn removed. The tests are in `src/test/java/domain/SafeMovesTest.java`.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC12 | white king (3,0), white pawn (3,4), black rook (3,7); black pawn just moved (1,3) to (3,3) | {(2,4)}; en passant would take both pawns off row 3 and leave the king facing the rook | `from_enPassantExposesKing_isRemoved` | ✅ |
+| TC13 | the same, without the black rook | {(2,4), (2,3)} | `from_enPassantKeepsKingSafe_isKept` | ✅ |

@@ -37,3 +37,12 @@ Unit tests are in `src/test/java/domain/move/PieceMovesTest.java`. The integrati
 | TC12 | every black piece on the starting board | 20 moves in total | `startingPosition_eachSide_hasTwentyMoves` | :white_check_mark: |
 | TC13 | the white knight on (7,1) | (5,0), (5,2) | `startingPosition_whiteKnight_jumpsOverThePawns` | :white_check_mark: |
 | TC14 | the white rook (7,0), bishop (7,2), queen (7,3) and king (7,4) | no moves; their own pieces box them in | `startingPosition_backRankExceptKnights_hasNoMoves` | :white_check_mark: |
+
+### En passant during play (issue #23)
+`from` now adds the en passant square to a pawn's moves when the board's last move allows it (see [EnPassant.md](EnPassant.md) for the rule itself). The tests are in `src/test/java/domain/move/PieceMovesEnPassantTest.java`.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC15 | white pawn (3,4); black pawn just moved (1,3) to (3,3) | {(2,4), (2,3)} | `from_pawnBesideDoubleStep_includesEnPassantSquare` | ✅ |
+| TC16 | white pawn (3,4); black pawn on (3,3) arrived earlier, and the last move was a black knight (0,6) to (2,5) | {(2,4)} | `from_enPassantChanceGone_onlyNormalMoves` | ✅ |
+| TC17 | white knight (3,4); black pawn just moved (1,3) to (3,3) | the knight's 8 normal moves only | `from_notAPawn_neverGetsEnPassantSquare` | ✅ |

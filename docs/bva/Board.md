@@ -99,3 +99,22 @@ TC31 to TC35 come from #27: a capture removes the opponent's piece and the movin
 | TC36 | standard board; `copy()` | every one of the 64 squares of the copy holds the same piece as the original, or is empty when the original is | `copy_standardBoard_hasSamePieceOnEverySquare` | ✅ |
 | TC37 | standard board and its copy; move (6,4) to (4,4) on the copy | the original still has the white pawn on (6,4) and (4,4) is empty | `copy_moveOnCopy_leavesOriginalUnchanged` | ✅ |
 | TC38 | standard board and its copy; move (6,4) to (4,4) on the original | the copy still has the white pawn on (6,4) and (4,4) is empty | `copy_moveOnOriginal_leavesCopyUnchanged` | ✅ |
+
+### Methods under test: `getLastMove()` and `removePiece(Position position)`
+These were added for issues [#23](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/23) and [#24](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/24); see [special-moves-in-play.md](../requirements/special-moves-in-play.md). En passant depends on the move just made, so the board remembers it. `removePiece` takes the pawn captured en passant off its own square. The tests are in `src/test/java/domain/BoardLastMoveTest.java`.
+
+| Input | Kind | Values tested |
+|-------|------|---------------|
+| Moves made so far | count | 0, 1, 2, and a move that was rejected |
+| `position` in `removePiece` | `Position` reference | an occupied square, an empty square, `null` |
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC39 | standard board, no moves | `getLastMove()` is empty | `getLastMove_noMoves_isEmpty` | ✅ |
+| TC40 | standard board; move (6,4) to (4,4) | the last move is from (6,4) to (4,4) | `getLastMove_afterOneMove_returnsIt` | ✅ |
+| TC41 | standard board; move (6,4) to (4,4), then (1,3) to (3,3) | the last move is from (1,3) to (3,3) | `getLastMove_afterTwoMoves_returnsTheSecond` | ✅ |
+| TC42 | standard board; move (6,4) to (4,4), then try (7,0) onto the white pawn on (6,0) | `IllegalArgumentException`, and the last move is still from (6,4) to (4,4) | `getLastMove_rejectedMove_keepsPreviousMove` | ✅ |
+| TC43 | standard board; move (6,4) to (4,4), then `copy()` | the copy's last move is from (6,4) to (4,4) | `copy_afterMove_keepsLastMove` | ✅ |
+| TC44 | standard board; `removePiece((6,4))` | returns the white pawn, and (6,4) is empty | `removePiece_occupiedSquare_returnsAndRemovesPiece` | ✅ |
+| TC45 | standard board; `removePiece((4,4))` | returns `Optional.empty()`, and the board still has 32 pieces | `removePiece_emptySquare_returnsEmpty` | ✅ |
+| TC46 | `removePiece(null)` | `NullPointerException`: "position must not be null" | `removePiece_nullPosition_throwsNullPointerException` | ✅ |
