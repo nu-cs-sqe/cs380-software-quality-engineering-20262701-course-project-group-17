@@ -16,7 +16,9 @@ public final class SafeMoves implements LegalMoves {
 
     @Override
     public Set<Position> from(Board board, Position position) {
-        PieceColor mover = board.getPiece(position).orElseThrow().getColor();
+        PieceColor mover = board.getPiece(position)
+                .orElseThrow(() -> new IllegalArgumentException("position must hold a piece"))
+                .getColor();
         return candidates.from(board, position).stream()
                 .filter(destination -> keepsKingSafe(board, new Move(position, destination), mover))
                 .collect(Collectors.toSet());
