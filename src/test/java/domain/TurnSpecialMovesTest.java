@@ -30,6 +30,29 @@ public class TurnSpecialMovesTest {
         assertEquals(PieceColor.BLACK, turn.getCurrentColor());
     }
 
+    @Test
+    public void click_noChooserGiven_promotesToQueen() {
+        Board board = whitePawnAboutToPromote();
+        Turn turn = new Turn(board, realSelection(board));
+
+        play(turn, at(1, 0), at(0, 0));
+
+        assertEquals(Optional.of(new Piece(PieceType.QUEEN, PieceColor.WHITE)), board.getPiece(at(0, 0)));
+    }
+
+    private static Board whitePawnAboutToPromote() {
+        Board board = boardWithKings();
+        board.placePiece(at(1, 0), WHITE_PAWN);
+        return board;
+    }
+
+    private static Board boardWithKings() {
+        Board board = new Board();
+        board.placePiece(at(7, 7), new Piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(0, 7), new Piece(PieceType.KING, PieceColor.BLACK));
+        return board;
+    }
+
     private static PieceSelection realSelection(Board board) {
         return new PieceSelection(board, new SafeMoves(new PieceMoves()::from));
     }
