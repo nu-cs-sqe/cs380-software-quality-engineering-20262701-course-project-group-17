@@ -25,7 +25,7 @@ public class Turn {
     public Turn(Board board, PieceSelection selection, PromotionChooser promotionChooser) {
         this.board = Objects.requireNonNull(board, "board must not be null");
         this.selection = Objects.requireNonNull(selection, "selection must not be null");
-        this.promotionChooser = promotionChooser;
+        this.promotionChooser = Objects.requireNonNull(promotionChooser, "promotionChooser must not be null");
     }
 
     public void click(Position position) {
