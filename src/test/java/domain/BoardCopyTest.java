@@ -18,4 +18,26 @@ public class BoardCopyTest {
             }
         }
     }
+
+    @Test
+    public void copy_moveOnCopy_leavesOriginalUnchanged() {
+        Board original = Board.createStandard();
+        Board copy = original.copy();
+
+        copy.movePiece(new Position(6, 4), new Position(4, 4));
+
+        assertTrue(original.getPiece(new Position(6, 4)).isPresent());
+        assertTrue(original.isEmpty(new Position(4, 4)));
+    }
+
+    @Test
+    public void copy_moveOnOriginal_leavesCopyUnchanged() {
+        Board original = Board.createStandard();
+        Board copy = original.copy();
+
+        original.movePiece(new Position(6, 4), new Position(4, 4));
+
+        assertTrue(copy.getPiece(new Position(6, 4)).isPresent());
+        assertTrue(copy.isEmpty(new Position(4, 4)));
+    }
 }
