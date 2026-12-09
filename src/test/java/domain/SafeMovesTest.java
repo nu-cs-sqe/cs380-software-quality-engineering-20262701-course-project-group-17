@@ -36,6 +36,72 @@ public class SafeMovesTest {
                 safeMoves.from(board, at(6, 4)));
     }
 
+    @Test
+    public void from_pinnedBlackRook_staysOnPinLine() {
+        Board board = new Board();
+        board.placePiece(at(0, 4), new Piece(KING, BLACK));
+        board.placePiece(at(1, 4), new Piece(ROOK, BLACK));
+        board.placePiece(at(7, 4), new Piece(QUEEN, WHITE));
+
+        assertEquals(Set.of(at(2, 4), at(3, 4), at(4, 4), at(5, 4), at(6, 4), at(7, 4)),
+                safeMoves.from(board, at(1, 4)));
+    }
+
+    @Test
+    public void from_kingBesideAttackedFile_cannotStepIntoCheck() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(0, 3), new Piece(ROOK, BLACK));
+
+        assertEquals(Set.of(at(6, 4), at(6, 5), at(7, 5)), safeMoves.from(board, at(7, 4)));
+    }
+
+    @Test
+    public void from_inCheck_onlyCaptureOrBlockRemains() {
+        Board board = new Board();
+        board.placePiece(at(7, 0), new Piece(KING, WHITE));
+        board.placePiece(at(0, 0), new Piece(ROOK, BLACK));
+        board.placePiece(at(2, 1), new Piece(KNIGHT, WHITE));
+
+        assertEquals(Set.of(at(0, 0), at(4, 0)), safeMoves.from(board, at(2, 1)));
+    }
+
+    @Test
+    public void from_checkerIsProtected_kingCannotCaptureIt() {
+        Board board = kingCheckedByQueen();
+        board.placePiece(at(0, 5), new Piece(ROOK, BLACK));
+
+        assertEquals(Set.of(at(7, 3)), safeMoves.from(board, at(7, 4)));
+    }
+
+    @Test
+    public void from_checkerIsUnprotected_kingCanCaptureIt() {
+        Board board = kingCheckedByQueen();
+
+        assertEquals(Set.of(at(7, 3), at(6, 5)), safeMoves.from(board, at(7, 4)));
+    }
+
+    @Test
+    public void from_anyPosition_leavesBoardUnchanged() {
+        Board board = whiteRookPinnedOnFile();
+        Board before = board.copy();
+
+        safeMoves.from(board, at(6, 4));
+
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                assertEquals(before.getPiece(at(row, col)), board.getPiece(at(row, col)));
+            }
+        }
+    }
+
+    private static Board kingCheckedByQueen() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(6, 5), new Piece(QUEEN, BLACK));
+        return board;
+    }
+
     private static Board whiteRookPinnedOnFile() {
         Board board = new Board();
         board.placePiece(at(7, 4), new Piece(KING, WHITE));
