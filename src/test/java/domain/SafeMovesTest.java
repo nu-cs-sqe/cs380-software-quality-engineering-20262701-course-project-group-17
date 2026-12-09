@@ -20,4 +20,15 @@ public class SafeMovesTest {
 
         assertEquals("candidates must not be null", exception.getMessage());
     }
+
+    @Test
+    public void from_kingNotThreatened_keepsEveryCandidate() {
+        Board board = Board.createStandard();
+
+        assertEquals(Set.of(at(5, 4), at(4, 4)), safeMoves.from(board, at(6, 4)));
+    }
+
+    private static Position at(int row, int col) {
+        return new Position(row, col);
+    }
 }
