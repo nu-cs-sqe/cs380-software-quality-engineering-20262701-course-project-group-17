@@ -53,6 +53,44 @@ public class TurnSpecialMovesTest {
         assertEquals(List.of(PieceColor.WHITE), chooser.askedFor);
     }
 
+    @Test
+    public void click_blackPawnReachesLastRow_promotesInBlack() {
+        Board board = boardWithKings();
+        board.placePiece(at(6, 0), BLACK_PAWN);
+        RecordingChooser chooser = new RecordingChooser(PieceType.ROOK);
+        Turn turn = new Turn(board, realSelection(board), chooser);
+
+        play(turn, at(7, 7), at(7, 6));
+        play(turn, at(6, 0), at(7, 0));
+
+        assertEquals(Optional.of(new Piece(PieceType.ROOK, PieceColor.BLACK)), board.getPiece(at(7, 0)));
+        assertEquals(List.of(PieceColor.BLACK), chooser.askedFor);
+    }
+
+    @Test
+    public void click_pawnCapturesOntoLastRow_promotes() {
+        Board board = whitePawnAboutToPromote();
+        board.placePiece(at(0, 1), new Piece(PieceType.ROOK, PieceColor.BLACK));
+        Turn turn = new Turn(board, realSelection(board), new RecordingChooser(PieceType.QUEEN));
+
+        play(turn, at(1, 0), at(0, 1));
+
+        assertEquals(Optional.of(new Piece(PieceType.QUEEN, PieceColor.WHITE)), board.getPiece(at(0, 1)));
+        assertEquals(List.of(new Piece(PieceType.ROOK, PieceColor.BLACK)), turn.getCapturedBy(PieceColor.WHITE));
+    }
+
+    @Test
+    public void click_pawnShortOfLastRow_doesNotAskChooser() {
+        Board board = Board.createStandard();
+        RecordingChooser chooser = new RecordingChooser(PieceType.QUEEN);
+        Turn turn = new Turn(board, realSelection(board), chooser);
+
+        play(turn, at(6, 4), at(4, 4));
+
+        assertEquals(Optional.of(WHITE_PAWN), board.getPiece(at(4, 4)));
+        assertTrue(chooser.askedFor.isEmpty());
+    }
+
     private static Board whitePawnAboutToPromote() {
         Board board = boardWithKings();
         board.placePiece(at(1, 0), WHITE_PAWN);
