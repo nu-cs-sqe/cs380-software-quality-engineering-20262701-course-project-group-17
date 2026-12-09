@@ -21,6 +21,9 @@ public class Turn {
 
     public void click(Position position) {
         Objects.requireNonNull(position, "position must not be null");
+        if (isGameOver()) {
+            return;
+        }
         if (isHighlighted(position)) {
             moveSelectedPieceTo(position);
             passTurn();
@@ -60,18 +63,27 @@ public class Turn {
 
     public void resign() {
         requireGameNotOver();
-        result = GameResult.win(opponent(), EndReason.RESIGNATION);
+        endGame(GameResult.win(opponent(), EndReason.RESIGNATION));
     }
 
     public void agreeToDraw() {
         requireGameNotOver();
-        result = GameResult.draw(EndReason.AGREEMENT);
+        endGame(GameResult.draw(EndReason.AGREEMENT));
+    }
+
+    private void endGame(GameResult gameResult) {
+        result = gameResult;
+        selection.clear();
     }
 
     private void requireGameNotOver() {
-        if (result != null) {
+        if (isGameOver()) {
             throw new IllegalStateException("game is already over");
         }
+    }
+
+    private boolean isGameOver() {
+        return result != null;
     }
 
     public Optional<GameResult> getResult() {
