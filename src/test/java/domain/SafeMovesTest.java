@@ -105,6 +105,19 @@ public class SafeMovesTest {
         assertEquals("position must hold a piece", exception.getMessage());
     }
 
+    @Test
+    public void from_nullArgument_throwsNullPointerException() {
+        Board board = Board.createStandard();
+
+        NullPointerException nullBoard = assertThrows(NullPointerException.class,
+                () -> safeMoves.from(null, at(6, 4)));
+        NullPointerException nullPosition = assertThrows(NullPointerException.class,
+                () -> safeMoves.from(board, null));
+
+        assertEquals("board must not be null", nullBoard.getMessage());
+        assertEquals("position must not be null", nullPosition.getMessage());
+    }
+
     private static Board kingCheckedByQueen() {
         Board board = new Board();
         board.placePiece(at(7, 4), new Piece(KING, WHITE));
