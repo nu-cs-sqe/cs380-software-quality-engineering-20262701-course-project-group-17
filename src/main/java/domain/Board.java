@@ -52,6 +52,10 @@ public class Board {
         return Optional.ofNullable(lastMove);
     }
 
+    public boolean hasCastlingRight(PieceColor color, CastlingSide side) {
+        return true;
+    }
+
     public boolean isEmpty(Position position) {
         return getPiece(position).isEmpty();
     }
