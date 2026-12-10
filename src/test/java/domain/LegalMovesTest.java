@@ -13,6 +13,7 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LegalMovesTest {
@@ -135,6 +136,19 @@ public class LegalMovesTest {
         assertEquals(Set.of(at(0, 1)), legalMoves.from(board, at(1, 1)));
         assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
         assertEquals(before, snapshot(board));
+    }
+
+    @Test
+    public void hasAnyFor_nullArgument_throwsNullPointerException() {
+        LegalMoves legalMoves = (board, position) -> Set.of();
+
+        NullPointerException nullBoard = assertThrows(NullPointerException.class,
+                () -> legalMoves.hasAnyFor(null, PieceColor.WHITE));
+        NullPointerException nullColor = assertThrows(NullPointerException.class,
+                () -> legalMoves.hasAnyFor(new Board(), null));
+
+        assertEquals("board must not be null", nullBoard.getMessage());
+        assertEquals("color must not be null", nullColor.getMessage());
     }
 
     private static Board enPassantOnlyBoard() {
