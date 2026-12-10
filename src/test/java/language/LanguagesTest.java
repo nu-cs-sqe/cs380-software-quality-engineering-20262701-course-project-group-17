@@ -90,4 +90,18 @@ public class LanguagesTest {
 
         assertEquals("locale must not be null", exception.getMessage());
     }
+
+    @Test
+    public void messagesFor_english_loadsEnglishMessages() {
+        ResourceBundle messages = Languages.standard().messagesFor(ENGLISH);
+
+        assertEquals("Chess", messages.getString("welcome.title"));
+    }
+
+    @Test
+    public void messagesFor_chinese_loadsChineseMessages() {
+        ResourceBundle messages = Languages.standard().messagesFor(CHINESE);
+
+        assertEquals("国际象棋", messages.getString("welcome.title"));
+    }
 }

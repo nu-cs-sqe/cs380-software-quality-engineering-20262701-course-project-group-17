@@ -3,8 +3,11 @@ package language;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.ResourceBundle;
 
 public final class Languages {
+    private static final String BUNDLE_NAME = "messages";
+
     private final List<Locale> supported;
 
     public Languages(List<Locale> supported) {
@@ -33,5 +36,9 @@ public final class Languages {
                 .filter(candidate -> candidate.getLanguage().equals(locale.getLanguage()))
                 .findFirst()
                 .orElse(getDefault());
+    }
+
+    public ResourceBundle messagesFor(Locale locale) {
+        return ResourceBundle.getBundle(BUNDLE_NAME, Locale.ROOT);
     }
 }
