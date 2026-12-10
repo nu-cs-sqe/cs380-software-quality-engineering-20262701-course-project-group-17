@@ -86,12 +86,8 @@ public class Board {
     public void placePiece(Position position, Piece piece) {
         Objects.requireNonNull(position, "position must not be null");
         Objects.requireNonNull(piece, "piece must not be null");
-        revokeOverwrittenPiece(getPiece(position), position);
+        losePieceAt(position);
         grid[position.getRow()][position.getCol()] = piece;
-    }
-
-    private void revokeOverwrittenPiece(Optional<Piece> replaced, Position position) {
-        replaced.ifPresent(piece -> revokeRightsForLoss(piece, position));
     }
 
     public Optional<Piece> movePiece(Position from, Position to) {
@@ -99,10 +95,9 @@ public class Board {
         Piece piece = getPiece(from).orElseThrow(() -> new IllegalArgumentException("from must hold a piece"));
         Optional<Piece> captured = getPiece(to);
         requireNotSameColor(piece, captured);
-        revokeRightsForLoss(piece, from);
-        captured.ifPresent(capturedPiece -> revokeRightsForLoss(capturedPiece, to));
-        placePiece(to, piece);
-        removePiece(from);
+        losePieceAt(to);
+        losePieceAt(from);
+        grid[to.getRow()][to.getCol()] = piece;
         lastMove = new Move(from, to);
         return captured;
     }
@@ -137,9 +132,13 @@ public class Board {
     }
 
     public Optional<Piece> removePiece(Position position) {
-        Optional<Piece> removed = getPiece(position);
-        removed.ifPresent(piece -> revokeRightsForLoss(piece, position));
+        return losePieceAt(position);
+    }
+
+    private Optional<Piece> losePieceAt(Position position) {
+        Optional<Piece> lost = getPiece(position);
+        lost.ifPresent(piece -> revokeRightsForLoss(piece, position));
         grid[position.getRow()][position.getCol()] = null;
-        return removed;
+        return lost;
     }
 }
