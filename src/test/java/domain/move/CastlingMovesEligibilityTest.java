@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
+import static domain.piece.PieceColor.BLACK;
 import static domain.piece.PieceColor.WHITE;
 import static domain.piece.PieceType.KING;
 import static domain.piece.PieceType.ROOK;
@@ -30,6 +31,15 @@ public class CastlingMovesEligibilityTest {
         board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
 
         assertFalse(moves.from(board, at(6, 4)).contains(at(7, 6)));
+    }
+
+    @Test
+    public void from_blackKingOnWhiteHome_omitsCastles() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, BLACK));
+        board.placePiece(at(7, 7), new Piece(ROOK, BLACK));
+
+        assertFalse(moves.from(board, at(7, 4)).contains(at(7, 6)));
     }
 
     private static Position at(int row, int col) {
