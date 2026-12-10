@@ -18,6 +18,8 @@ public final class MainView extends JPanel {
     private final transient BoardController controller;
     private final BoardView boardView;
     private final GameStatsView gameStatsView;
+    private final JButton resignButton;
+    private final JButton drawButton;
 
     public MainView(ResourceBundle messages, Game game) {
         ResourceBundle checkedMessages =
@@ -32,13 +34,34 @@ public final class MainView extends JPanel {
                 checkedGame.getBoard(), this::clickSquare);
         gameStatsView = new GameStatsView(
                 checkedMessages, checkedGame, turn);
+        resignButton = createButton(
+                checkedMessages, "game.action.resign", "resign-game");
+        drawButton = createButton(
+                checkedMessages, "game.action.offerDraw", "offer-draw");
         configurePanel();
     }
 
     private void configurePanel() {
         setLayout(new BorderLayout(GAP, GAP));
         add(boardView, BorderLayout.CENTER);
-        add(gameStatsView, BorderLayout.EAST);
+        add(createSidebar(), BorderLayout.EAST);
+    }
+
+    private JPanel createSidebar() {
+        JPanel sidebar = new JPanel(new BorderLayout(GAP, GAP));
+        JPanel controls = new JPanel(new GridLayout(0, 1, GAP, GAP));
+        controls.add(resignButton);
+        controls.add(drawButton);
+        sidebar.add(gameStatsView, BorderLayout.CENTER);
+        sidebar.add(controls, BorderLayout.SOUTH);
+        return sidebar;
+    }
+
+    private static JButton createButton(
+            ResourceBundle messages, String key, String name) {
+        JButton button = new JButton(messages.getString(key));
+        button.setName(name);
+        return button;
     }
 
     private void clickSquare(Position position) {

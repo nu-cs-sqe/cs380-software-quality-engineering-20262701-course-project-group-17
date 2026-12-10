@@ -191,10 +191,8 @@ public class MainTest {
         protected Object[][] getContents() {
             return new Object[][] {
                     {"welcome.title", "Chess"},
-                    {"welcome.playerOne",
-                        "Player 1 name (White)"},
-                    {"welcome.playerTwo",
-                        "Player 2 name (Black)"},
+                    {"welcome.playerOne", "Player 1 name (White)"},
+                    {"welcome.playerTwo", "Player 2 name (Black)"},
                     {"welcome.start", "Start Game"},
                     {"welcome.error.invalidName",
                         "Invalid names"},
