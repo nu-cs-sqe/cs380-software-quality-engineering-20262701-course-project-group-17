@@ -2,11 +2,16 @@ package language;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 public final class Languages {
     private final List<Locale> supported;
 
     public Languages(List<Locale> supported) {
+        Objects.requireNonNull(supported, "supported must not be null");
+        if (supported.isEmpty()) {
+            throw new IllegalArgumentException("supported must contain at least one locale");
+        }
         this.supported = List.copyOf(supported);
     }
 
