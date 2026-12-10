@@ -12,6 +12,7 @@ public interface LegalMoves {
             for (int col = 0; col < Position.BOARD_SIZE; col++) {
                 Position position = new Position(row, col);
                 boolean hasMove = board.getPiece(position)
+                        .filter(piece -> piece.getColor() == color)
                         .map(piece -> !from(board, position).isEmpty())
                         .orElse(false);
                 if (hasMove) {
