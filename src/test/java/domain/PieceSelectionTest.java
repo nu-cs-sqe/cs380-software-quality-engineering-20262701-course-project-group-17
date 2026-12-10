@@ -325,6 +325,15 @@ public class PieceSelectionTest {
         verify(legalMoves);
     }
 
+    @Test
+    public void hasAnyLegalMove_oneAvailable_returnsTrue() {
+        expect(legalMoves.hasAnyFor(board, PieceColor.BLACK)).andReturn(true);
+        PieceSelection selection = newSelection();
+
+        assertTrue(selection.hasAnyLegalMove(PieceColor.BLACK));
+        verify(legalMoves);
+    }
+
     private void expectMoves(Position position, Set<Position> moves) {
         expect(legalMoves.from(board, position)).andReturn(moves);
     }
