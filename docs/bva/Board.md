@@ -136,7 +136,7 @@ Issue [#51](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-2026
 |----|---------------|-----------------|-------------|--------------|
 | TC47 | new board; White kingside | `true` | `hasCastlingRight_newBoardWhiteKingSide_returnsTrue` | ✅ |
 | TC48 | new board; White queenside | `true` | `hasCastlingRight_newBoardWhiteQueenSide_returnsTrue` | ✅ |
-| TC49 | new board; Black kingside | `true` | `hasCastlingRight_newBoardBlackKingSide_returnsTrue` | :x: |
+| TC49 | new board; Black kingside | `true` | `hasCastlingRight_newBoardBlackKingSide_returnsTrue` | ✅ |
 | TC50 | new board; Black queenside | `true` | `hasCastlingRight_newBoardBlackQueenSide_returnsTrue` | :x: |
 | TC51 | `color` is `null` | `NullPointerException`: "color must not be null" | `hasCastlingRight_nullColor_throwsNullPointerException` | :x: |
 | TC52 | `side` is `null` | `NullPointerException`: "side must not be null" | `hasCastlingRight_nullSide_throwsNullPointerException` | :x: |
