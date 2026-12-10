@@ -94,6 +94,25 @@ public class TurnCheckmateTest {
         assertTrue(turn.getResult().isEmpty());
     }
 
+    @Test
+    public void click_backRankMate_endsWithWhiteWinner() {
+        Board board = new Board();
+        board.placePiece(at(0, 6), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(1, 5), piece(PieceType.PAWN, PieceColor.BLACK));
+        board.placePiece(at(1, 6), piece(PieceType.PAWN, PieceColor.BLACK));
+        board.placePiece(at(1, 7), piece(PieceType.PAWN, PieceColor.BLACK));
+        board.placePiece(at(7, 7), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(7, 0), piece(PieceType.ROOK, PieceColor.WHITE));
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(7, 0), at(0, 0));
+
+        assertFalse(rules.hasAnyFor(board, PieceColor.BLACK));
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(PieceColor.WHITE, result.getWinner().orElseThrow());
+        assertEquals(EndReason.CHECKMATE, result.getReason());
+    }
+
     private static void play(Turn turn, Position from, Position to) {
         turn.click(from);
         turn.click(to);
