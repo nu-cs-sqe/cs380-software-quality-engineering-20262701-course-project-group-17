@@ -29,4 +29,11 @@ public class BoardCastlingRightsTest {
 
         assertTrue(board.hasCastlingRight(BLACK, KING_SIDE));
     }
+
+    @Test
+    public void hasCastlingRight_newBoardBlackQueenSide_returnsTrue() {
+        Board board = new Board();
+
+        assertTrue(board.hasCastlingRight(BLACK, QUEEN_SIDE));
+    }
 }
