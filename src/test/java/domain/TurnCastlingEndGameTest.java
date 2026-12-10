@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TurnCastlingEndGameTest {
     private static final Position E8 = new Position(0, 4);
+    private static final Position F8 = new Position(0, 5);
     private static final Position G8 = new Position(0, 6);
     private static final Position H8 = new Position(0, 7);
     private static final Position C1 = new Position(7, 2);
@@ -73,8 +74,6 @@ public class TurnCastlingEndGameTest {
         assertTrue(selection.getHighlights().contains(F8));
         assertTrue(selection.getHighlights().contains(G8));
     }
-
-    private static final Position F8 = new Position(0, 5);
 
     @Test
     public void click_attackedCastle_omitsHighlight() {

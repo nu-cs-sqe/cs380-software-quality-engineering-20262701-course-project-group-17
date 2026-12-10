@@ -5,6 +5,9 @@
 The selection behavior comes from the acceptance criteria in issue [#25 feature: select a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/25). The whole-board query is specified in [LegalMoves.md](LegalMoves.md). In the selection tests `LegalMoves` is an EasyMock mock.
 
 ## Steps 1-3: Input analysis
+
+The `PieceSelection(Board)` constructor configures the standard castling and king-safety pipeline. [Turn TC64](Turn.md#castling-integration) verifies this constructor by playing an opening and castling for both colors.
+
 | Input | Kind | Valid range | Values tested |
 |-------|------|-------------|---------------|
 | `board` in `PieceSelection` | `Board` reference | any board; not `null` | the standard board, an empty board with two pieces placed, `null` |
