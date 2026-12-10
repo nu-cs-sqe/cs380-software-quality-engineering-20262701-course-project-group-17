@@ -1,10 +1,12 @@
 package ui;
 
 import domain.Game;
+import language.Languages;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.*;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public final class WelcomeView extends JPanel {
@@ -25,6 +27,10 @@ public final class WelcomeView extends JPanel {
         playerTwoNameField = createNameField("player-two-name");
         errorLabel = createErrorLabel();
         configurePanel(messages, onGameStarted);
+    }
+
+    public WelcomeView(Languages languages, BiConsumer<Game, ResourceBundle> onGameStarted) {
+        this(languages.messagesFor(languages.getDefault()), game -> onGameStarted.accept(game, null));
     }
 
     private void configurePanel(ResourceBundle messages, Consumer<Game> onGameStarted) {
