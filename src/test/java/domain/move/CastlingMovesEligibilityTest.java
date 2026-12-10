@@ -9,6 +9,7 @@ import java.util.Set;
 import static domain.piece.PieceColor.BLACK;
 import static domain.piece.PieceColor.WHITE;
 import static domain.piece.PieceType.KING;
+import static domain.piece.PieceType.KNIGHT;
 import static domain.piece.PieceType.ROOK;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
@@ -55,6 +56,15 @@ public class CastlingMovesEligibilityTest {
         Board board = new Board();
         board.placePiece(at(7, 4), new Piece(KING, WHITE));
         board.placePiece(at(7, 7), new Piece(ROOK, BLACK));
+
+        assertFalse(moves.from(board, at(7, 4)).contains(at(7, 6)));
+    }
+
+    @Test
+    public void from_wrongPieceOnRookSquare_omitsCastle() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 7), new Piece(KNIGHT, WHITE));
 
         assertFalse(moves.from(board, at(7, 4)).contains(at(7, 6)));
     }
