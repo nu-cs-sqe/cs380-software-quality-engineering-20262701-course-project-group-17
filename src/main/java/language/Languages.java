@@ -1,9 +1,6 @@
 package language;
 
-import java.util.List;
-import java.util.Locale;
-import java.util.Objects;
-import java.util.ResourceBundle;
+import java.util.*;
 
 public final class Languages {
     private static final String BUNDLE_NAME = "messages";
