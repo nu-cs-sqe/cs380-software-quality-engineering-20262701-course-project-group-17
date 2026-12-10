@@ -6,6 +6,7 @@ import domain.piece.*;
 import javax.swing.*;
 import java.awt.*;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 public final class BoardView extends JPanel {
     private static final long serialVersionUID = 1L;
@@ -13,28 +14,42 @@ public final class BoardView extends JPanel {
     private static final Color DARK_SQUARE = new Color(181, 136, 99);
 
     public BoardView(Board board) {
-        Board checkedBoard = Objects.requireNonNull(
-                board, "board must not be null");
-        setLayout(new GridLayout(
-                Position.BOARD_SIZE, Position.BOARD_SIZE));
-        addSquares(checkedBoard);
+        this(board, position -> Objects.requireNonNull(position));
     }
 
-    private void addSquares(Board board) {
+    public BoardView(
+            Board board, Consumer<Position> onSquareClicked) {
+        Board checkedBoard = Objects.requireNonNull(
+                board, "board must not be null");
+        Consumer<Position> checkedCallback = Objects.requireNonNull(
+                onSquareClicked, "square click callback must not be null");
+        setLayout(new GridLayout(
+                Position.BOARD_SIZE, Position.BOARD_SIZE));
+        addSquares(checkedBoard, checkedCallback);
+    }
+
+    private void addSquares(
+            Board board, Consumer<Position> onSquareClicked) {
         for (int row = 0; row < Position.BOARD_SIZE; row++) {
             for (int col = 0; col < Position.BOARD_SIZE; col++) {
                 Position position = new Position(row, col);
-                add(createSquare(board, position));
+                add(createSquare(
+                        board, position, onSquareClicked));
             }
         }
     }
 
-    private JButton createSquare(Board board, Position position) {
+    private JButton createSquare(
+            Board board,
+            Position position,
+            Consumer<Position> onSquareClicked) {
         JButton square = new JButton(pieceText(board, position));
         square.setName(squareName(position));
         square.setBackground(squareColor(position));
         square.setOpaque(true);
         square.setBorderPainted(false);
+        square.addActionListener(
+                event -> onSquareClicked.accept(position));
         return square;
     }
 
