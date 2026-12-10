@@ -74,9 +74,15 @@ public final class MainView extends JPanel {
 
     private void requestResignation() {
         if (dialogs.confirmResignation(this)) {
-            turn.resign();
-            gameStatsView.refresh();
+            finishGame(turn::resign);
         }
+    }
+
+    private void finishGame(Runnable endGame) {
+        endGame.run();
+        gameStatsView.refresh();
+        resignButton.setEnabled(false);
+        drawButton.setEnabled(false);
     }
 
     private void clickSquare(Position position) {
