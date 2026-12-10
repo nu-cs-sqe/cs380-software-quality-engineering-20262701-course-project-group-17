@@ -42,11 +42,17 @@ public final class MainView extends JPanel {
                 checkedMessages, checkedGame, turn);
         resignButton = createButton(
                 checkedMessages, "game.action.resign", "resign-game");
-        resignButton.addActionListener(
-                event -> requestResignation());
         drawButton = createButton(
                 checkedMessages, "game.action.offerDraw", "offer-draw");
+        configureActions();
         configurePanel();
+    }
+
+    private void configureActions() {
+        resignButton.addActionListener(
+                event -> requestResignation());
+        drawButton.addActionListener(
+                event -> requestDraw());
     }
 
     private void configurePanel() {
@@ -75,6 +81,12 @@ public final class MainView extends JPanel {
     private void requestResignation() {
         if (dialogs.confirmResignation(this)) {
             finishGame(turn::resign);
+        }
+    }
+
+    private void requestDraw() {
+        if (dialogs.acceptDraw(this)) {
+            finishGame(turn::agreeToDraw);
         }
     }
 
