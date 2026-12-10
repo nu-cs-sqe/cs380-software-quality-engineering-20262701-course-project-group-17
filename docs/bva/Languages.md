@@ -19,7 +19,7 @@ All tests will be in `src/test/java/language/LanguagesTest.java`.
 ### Methods under test: `standard()`, `Languages(List<Locale> supported)`, `getSupported()`, `getDefault()`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC1 | `standard()` | `getSupported()` is [English, Chinese] and `getDefault()` is English | `standard_supportedLanguages_englishFirstThenChinese` | :x: |
+| TC1 | `standard()` | `getSupported()` is [English, Chinese] and `getDefault()` is English | `standard_supportedLanguages_englishFirstThenChinese` | :white_check_mark: |
 | TC2 | construct with `null` | `NullPointerException`: "supported must not be null" | `constructor_nullList_throwsNullPointerException` | :x: |
 | TC3 | construct with an empty list | `IllegalArgumentException`: "supported must contain at least one locale" | `constructor_emptyList_throwsIllegalArgumentException` | :x: |
 | TC4 | construct with [Chinese] | `getSupported()` is [Chinese] and `getDefault()` is Chinese | `constructor_oneLocale_isTheDefault` | :x: |
