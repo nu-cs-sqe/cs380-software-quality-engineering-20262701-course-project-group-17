@@ -130,6 +130,23 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void clickResign_confirmed_endsGame()
+            throws Exception {
+        onEdt(() -> {
+            MainView view = new MainView(
+                    new TestMessages(), new Game("Alice", "Bob"),
+                    new TestDialogs(true, false));
+
+            component(
+                    view, JButton.class, "resign-game").doClick(0);
+
+            assertText(
+                    view, "game-status",
+                    "WIN Bob / DARK / gave-up");
+        });
+    }
+
     private static JButton square(
             Container root, int row, int col) {
         return component(
@@ -188,6 +205,28 @@ public class MainViewTest {
         SwingUtilities.invokeAndWait(action);
     }
 
+    private static final class TestDialogs
+            implements GameDialogs {
+        private final boolean confirmResignation;
+        private final boolean acceptDraw;
+
+        private TestDialogs(
+                boolean confirmResignation, boolean acceptDraw) {
+            this.confirmResignation = confirmResignation;
+            this.acceptDraw = acceptDraw;
+        }
+
+        @Override
+        public boolean confirmResignation(Component parent) {
+            return confirmResignation;
+        }
+
+        @Override
+        public boolean acceptDraw(Component parent) {
+            return acceptDraw;
+        }
+    }
+
     private static final class TestMessages
             extends ListResourceBundle {
         @Override
@@ -202,6 +241,8 @@ public class MainViewTest {
                     {"game.status.playing", "PLAYING"},
                     {"game.action.resign", "RESIGN"},
                     {"game.action.offerDraw", "OFFER DRAW"},
+                    {"game.result.win", "WIN {0} / {1} / {2}"},
+                    {"game.reason.resignation", "gave-up"},
             };
         }
     }
