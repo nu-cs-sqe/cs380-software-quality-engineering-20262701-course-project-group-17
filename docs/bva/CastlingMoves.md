@@ -27,7 +27,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC1 | a non-king with controlled ordinary destinations | exactly those destinations | `from_nonKing_preservesOrdinaryDestinations` | ✅ |
-| TC2 | `candidates` is `null` | `NullPointerException`: "candidates must not be null" | `constructor_nullCandidates_throwsNullPointerException` | :x: |
+| TC2 | `candidates` is `null` | `NullPointerException`: "candidates must not be null" | `constructor_nullCandidates_throwsNullPointerException` | ✅ |
 | TC3 | `board` is `null` | `NullPointerException`: "board must not be null" | `from_nullBoard_throwsNullPointerException` | :x: |
 | TC4 | `position` is `null` | `NullPointerException`: "position must not be null" | `from_nullPosition_throwsNullPointerException` | :x: |
 | TC5 | source square is empty | `IllegalArgumentException`: "position must hold a piece" | `from_emptySquare_throwsIllegalArgumentException` | :x: |

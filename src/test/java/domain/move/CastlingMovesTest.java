@@ -8,7 +8,7 @@ import java.util.Set;
 
 import static domain.piece.PieceColor.WHITE;
 import static domain.piece.PieceType.ROOK;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CastlingMovesTest {
     @Test
@@ -20,6 +20,14 @@ public class CastlingMovesTest {
         Set<Position> destinations = new CastlingMoves(ordinary).from(board, at(4, 4));
 
         assertEquals(Set.of(at(4, 5)), destinations);
+    }
+
+    @Test
+    public void constructor_nullCandidates_throwsNullPointerException() {
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> new CastlingMoves(null));
+
+        assertEquals("candidates must not be null", exception.getMessage());
     }
 
     private static Position at(int row, int col) {
