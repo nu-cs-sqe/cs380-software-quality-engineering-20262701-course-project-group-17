@@ -1,0 +1,23 @@
+# BVA: `domain.move.MoveExecutor`
+
+`MoveExecutor` plays one move on a board, including en passant. It's used by `Turn` for the real move and by `SafeMoves` to try a move on a copy, so both handle en passant the same way. It covers part of issue [#23](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/23); the requirements are in [special-moves-in-play.md](../requirements/special-moves-in-play.md).
+
+Its public method is `static Optional<Piece> execute(Board board, Move move)`. It moves the piece and returns the captured piece, if any. When the move is en passant (a pawn moving onto the en passant square the board's last move allows), it also removes the pawn beside it and returns that pawn.
+
+## Steps 1-3: Input analysis
+| Input | Kind | Values tested |
+|-------|------|---------------|
+| Kind of move | partition | a move to an empty square, a normal capture, en passant for each color, a pawn moving straight past a pawn that just double-stepped |
+| `board`, `move` | references | non-`null`, `null` |
+
+## Step 4: Test cases
+All tests are in `src/test/java/domain/move/MoveExecutorTest.java`.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC1 | standard board; (6,4) to (4,4) | (4,4) holds the white pawn, (6,4) is empty, returns empty | `execute_toEmptySquare_movesAndCapturesNothing` | ✅ |
+| TC2 | white rook (7,0), black knight (0,0); (7,0) to (0,0) | (0,0) holds the white rook, returns the black knight | `execute_ontoOpponent_returnsCapturedPiece` | ✅ |
+| TC3 | white pawn (3,4); black pawn just moved (1,3) to (3,3); (3,4) to (2,3) | (2,3) holds the white pawn, (3,3) and (3,4) are empty, returns the black pawn | `execute_whiteEnPassant_removesPawnBeside` | ✅ |
+| TC4 | black pawn (4,3); white pawn just moved (6,4) to (4,4); (4,3) to (5,4) | (5,4) holds the black pawn, (4,4) is empty, returns the white pawn | `execute_blackEnPassant_removesPawnBeside` | ✅ |
+| TC5 | the board from TC3; (3,4) straight to (2,4) | (2,4) holds the white pawn, the black pawn stays on (3,3), returns empty | `execute_pawnMovesStraight_leavesPawnBeside` | ✅ |
+| TC6 | `board` is `null`, or `move` is `null` | `NullPointerException`: "board must not be null" / "move must not be null" | `execute_nullArgument_throwsNullPointerException` | ✅ |

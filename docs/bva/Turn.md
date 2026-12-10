@@ -94,3 +94,22 @@ These tests are in `src/test/java/domain/TurnEndGameTest.java`. Once `getResult(
 | TC38 | white resigned in a game; a new `Turn` on a new standard board | `getResult()` is empty, `getCurrentColor()` is `WHITE`, no pieces are captured and the board is the standard position | `newTurn_afterFinishedGame_startsFresh` | ✅ |
 
 TC33, TC34 and TC37 cover "after the game ends, the final board stays visible, and no piece can be selected or moved" for both kinds of ending. TC35 and TC36 make sure a piece selected before the ending doesn't stay highlighted. TC38 covers "a new game starts with the standard starting position, White to move, and no captured pieces".
+
+### En passant and promotion during play (issues #23 and #24)
+`Turn` now plays every move through `MoveExecutor`, and promotes a pawn that reaches its last row. A second constructor, `Turn(Board, PieceSelection, PromotionChooser)`, takes the object that asks the player for the piece. The two-argument constructor promotes to a queen. These tests use the real rules (`new SafeMoves(new PieceMoves()::from)`) and are in `src/test/java/domain/TurnSpecialMovesTest.java`. The requirements are in [special-moves-in-play.md](../requirements/special-moves-in-play.md).
+
+| Input | Kind | Values tested |
+|-------|------|---------------|
+| `promotionChooser` | reference | one that records its color and returns a fixed piece, `null` |
+| Row a pawn lands on | interval 0 to 7 | its last row, one row short |
+| Color promoting | enum | `WHITE`, `BLACK` |
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC39 | standard board; 1. e4 a6 2. e5 d5 3. exd6 (en passant) | (2,3) holds the white pawn, (3,3) is empty, white has captured [black pawn], and it's Black's turn | `click_enPassant_capturesPawnBeside` | ✅ |
+| TC40 | white king (7,7), black king (0,7), white pawn (1,0); chooser returns KNIGHT; white plays (1,0) to (0,0) | (0,0) holds a white knight, and the chooser was asked for `WHITE` | `click_whitePawnReachesLastRow_promotesToChosenPiece` | ✅ |
+| TC41 | white king (7,7), black king (0,7), black pawn (6,0); chooser returns ROOK; white plays (7,7) to (7,6), black plays (6,0) to (7,0) | (7,0) holds a black rook, and the chooser was asked for `BLACK` | `click_blackPawnReachesLastRow_promotesInBlack` | ✅ |
+| TC42 | white king (7,7), black king (0,7), white pawn (1,0), black rook (0,1); chooser returns QUEEN; white plays (1,0) to (0,1) | (0,1) holds a white queen and white has captured [black rook] | `click_pawnCapturesOntoLastRow_promotes` | ✅ |
+| TC43 | the board from TC40 with the two-argument constructor; white plays (1,0) to (0,0) | (0,0) holds a white queen | `click_noChooserGiven_promotesToQueen` | ✅ |
+| TC44 | standard board; chooser that fails if asked; white plays (6,4) to (4,4) | the pawn is on (4,4) and the chooser was never asked | `click_pawnShortOfLastRow_doesNotAskChooser` | ✅ |
+| TC45 | `new Turn(board, selection, null)` | `NullPointerException`: "promotionChooser must not be null" | `constructor_nullPromotionChooser_throwsNullPointerException` | ✅ |
