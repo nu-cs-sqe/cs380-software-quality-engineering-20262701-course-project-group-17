@@ -75,7 +75,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC30 | king is currently checked by a sliding piece | omits castling | `from_kingCurrentlyCheckedBySlider_omitsCastle` | :x: |
+| TC30 | king is currently checked by a sliding piece | omits castling | `from_kingCurrentlyCheckedBySlider_omitsCastle` | ✅ |
 | TC31 | kingside transit is attacked by a knight | omits kingside | `from_kingSideTransitAttackedByKnight_omitsCastle` | :x: |
 | TC32 | kingside destination is attacked by a pawn | omits kingside | `from_kingSideDestinationAttackedByPawn_omitsCastle` | :x: |
 | TC33 | queenside transit is attacked | omits queenside | `from_queenSideTransitAttacked_omitsCastle` | :x: |

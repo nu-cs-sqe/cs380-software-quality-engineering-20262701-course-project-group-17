@@ -14,6 +14,7 @@ public final class CastlingMoves implements LegalMoves {
     private static final int KING_SIDE_TRANSIT_COLUMN = 5;
     private static final int QUEEN_SIDE_ROOK_PATH_COLUMN = 1;
     private static final int QUEEN_SIDE_TRANSIT_COLUMN = 3;
+    private static final CheckDetector CHECK_DETECTOR = new CheckDetector();
     private static final int QUEEN_SIDE_DESTINATION_COLUMN = 2;
     private static final int KING_SIDE_DESTINATION_COLUMN = 6;
     private static final List<Castle> CASTLES = List.of(
@@ -75,6 +76,9 @@ public final class CastlingMoves implements LegalMoves {
                 return false;
             }
             if (!board.hasCastlingRight(color, side)) {
+                return false;
+            }
+            if (CHECK_DETECTOR.isInCheck(board, color)) {
                 return false;
             }
             return board.getPiece(rookHome).filter(rook::equals).isPresent()
