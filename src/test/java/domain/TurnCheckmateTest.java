@@ -6,6 +6,8 @@ import domain.piece.PieceColor;
 import domain.piece.PieceType;
 import org.junit.jupiter.api.Test;
 
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -70,6 +72,25 @@ public class TurnCheckmateTest {
 
         assertTrue(new CheckDetector().isInCheck(board, PieceColor.BLACK));
         assertTrue(rules.from(board, at(0, 0)).contains(at(1, 0)));
+        assertTrue(turn.getResult().isEmpty());
+    }
+
+    @Test
+    public void click_checkWithBlockingMove_doesNotEndGame() {
+        Board board = new Board();
+        board.placePiece(at(0, 6), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(2, 2), piece(PieceType.KNIGHT, PieceColor.BLACK));
+        board.placePiece(at(1, 5), piece(PieceType.PAWN, PieceColor.BLACK));
+        board.placePiece(at(1, 6), piece(PieceType.PAWN, PieceColor.BLACK));
+        board.placePiece(at(1, 7), piece(PieceType.PAWN, PieceColor.BLACK));
+        board.placePiece(at(7, 7), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(7, 0), piece(PieceType.ROOK, PieceColor.WHITE));
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(7, 0), at(0, 0));
+
+        assertTrue(new CheckDetector().isInCheck(board, PieceColor.BLACK));
+        assertEquals(Set.of(at(0, 1), at(0, 3)), rules.from(board, at(2, 2)));
         assertTrue(turn.getResult().isEmpty());
     }
 

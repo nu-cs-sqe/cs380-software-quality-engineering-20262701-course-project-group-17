@@ -126,7 +126,7 @@ the new current player's legal moves and check status are evaluated.
 | TC47 | Fool's mate ends with 2...Qh4# | result reason is `CHECKMATE` and winner is `BLACK` | `click_foolsMate_endsWithBlackWinner` | :white_check_mark: |
 | TC48 | Black is checked by Ra1-a8+ but its king can leave the eighth rank | result remains empty | `click_checkWithKingEscape_doesNotEndGame` | :white_check_mark: |
 | TC49 | Black is checked by Ra6-a7+ but can capture the unprotected rook | result remains empty and Kxa7 is legal | `click_checkWithAttackerCapture_doesNotEndGame` | :white_check_mark: |
-| TC50 | Black is checked by Ra1-a8+ but its knight can block on b8 or d8 | result remains empty and both blocks are legal | `click_checkWithBlockingMove_doesNotEndGame` | :x: |
+| TC50 | Black is checked by Ra1-a8+ but its knight can block on b8 or d8 | result remains empty and both blocks are legal | `click_checkWithBlockingMove_doesNotEndGame` | :white_check_mark: |
 | TC51 | White delivers back-rank mate with Ra1-a8# | result reason is `CHECKMATE` and winner is `WHITE` | `click_backRankMate_endsWithWhiteWinner` | :x: |
 | TC52 | White plays b7-b8=Q# | promotion is completed first; b8 holds a White queen and the result is checkmate | `click_promotionDeliversMate_promotesBeforeEnding` | :x: |
 | TC53 | Fool's mate completes while the mating queen was selected | selected square and highlights are empty after checkmate | `click_checkmate_clearsSelectionAndHighlights` | :x: |
