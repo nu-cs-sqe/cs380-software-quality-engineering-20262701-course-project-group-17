@@ -84,6 +84,16 @@ public class MoveExecutorCastlingTest {
         assertEquals(Optional.of(rook), board.getPiece(at(7, 7)));
     }
 
+    @Test
+    public void execute_offHomeCastleAttempt_rejectsMove() {
+        Board board = new Board();
+        Piece king = new Piece(KING, WHITE);
+        board.placePiece(at(6, 4), king);
+
+        assertThrows(IllegalArgumentException.class, () -> MoveExecutor.execute(board, new Move(at(6, 4), at(6, 6))));
+        assertEquals(Optional.of(king), board.getPiece(at(6, 4)));
+    }
+
     private static void assertCastle(PieceColor color, int row, int rookColumn) {
         Board board = castleBoard(color, row, rookColumn);
         int direction = Integer.signum(rookColumn - 4);
