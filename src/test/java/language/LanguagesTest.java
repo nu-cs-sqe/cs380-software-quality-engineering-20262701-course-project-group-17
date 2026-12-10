@@ -125,4 +125,9 @@ public class LanguagesTest {
         assertEquals("English", languages.displayName(ENGLISH));
         assertEquals("中文", languages.displayName(CHINESE));
     }
+
+    @Test
+    public void displayName_unsupportedLocale_namesTheDefault() {
+        assertEquals("English", Languages.standard().displayName(FRENCH));
+    }
 }

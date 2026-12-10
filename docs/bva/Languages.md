@@ -46,4 +46,4 @@ All tests will be in `src/test/java/language/LanguagesTest.java`.
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC15 | standard list; English and Chinese | "English" and "中文" | `displayName_supportedLocales_namesEachInItsOwnLanguage` | :white_check_mark: |
-| TC16 | standard list; French | "English", the default's name | `displayName_unsupportedLocale_namesTheDefault` | :x: |
+| TC16 | standard list; French | "English", the default's name | `displayName_unsupportedLocale_namesTheDefault` | :white_check_mark: |
