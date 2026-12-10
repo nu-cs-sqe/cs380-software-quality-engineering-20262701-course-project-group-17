@@ -2,8 +2,7 @@ package domain;
 
 import domain.piece.*;
 
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public class Board {
     private static final int BLACK_BACK_RANK_ROW = 0;
@@ -16,7 +15,13 @@ public class Board {
     };
 
     private final Piece[][] grid = new Piece[Position.BOARD_SIZE][Position.BOARD_SIZE];
+    private final Map<PieceColor, EnumSet<CastlingSide>> castlingRights = new EnumMap<>(PieceColor.class);
     private Move lastMove;
+
+    public Board() {
+        castlingRights.put(PieceColor.WHITE, EnumSet.allOf(CastlingSide.class));
+        castlingRights.put(PieceColor.BLACK, EnumSet.allOf(CastlingSide.class));
+    }
 
     public static Board createStandard() {
         Board board = new Board();
@@ -55,7 +60,7 @@ public class Board {
     public boolean hasCastlingRight(PieceColor color, CastlingSide side) {
         Objects.requireNonNull(color, "color must not be null");
         Objects.requireNonNull(side, "side must not be null");
-        return true;
+        return castlingRights.get(color).contains(side);
     }
 
     public boolean isEmpty(Position position) {
@@ -78,10 +83,17 @@ public class Board {
         Piece piece = getPiece(from).orElseThrow(() -> new IllegalArgumentException("from must hold a piece"));
         Optional<Piece> captured = getPiece(to);
         requireNotSameColor(piece, captured);
+        revokeRightsForMove(piece);
         placePiece(to, piece);
         removePiece(from);
         lastMove = new Move(from, to);
         return captured;
+    }
+
+    private void revokeRightsForMove(Piece piece) {
+        if (piece.getType() == PieceType.KING) {
+            castlingRights.get(piece.getColor()).clear();
+        }
     }
 
     private static void requireDifferentPositions(Position from, Position to) {
