@@ -86,7 +86,7 @@ public final class CastlingMoves implements LegalMoves {
                 return board.isEmpty(transit) && board.isEmpty(destination);
             }
             Position rookPath = new Position(kingHome.getRow(), QUEEN_SIDE_ROOK_PATH_COLUMN);
-            return board.isEmpty(rookPath);
+            return board.isEmpty(rookPath) && board.isEmpty(destination);
         }
     }
 }
