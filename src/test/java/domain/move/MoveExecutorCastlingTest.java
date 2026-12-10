@@ -41,6 +41,11 @@ public class MoveExecutorCastlingTest {
         assertCastle(WHITE, 7, 0);
     }
 
+    @Test
+    public void execute_blackKingside_movesKingAndRook() {
+        assertCastle(BLACK, 0, 7);
+    }
+
     private static void assertCastle(PieceColor color, int row, int rookColumn) {
         Board board = castleBoard(color, row, rookColumn);
         int direction = Integer.signum(rookColumn - 4);
