@@ -86,13 +86,12 @@ public class Board {
     public void placePiece(Position position, Piece piece) {
         Objects.requireNonNull(position, "position must not be null");
         Objects.requireNonNull(piece, "piece must not be null");
-        revokeOverwrittenHomeRook(getPiece(position), position);
+        revokeOverwrittenPiece(getPiece(position), position);
         grid[position.getRow()][position.getCol()] = piece;
     }
 
-    private void revokeOverwrittenHomeRook(Optional<Piece> replaced, Position position) {
-        replaced.filter(piece -> piece.getType() == PieceType.ROOK)
-                .ifPresent(piece -> revokeHomeRookRight(piece, position));
+    private void revokeOverwrittenPiece(Optional<Piece> replaced, Position position) {
+        replaced.ifPresent(piece -> revokeRightsForLoss(piece, position));
     }
 
     public Optional<Piece> movePiece(Position from, Position to) {
