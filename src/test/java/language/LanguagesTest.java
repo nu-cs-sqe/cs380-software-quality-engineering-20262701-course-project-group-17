@@ -69,4 +69,9 @@ public class LanguagesTest {
     public void resolve_sameLanguageWithRegion_returnsSupportedLocale() {
         assertEquals(CHINESE, Languages.standard().resolve(SIMPLIFIED_CHINESE));
     }
+
+    @Test
+    public void resolve_unsupportedLocale_fallsBackToDefault() {
+        assertEquals(ENGLISH, Languages.standard().resolve(FRENCH));
+    }
 }
