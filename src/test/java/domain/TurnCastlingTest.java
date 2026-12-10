@@ -51,6 +51,25 @@ public class TurnCastlingTest {
         assertEquals(Optional.of(new Piece(ROOK, BLACK)), board.getPiece(at(0, 3)));
     }
 
+    @Test
+    public void click_castle_passesTurnOnce() {
+        Board board = whiteKingsideBoard();
+        PieceSelection selection = new PieceSelection(board);
+        Turn turn = new Turn(board, selection);
+
+        castle(turn, selection, new Move(at(7, 4), at(7, 6)));
+
+        assertEquals(BLACK, turn.getCurrentColor());
+    }
+
+    private static Board whiteKingsideBoard() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        board.placePiece(at(0, 4), new Piece(KING, BLACK));
+        return board;
+    }
+
     private static void castle(Turn turn, PieceSelection selection, Move move) {
         turn.click(move.getFrom());
         assertTrue(selection.getHighlights().contains(move.getTo()));

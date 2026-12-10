@@ -8,7 +8,7 @@ The controlled endgame fixture suppresses the receiving side's ordinary candidat
 |----|---------------|-----------------|-------------|--------------|
 | TC64 | Standard board, both players develop knight and bishop | default pipeline offers and executes kingside castles for both colors | `click_standardOpening_castlesWithDefaultRules` | ✅ |
 | TC65 | Both colors have their queenside home pieces and clear paths | each color can castle queenside | `click_clearQueenside_castlesForEitherColor` | ✅ |
-| TC66 | White executes a castle | Black moves next | `click_castle_passesTurnOnce` | :x: |
+| TC66 | White executes a castle | Black moves next | `click_castle_passesTurnOnce` | ✅ |
 | TC67 | White castle followed by returning White's king and rook to their home squares | selection omits both castle destinations after the earlier castle | `click_afterCastleAndReturn_cannotCastleAgain` | :x: |
 | TC68 | Controlled ordinary candidates, Black's only remaining pipeline candidate is g8 | `hasAnyFor` returns true, Turn stays active and g8 is highlighted | `click_onlyCastleCandidate_doesNotEndGame` | :x: |
 | TC69 | Controlled ordinary candidates, e8 is in check | castling is excluded and scan reports checkmate | `click_checkedCastleCandidate_endsInCheckmate` | :x: |
