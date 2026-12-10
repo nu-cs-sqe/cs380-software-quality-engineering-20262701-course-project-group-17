@@ -142,6 +142,19 @@ public class TurnCheckmateTest {
         assertTrue(selection.getHighlights().isEmpty());
     }
 
+    @Test
+    public void click_pieceAfterCheckmate_selectsNothing() {
+        Board board = Board.createStandard();
+        PieceSelection selection = new PieceSelection(board, rules);
+        Turn turn = new Turn(board, selection);
+        playFoolsMate(turn);
+
+        turn.click(at(6, 0));
+
+        assertTrue(selection.getSelected().isEmpty());
+        assertTrue(selection.getHighlights().isEmpty());
+    }
+
     private static void playFoolsMate(Turn turn) {
         play(turn, at(6, 5), at(5, 5));
         play(turn, at(1, 4), at(3, 4));
