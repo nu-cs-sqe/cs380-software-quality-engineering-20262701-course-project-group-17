@@ -6,6 +6,7 @@ import domain.piece.PieceColor;
 import domain.piece.PieceType;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -25,6 +26,21 @@ public class TurnCheckmateTest {
         assertFalse(rules.hasAnyFor(board, PieceColor.BLACK));
         assertFalse(new CheckDetector().isInCheck(board, PieceColor.BLACK));
         assertTrue(turn.getResult().isEmpty());
+    }
+
+    @Test
+    public void click_foolsMate_endsWithBlackWinner() {
+        Board board = Board.createStandard();
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(6, 5), at(5, 5));
+        play(turn, at(1, 4), at(3, 4));
+        play(turn, at(6, 6), at(4, 6));
+        play(turn, at(0, 3), at(4, 7));
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(PieceColor.BLACK, result.getWinner().orElseThrow());
+        assertEquals(EndReason.CHECKMATE, result.getReason());
     }
 
     private static void play(Turn turn, Position from, Position to) {
