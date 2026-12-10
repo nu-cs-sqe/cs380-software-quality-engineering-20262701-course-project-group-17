@@ -92,3 +92,9 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | TC39 | castle query on a board with a last move and mixed rights | all 64 squares unchanged | `from_castleQuery_leavesEverySquareUnchanged` | :x: |
 | TC40 | same query | last move unchanged | `from_castleQuery_leavesLastMoveUnchanged` | :x: |
 | TC41 | same query | all four rights unchanged | `from_castleQuery_leavesRightsUnchanged` | :x: |
+
+### Independent input validation
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC42 | permissive candidates; `board` is `null` | `NullPointerException`: "board must not be null" | `from_nullBoardWithPermissiveCandidates_throwsNullPointerException` | :x: |
