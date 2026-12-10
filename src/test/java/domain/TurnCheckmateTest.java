@@ -130,6 +130,25 @@ public class TurnCheckmateTest {
         assertEquals(EndReason.CHECKMATE, result.getReason());
     }
 
+    @Test
+    public void click_checkmate_clearsSelectionAndHighlights() {
+        Board board = Board.createStandard();
+        PieceSelection selection = new PieceSelection(board, rules);
+        Turn turn = new Turn(board, selection);
+
+        playFoolsMate(turn);
+
+        assertTrue(selection.getSelected().isEmpty());
+        assertTrue(selection.getHighlights().isEmpty());
+    }
+
+    private static void playFoolsMate(Turn turn) {
+        play(turn, at(6, 5), at(5, 5));
+        play(turn, at(1, 4), at(3, 4));
+        play(turn, at(6, 6), at(4, 6));
+        play(turn, at(0, 3), at(4, 7));
+    }
+
     private static void play(Turn turn, Position from, Position to) {
         turn.click(from);
         turn.click(to);
