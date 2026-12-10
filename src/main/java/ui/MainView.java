@@ -93,14 +93,19 @@ public final class MainView extends JPanel {
 
     private void finishGame(Runnable endGame) {
         endGame.run();
-        gameStatsView.refresh();
-        resignButton.setEnabled(false);
-        drawButton.setEnabled(false);
+        refreshGameState();
     }
 
     private void clickSquare(Position position) {
         controller.click(position);
         boardView.refresh();
+        refreshGameState();
+    }
+
+    private void refreshGameState() {
+        boolean active = turn.getResult().isEmpty();
+        resignButton.setEnabled(active);
+        drawButton.setEnabled(active);
         gameStatsView.refresh();
     }
 
