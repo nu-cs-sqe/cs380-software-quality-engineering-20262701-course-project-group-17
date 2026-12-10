@@ -30,7 +30,7 @@ See [Castling requirements](../requirements/castling.md). These cases live in `M
 |----|---------------|-----------------|-------------|--------------|
 | TC7 | White e1 to g1, legal kingside castle | moves the king to g1 and rook to f1 | `execute_whiteKingside_movesKingAndRook` | ✅ |
 | TC8 | White e1 to g1 with f1 occupied | rejects before changing board, history or rights | `execute_blockedCastle_leavesBoardUnchanged` | ✅ |
-| TC9 | White e1 to c1, legal queenside castle | moves both pieces to c1/d1 | `execute_whiteQueenside_movesKingAndRook` | :x: |
+| TC9 | White e1 to c1, legal queenside castle | moves both pieces to c1/d1 | `execute_whiteQueenside_movesKingAndRook` | ✅ |
 | TC10 | Black e8 to g8, legal kingside castle | moves both pieces to g8/f8 | `execute_blackKingside_movesKingAndRook` | :x: |
 | TC11 | Black e8 to c8, legal queenside castle | moves both pieces to c8/d8 | `execute_blackQueenside_movesKingAndRook` | :x: |
 | TC12 | legal castle after an earlier move | lastMove records king origin and destination | `execute_castle_recordsKingMoveLast` | :x: |
