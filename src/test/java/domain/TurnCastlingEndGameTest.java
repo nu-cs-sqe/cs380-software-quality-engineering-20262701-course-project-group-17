@@ -1,0 +1,55 @@
+package domain;
+
+import domain.move.*;
+import domain.piece.Piece;
+import org.junit.jupiter.api.Test;
+
+import java.util.Set;
+
+import static domain.piece.PieceColor.*;
+import static domain.piece.PieceType.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class TurnCastlingEndGameTest {
+    private static final Position E8 = new Position(0, 4);
+    private static final Position G8 = new Position(0, 6);
+    private static final Position H8 = new Position(0, 7);
+    private static final Position C1 = new Position(7, 2);
+
+    @Test
+    public void click_onlyCastleCandidate_doesNotEndGame() {
+        Board board = boardWithBlackCastle();
+        LegalMoves rules = isolatedRules();
+        PieceSelection selection = new PieceSelection(board, rules);
+        Turn turn = new Turn(board, selection);
+
+        moveWhiteRook(turn, new Position(7, 3));
+        turn.click(E8);
+
+        assertTrue(rules.hasAnyFor(board, BLACK));
+        assertTrue(rules.from(board, H8).isEmpty());
+        assertTrue(turn.getResult().isEmpty());
+        assertEquals(Set.of(G8), selection.getHighlights());
+    }
+
+    private static Board boardWithBlackCastle() {
+        Board board = new Board();
+        board.placePiece(E8, new Piece(KING, BLACK));
+        board.placePiece(H8, new Piece(ROOK, BLACK));
+        board.placePiece(new Position(7, 0), new Piece(KING, WHITE));
+        board.placePiece(C1, new Piece(ROOK, WHITE));
+        return board;
+    }
+
+    private static LegalMoves isolatedRules() {
+        PieceMoves ordinary = new PieceMoves();
+        LegalMoves candidates = (board, from) -> board.getPiece(from).orElseThrow().getColor() == WHITE
+                ? ordinary.from(board, from) : Set.of();
+        return new SafeMoves(new CastlingMoves(candidates));
+    }
+
+    private static void moveWhiteRook(Turn turn, Position destination) {
+        turn.click(C1);
+        turn.click(destination);
+    }
+}
