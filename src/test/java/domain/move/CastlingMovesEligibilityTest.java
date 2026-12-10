@@ -154,6 +154,14 @@ public class CastlingMovesEligibilityTest {
         assertTrue(destinations.contains(at(7, 6)));
     }
 
+    @Test
+    public void from_queenSideRookMoved_keepsKingSide() {
+        Board board = whiteBothSidesReady();
+        board.movePiece(at(7, 0), at(6, 0));
+
+        assertTrue(moves.from(board, at(7, 4)).contains(at(7, 6)));
+    }
+
     private static Board whiteBothSidesReady() {
         Board board = new Board();
         board.placePiece(at(7, 4), new Piece(KING, WHITE));
