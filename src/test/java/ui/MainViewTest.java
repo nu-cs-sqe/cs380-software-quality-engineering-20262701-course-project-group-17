@@ -1,5 +1,6 @@
 package ui;
 
+import domain.Board;
 import domain.Game;
 import org.junit.jupiter.api.Test;
 import domain.Position;
@@ -119,6 +120,21 @@ public class MainViewTest {
     }
 
     @Test
+    public void clickSquare_moveExposingKing_doesNotMovePiece()
+            throws Exception {
+        onEdt(() -> {
+            MainView view = new MainView(
+                    new TestMessages(), gameWithPinnedWhiteRook());
+
+            square(view, 6, 4).doClick(0);
+            square(view, 6, 3).doClick(0);
+
+            assertEquals("♖", square(view, 6, 4).getText());
+            assertEquals("", square(view, 6, 3).getText());
+        });
+    }
+
+    @Test
     public void constructor_game_displaysEndGameControls()
             throws Exception {
         onEdt(() -> {
@@ -221,6 +237,28 @@ public class MainViewTest {
         return component(
                 root, JButton.class,
                 "square-" + row + "-" + col);
+    }
+
+    private static Game gameWithPinnedWhiteRook() {
+        Game game = new Game("Alice", "Bob");
+        Board board = game.getBoard();
+        board.removePiece(at(1, 4));
+        board.removePiece(at(6, 3));
+        board.placePiece(
+                at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(
+                at(0, 4), piece(PieceType.ROOK, PieceColor.BLACK));
+        board.placePiece(
+                at(6, 4), piece(PieceType.ROOK, PieceColor.WHITE));
+        return game;
+    }
+
+    private static Position at(int row, int col) {
+        return new Position(row, col);
+    }
+
+    private static Piece piece(PieceType type, PieceColor color) {
+        return new Piece(type, color);
     }
 
     private static void assertText(
