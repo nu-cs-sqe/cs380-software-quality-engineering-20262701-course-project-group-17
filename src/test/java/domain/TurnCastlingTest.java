@@ -70,6 +70,36 @@ public class TurnCastlingTest {
         return board;
     }
 
+    @Test
+    public void click_afterCastleAndReturn_cannotCastleAgain() {
+        Board board = whiteKingsideBoard();
+        board.placePiece(at(7, 0), new Piece(ROOK, WHITE));
+        PieceSelection selection = new PieceSelection(board);
+        Turn turn = new Turn(board, selection);
+        castle(turn, selection, new Move(at(7, 4), at(7, 6)));
+
+        returnWhitePiecesHome(turn);
+        turn.click(at(7, 4));
+
+        assertTrue(selection.getHighlights().contains(at(7, 5)));
+        assertFalse(selection.getHighlights().contains(at(7, 6)));
+        assertFalse(selection.getHighlights().contains(at(7, 2)));
+    }
+
+    private static void returnWhitePiecesHome(Turn turn) {
+        play(turn, at(0, 4), at(1, 4));
+        play(turn, at(7, 5), at(6, 5));
+        play(turn, at(1, 4), at(0, 4));
+        play(turn, at(7, 6), at(7, 5));
+        play(turn, at(0, 4), at(1, 4));
+        play(turn, at(7, 5), at(7, 4));
+        play(turn, at(1, 4), at(0, 4));
+        play(turn, at(6, 5), at(6, 7));
+        play(turn, at(0, 4), at(1, 4));
+        play(turn, at(6, 7), at(7, 7));
+        play(turn, at(1, 4), at(0, 4));
+    }
+
     private static void castle(Turn turn, PieceSelection selection, Move move) {
         turn.click(move.getFrom());
         assertTrue(selection.getHighlights().contains(move.getTo()));
