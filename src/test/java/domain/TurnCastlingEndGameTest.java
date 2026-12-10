@@ -32,6 +32,24 @@ public class TurnCastlingEndGameTest {
         assertEquals(Set.of(G8), selection.getHighlights());
     }
 
+    @Test
+    public void click_checkedCastleCandidate_endsInCheckmate() {
+        assertCastleExcludedAfterRookMove(new Position(7, 4), EndReason.CHECKMATE);
+    }
+
+    private static void assertCastleExcludedAfterRookMove(Position destination, EndReason reason) {
+        Board board = boardWithBlackCastle();
+        LegalMoves rules = isolatedRules();
+        PieceSelection selection = new PieceSelection(board, rules);
+        Turn turn = new Turn(board, selection);
+        assertEquals(Set.of(G8), rules.from(board, E8));
+
+        moveWhiteRook(turn, destination);
+
+        assertFalse(rules.hasAnyFor(board, BLACK));
+        assertEquals(reason, turn.getResult().orElseThrow().getReason());
+    }
+
     private static Board boardWithBlackCastle() {
         Board board = new Board();
         board.placePiece(E8, new Piece(KING, BLACK));
