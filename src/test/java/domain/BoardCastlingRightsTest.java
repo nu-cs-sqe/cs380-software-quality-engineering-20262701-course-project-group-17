@@ -302,6 +302,22 @@ public class BoardCastlingRightsTest {
         assertTrue(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
+    @Test
+    public void copy_mixedCastlingRights_keepsAllRights() {
+        Board board = new Board();
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        board.movePiece(at(7, 7), at(6, 7));
+        board.placePiece(at(0, 4), new Piece(KING, BLACK));
+        board.movePiece(at(0, 4), at(1, 4));
+
+        Board copy = board.copy();
+
+        assertFalse(copy.hasCastlingRight(WHITE, KING_SIDE));
+        assertTrue(copy.hasCastlingRight(WHITE, QUEEN_SIDE));
+        assertFalse(copy.hasCastlingRight(BLACK, KING_SIDE));
+        assertFalse(copy.hasCastlingRight(BLACK, QUEEN_SIDE));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
