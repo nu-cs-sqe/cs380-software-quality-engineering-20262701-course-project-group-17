@@ -1,5 +1,7 @@
 package ui;
 
+import domain.PromotionChooser;
+
 import javax.swing.JOptionPane;
 import java.awt.Component;
 import java.util.Objects;
@@ -21,6 +23,11 @@ final class SwingGameDialogs implements GameDialogs {
     @Override
     public boolean acceptDraw(Component parent) {
         return confirm(parent, "game.dialog.draw");
+    }
+
+    @Override
+    public PromotionChooser promotionChooser(Component parent) {
+        return new PromotionDialog(parent, messages);
     }
 
     private boolean confirm(Component parent, String keyPrefix) {

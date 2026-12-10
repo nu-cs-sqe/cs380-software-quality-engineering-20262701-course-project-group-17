@@ -350,6 +350,7 @@ public class MainViewTest {
             return acceptDraw;
         }
 
+        @Override
         public PromotionChooser promotionChooser(Component parent) {
             return color -> PieceType.KNIGHT;
         }

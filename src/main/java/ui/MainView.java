@@ -3,6 +3,7 @@ package ui;
 import domain.Game;
 import domain.PieceSelection;
 import domain.Position;
+import domain.PromotionChooser;
 import domain.SafeMoves;
 import domain.Turn;
 import domain.move.PieceMoves;
@@ -36,7 +37,7 @@ public final class MainView extends JPanel {
                 game, "game must not be null");
         this.dialogs = Objects.requireNonNull(
                 dialogs, "dialogs must not be null");
-        turn = createTurn(checkedGame);
+        turn = createTurn(checkedGame, this.dialogs.promotionChooser(this));
         controller = new BoardController(turn);
         boardView = new BoardView(checkedGame.getBoard(), this::clickSquare);
         gameStatsView = new GameStatsView(
@@ -109,13 +110,14 @@ public final class MainView extends JPanel {
         gameStatsView.refresh();
     }
 
-    private static Turn createTurn(Game game) {
+    private static Turn createTurn(Game game, PromotionChooser promotionChooser) {
         PieceSelection selection =
                 new PieceSelection(
                         game.getBoard(),
                         new SafeMoves(new PieceMoves()::from));
         return new Turn(
                 game.getBoard(),
-                selection);
+                selection,
+                promotionChooser);
     }
 }
