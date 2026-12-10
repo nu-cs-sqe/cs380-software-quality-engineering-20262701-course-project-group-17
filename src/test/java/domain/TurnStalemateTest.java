@@ -1,0 +1,50 @@
+package domain;
+
+import domain.move.PieceMoves;
+import domain.piece.Piece;
+import domain.piece.PieceColor;
+import domain.piece.PieceType;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class TurnStalemateTest {
+    private final LegalMoves rules = new SafeMoves(new PieceMoves()::from);
+
+    @Test
+    public void click_blackStalemated_endsInDraw() {
+        Board board = blackStalemateBoard();
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(3, 2), at(2, 1));
+
+        assertFalse(rules.hasAnyFor(board, PieceColor.BLACK));
+        assertFalse(new CheckDetector().isInCheck(board, PieceColor.BLACK));
+        GameResult result = turn.getResult().orElseThrow();
+        assertTrue(result.getWinner().isEmpty());
+        assertEquals(EndReason.STALEMATE, result.getReason());
+    }
+
+    private static Board blackStalemateBoard() {
+        Board board = new Board();
+        board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(2, 2), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(3, 2), piece(PieceType.QUEEN, PieceColor.WHITE));
+        return board;
+    }
+
+    private static void play(Turn turn, Position from, Position to) {
+        turn.click(from);
+        turn.click(to);
+    }
+
+    private static Position at(int row, int col) {
+        return new Position(row, col);
+    }
+
+    private static Piece piece(PieceType type, PieceColor color) {
+        return new Piece(type, color);
+    }
+}
