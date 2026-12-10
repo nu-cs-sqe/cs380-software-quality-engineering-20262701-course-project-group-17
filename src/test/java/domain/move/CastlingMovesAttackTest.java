@@ -89,6 +89,16 @@ public class CastlingMovesAttackTest {
         assertTrue(moves.from(board, at(7, 4)).contains(at(7, 2)));
     }
 
+    @Test
+    public void from_transitAttackedByEnemyKing_omitsCastle() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        board.placePiece(at(6, 6), new Piece(KING, BLACK));
+
+        assertFalse(moves.from(board, at(7, 4)).contains(at(7, 6)));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
