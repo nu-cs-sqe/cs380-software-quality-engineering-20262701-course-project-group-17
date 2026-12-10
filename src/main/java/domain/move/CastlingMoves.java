@@ -20,6 +20,7 @@ public final class CastlingMoves implements LegalMoves {
 
     @Override
     public Set<Position> from(Board board, Position position) {
+        Objects.requireNonNull(board, "board must not be null");
         Set<Position> destinations = new HashSet<>(candidates.from(board, position));
         if (isWhiteKingSideReady(board, position)) {
             destinations.add(WHITE_KING_SIDE_DESTINATION);
