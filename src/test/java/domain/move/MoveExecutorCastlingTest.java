@@ -94,6 +94,19 @@ public class MoveExecutorCastlingTest {
         assertEquals(Optional.of(king), board.getPiece(at(6, 4)));
     }
 
+    @Test
+    public void execute_castle_revokesBothRights() {
+        Board board = castleBoard(WHITE, 7, 7);
+        board.placePiece(at(7, 0), new Piece(ROOK, WHITE));
+
+        MoveExecutor.execute(board, new Move(at(7, 4), at(7, 6)));
+        board.movePiece(at(7, 6), at(7, 4));
+        board.movePiece(at(7, 5), at(7, 7));
+
+        assertFalse(board.hasCastlingRight(WHITE, CastlingSide.KING_SIDE));
+        assertFalse(board.hasCastlingRight(WHITE, CastlingSide.QUEEN_SIDE));
+    }
+
     private static void assertCastle(PieceColor color, int row, int rookColumn) {
         Board board = castleBoard(color, row, rookColumn);
         int direction = Integer.signum(rookColumn - 4);
