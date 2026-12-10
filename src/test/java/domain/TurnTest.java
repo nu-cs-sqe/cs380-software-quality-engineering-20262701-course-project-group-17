@@ -334,6 +334,8 @@ public class TurnTest {
     }
 
     private Turn newTurn() {
+        expect(legalMoves.hasAnyFor(board, PieceColor.WHITE)).andStubReturn(true);
+        expect(legalMoves.hasAnyFor(board, PieceColor.BLACK)).andStubReturn(true);
         replay(legalMoves);
         return new Turn(board, selection);
     }
