@@ -148,7 +148,7 @@ combinations of legal-move availability and check state without duplicating the 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC56 | Black king a8, White king c6, White queen c5; White plays Qc5-b6 | result has no winner and reason `STALEMATE` | `click_blackStalemated_endsInDraw` | :white_check_mark: |
-| TC57 | Black king a8, White king c6, White queen d6; White plays Qd6-d7 | Black has exactly one legal move, Kb8; result remains empty | `click_oneLegalMoveRemains_doesNotEndGame` | :x: |
+| TC57 | Black king a8, White king c6, White queen d6; White plays Qd6-d7 | Black has exactly one legal move, Kb8; result remains empty | `click_oneLegalMoveRemains_doesNotEndGame` | :white_check_mark: |
 | TC58 | Fool's mate ends with 2...Qh4# | result remains a Black `CHECKMATE` win, not stalemate | `click_noLegalMoveWhileChecked_remainsCheckmate` | :x: |
 | TC59 | Black king a8, White king c6, White queen c7; White plays Qc7-c8+ | Black has exactly one legal escape, Ka7; result remains empty | `click_checkWithOneEscape_doesNotEndGame` | :x: |
 | TC60 | White king h1 and pawn g2, Black king f3 and queen f4; g2-g3 Qf4xg3 | White is stalemated; result has no winner and reason `STALEMATE` | `click_whiteStalemated_endsInDraw` | :x: |

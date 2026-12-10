@@ -6,6 +6,8 @@ import domain.piece.PieceColor;
 import domain.piece.PieceType;
 import org.junit.jupiter.api.Test;
 
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -25,6 +27,21 @@ public class TurnStalemateTest {
         GameResult result = turn.getResult().orElseThrow();
         assertTrue(result.getWinner().isEmpty());
         assertEquals(EndReason.STALEMATE, result.getReason());
+    }
+
+    @Test
+    public void click_oneLegalMoveRemains_doesNotEndGame() {
+        Board board = new Board();
+        board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(2, 2), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(2, 3), piece(PieceType.QUEEN, PieceColor.WHITE));
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(2, 3), at(1, 3));
+
+        assertEquals(Set.of(at(0, 1)), rules.from(board, at(0, 0)));
+        assertFalse(new CheckDetector().isInCheck(board, PieceColor.BLACK));
+        assertTrue(turn.getResult().isEmpty());
     }
 
     private static Board blackStalemateBoard() {
