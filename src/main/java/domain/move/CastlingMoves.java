@@ -11,6 +11,7 @@ public final class CastlingMoves implements LegalMoves {
     private static final int KING_HOME_COLUMN = 4;
     private static final int QUEEN_ROOK_HOME_COLUMN = 0;
     private static final int KING_ROOK_HOME_COLUMN = 7;
+    private static final int KING_SIDE_TRANSIT_COLUMN = 5;
     private static final int QUEEN_SIDE_DESTINATION_COLUMN = 2;
     private static final int KING_SIDE_DESTINATION_COLUMN = 6;
     private static final List<Castle> CASTLES = List.of(
@@ -74,7 +75,13 @@ public final class CastlingMoves implements LegalMoves {
             if (!board.hasCastlingRight(color, side)) {
                 return false;
             }
-            return board.getPiece(rookHome).filter(rook::equals).isPresent();
+            return board.getPiece(rookHome).filter(rook::equals).isPresent()
+                    && isKingSideTransitClear(board);
+        }
+
+        private boolean isKingSideTransitClear(Board board) {
+            return side != CastlingSide.KING_SIDE
+                    || board.isEmpty(new Position(kingHome.getRow(), KING_SIDE_TRANSIT_COLUMN));
         }
     }
 }
