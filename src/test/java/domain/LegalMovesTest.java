@@ -35,4 +35,13 @@ public class LegalMovesTest {
 
         assertFalse(legalMoves.hasAnyFor(board, PieceColor.WHITE));
     }
+
+    @Test
+    public void hasAnyFor_emptySquares_doesNotQueryMoves() {
+        LegalMoves legalMoves = (board, position) -> {
+            throw new AssertionError("empty square must not be queried");
+        };
+
+        assertFalse(legalMoves.hasAnyFor(new Board(), PieceColor.WHITE));
+    }
 }

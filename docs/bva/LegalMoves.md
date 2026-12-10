@@ -32,10 +32,11 @@ All tests will be in `src/test/java/domain/LegalMovesTest.java`.
 | TC1 | empty board; query `WHITE` | `false`; a side with no pieces has no legal move | `hasAnyFor_noOwnPiece_returnsFalse` | :white_check_mark: |
 | TC2 | one White piece; `from` returns one destination for it | `true` | `hasAnyFor_oneOwnPieceHasMove_returnsTrue` | :white_check_mark: |
 | TC3 | one White piece; `from` returns no destination for it | `false` | `hasAnyFor_ownPieceHasNoMove_returnsFalse` | :white_check_mark: |
-| TC4 | only a Black piece has a destination; query `WHITE` | `false`, and the opposing piece is not passed to `from` | `hasAnyFor_onlyOpponentHasMove_returnsFalse` | :x: |
-| TC5 | the first White piece has no move and a later White piece has one | `true`; scanning continues past an immobile own piece | `hasAnyFor_laterOwnPieceHasMove_returnsTrue` | :x: |
-| TC6 | own pieces at `(0,0)` and `(7,7)`; query each color | both colors and both board boundaries are scanned | `hasAnyFor_bothColorsAtBoardEdges_findsMoves` | :x: |
-| TC7 | the first own piece has a move; a later own-piece query would fail the test | `true` without querying the later piece | `hasAnyFor_firstMoveFound_stopsScanning` | :x: |
-| TC8 | real `SafeMoves`; en passant is the only available move | `true`, and all 64 squares remain unchanged | `hasAnyFor_onlyEnPassantAvailable_leavesBoardUnchanged` | :x: |
-| TC9 | real `SafeMoves`; promotion is the only available move | `true`, and all 64 squares remain unchanged | `hasAnyFor_onlyPromotionAvailable_leavesBoardUnchanged` | :x: |
-| TC10 | `board` or `color` is `null` | `NullPointerException`: "board must not be null" / "color must not be null" | `hasAnyFor_nullArgument_throwsNullPointerException` | :x: |
+| TC4 | empty board; the configured `from` fails if called | `false`, without querying any empty square | `hasAnyFor_emptySquares_doesNotQueryMoves` | :white_check_mark: |
+| TC5 | only a Black piece has a destination; query `WHITE` | `false`, and the opposing piece is not passed to `from` | `hasAnyFor_onlyOpponentHasMove_returnsFalse` | :x: |
+| TC6 | the first White piece has no move and a later White piece has one | `true`; scanning continues past an immobile own piece | `hasAnyFor_laterOwnPieceHasMove_returnsTrue` | :x: |
+| TC7 | own pieces at `(0,0)` and `(7,7)`; query each color | both colors and both board boundaries are scanned | `hasAnyFor_bothColorsAtBoardEdges_findsMoves` | :x: |
+| TC8 | the first own piece has a move; a later own-piece query would fail the test | `true` without querying the later piece | `hasAnyFor_firstMoveFound_stopsScanning` | :x: |
+| TC9 | real `SafeMoves`; en passant is the only available move | `true`, and all 64 squares remain unchanged | `hasAnyFor_onlyEnPassantAvailable_leavesBoardUnchanged` | :x: |
+| TC10 | real `SafeMoves`; promotion is the only available move | `true`, and all 64 squares remain unchanged | `hasAnyFor_onlyPromotionAvailable_leavesBoardUnchanged` | :x: |
+| TC11 | `board` or `color` is `null` | `NullPointerException`: "board must not be null" / "color must not be null" | `hasAnyFor_nullArgument_throwsNullPointerException` | :x: |
