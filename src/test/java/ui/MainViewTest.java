@@ -147,6 +147,21 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void clickResign_cancelled_keepsGamePlaying()
+            throws Exception {
+        onEdt(() -> {
+            MainView view = new MainView(
+                    new TestMessages(), new Game("Alice", "Bob"),
+                    new TestDialogs(false, false));
+
+            component(
+                    view, JButton.class, "resign-game").doClick(0);
+
+            assertText(view, "game-status", "PLAYING");
+        });
+    }
+
     private static JButton square(
             Container root, int row, int col) {
         return component(
