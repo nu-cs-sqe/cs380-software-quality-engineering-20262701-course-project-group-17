@@ -43,6 +43,15 @@ public class SwingGameDialogsTest {
                 () -> assertArrayEquals(new String[] {"是", "否"}, prompt.options()));
     }
 
+    @Test
+    public void confirmResignation_dialogClosed_returnsFalse() {
+        SwingGameDialogs dialogs = new SwingGameDialogs(
+                ResourceBundle.getBundle("messages", Locale.ENGLISH),
+                new RecordingAsker(JOptionPane.CLOSED_OPTION));
+
+        assertFalse(dialogs.confirmResignation(null));
+    }
+
     private static final class RecordingAsker implements SwingGameDialogs.ConfirmationAsker {
         private final int answer;
         private SwingGameDialogs.ConfirmationPrompt prompt;
