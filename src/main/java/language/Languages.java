@@ -26,4 +26,8 @@ public final class Languages {
     public Locale getDefault() {
         return supported.get(0);
     }
+
+    public Locale resolve(Locale locale) {
+        return Locale.ROOT;
+    }
 }

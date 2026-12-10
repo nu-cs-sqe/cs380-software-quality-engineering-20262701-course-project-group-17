@@ -54,4 +54,14 @@ public class LanguagesTest {
         assertEquals(List.of(ENGLISH, CHINESE), languages.getSupported());
         assertThrows(UnsupportedOperationException.class, () -> languages.getSupported().add(FRENCH));
     }
+
+    @Test
+    public void resolve_supportedLocale_returnsIt() {
+        assertEquals(ENGLISH, Languages.standard().resolve(ENGLISH));
+    }
+
+    @Test
+    public void resolve_secondSupportedLocale_returnsIt() {
+        assertEquals(CHINESE, Languages.standard().resolve(CHINESE));
+    }
 }
