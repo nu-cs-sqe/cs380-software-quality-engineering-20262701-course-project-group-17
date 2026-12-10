@@ -46,6 +46,18 @@ public class BoardCastlingPlacementTest {
         assertFalse(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
+    @Test
+    public void placePiece_afterHomeKingOverwrite_doesNotRestoreRights() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 4), new Piece(KNIGHT, BLACK));
+
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+
+        assertFalse(board.hasCastlingRight(WHITE, KING_SIDE));
+        assertFalse(board.hasCastlingRight(WHITE, QUEEN_SIDE));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
