@@ -10,6 +10,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static ui.SwingFinder.*;
 
 public class WelcomeViewLanguageTest {
+    private static final String CHINESE_ERROR = "请输入两位玩家的姓名，每个姓名须为 1 至 30 个字符。";
+
     @Test
     public void constructor_languages_listsEachLanguageByItsOwnName() throws Exception {
         onEdt(() -> {
@@ -65,6 +67,19 @@ public class WelcomeViewLanguageTest {
             assertEquals("Player 1 name (White)", fieldLabel(view, "player-one-name"));
             assertEquals("Start Game", component(view, JButton.class, "start-game").getText());
             assertEquals("Language", labelFor(view, selector(view)).getText());
+        });
+    }
+
+    @Test
+    public void startGame_invalidNameInChinese_showsChineseError() throws Exception {
+        onEdt(() -> {
+            WelcomeView view = new WelcomeView(Languages.standard(), (game, messages) -> {
+            });
+
+            selector(view).setSelectedItem(CHINESE);
+            component(view, JButton.class, "start-game").doClick(0);
+
+            assertEquals(CHINESE_ERROR, component(view, JLabel.class, "validation-message").getText());
         });
     }
 
