@@ -3,6 +3,7 @@ package ui;
 import domain.Game;
 import domain.PieceSelection;
 import domain.Position;
+import domain.SafeMoves;
 import domain.Turn;
 import domain.move.PieceMoves;
 
@@ -104,11 +105,10 @@ public final class MainView extends JPanel {
     }
 
     private static Turn createTurn(Game game) {
-        PieceMoves moves = new PieceMoves();
         PieceSelection selection =
                 new PieceSelection(
                         game.getBoard(),
-                        moves::from);
+                        new SafeMoves(new PieceMoves()::from));
         return new Turn(
                 game.getBoard(),
                 selection);
