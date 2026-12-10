@@ -38,5 +38,5 @@ All tests will be in `src/test/java/domain/LegalMovesTest.java`.
 | TC7 | own pieces at `(0,0)` and `(7,7)`; query each color | both colors and both board boundaries are scanned | `hasAnyFor_bothColorsAtBoardEdges_findsMoves` | :white_check_mark: |
 | TC8 | the first own piece has a move; a later own-piece query would fail the test | `true` without querying the later piece | `hasAnyFor_firstMoveFound_stopsScanning` | :white_check_mark: |
 | TC9 | real `SafeMoves`; en passant is the only available move | `true`, and all 64 squares remain unchanged | `hasAnyFor_onlyEnPassantAvailable_leavesBoardUnchanged` | :white_check_mark: |
-| TC10 | real `SafeMoves`; promotion is the only available move | `true`, and all 64 squares remain unchanged | `hasAnyFor_onlyPromotionAvailable_leavesBoardUnchanged` | :x: |
+| TC10 | real `SafeMoves`; promotion is the only available move | `true`, and all 64 squares remain unchanged | `hasAnyFor_onlyPromotionAvailable_leavesBoardUnchanged` | :white_check_mark: |
 | TC11 | `board` or `color` is `null` | `NullPointerException`: "board must not be null" / "color must not be null" | `hasAnyFor_nullArgument_throwsNullPointerException` | :x: |

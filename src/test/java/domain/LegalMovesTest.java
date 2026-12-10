@@ -126,6 +126,17 @@ public class LegalMovesTest {
         assertEquals(before, snapshot(board));
     }
 
+    @Test
+    public void hasAnyFor_onlyPromotionAvailable_leavesBoardUnchanged() {
+        Board board = promotionOnlyBoard();
+        LegalMoves legalMoves = new SafeMoves(new PieceMoves()::from);
+        List<Optional<Piece>> before = snapshot(board);
+
+        assertEquals(Set.of(at(0, 1)), legalMoves.from(board, at(1, 1)));
+        assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
+        assertEquals(before, snapshot(board));
+    }
+
     private static Board enPassantOnlyBoard() {
         Board board = new Board();
         board.placePiece(at(7, 0), piece(PieceType.KING, PieceColor.WHITE));
@@ -135,6 +146,15 @@ public class LegalMovesTest {
         board.placePiece(at(2, 4), piece(PieceType.KNIGHT, PieceColor.BLACK));
         board.placePiece(at(1, 3), piece(PieceType.PAWN, PieceColor.BLACK));
         board.movePiece(at(1, 3), at(3, 3));
+        return board;
+    }
+
+    private static Board promotionOnlyBoard() {
+        Board board = new Board();
+        board.placePiece(at(7, 0), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(5, 2), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(5, 1), piece(PieceType.QUEEN, PieceColor.BLACK));
+        board.placePiece(at(1, 1), piece(PieceType.PAWN, PieceColor.WHITE));
         return board;
     }
 
