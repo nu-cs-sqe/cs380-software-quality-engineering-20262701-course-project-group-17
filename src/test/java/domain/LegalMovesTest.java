@@ -78,4 +78,22 @@ public class LegalMovesTest {
         assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
         assertEquals(List.of(first, later), queried);
     }
+
+    @Test
+    public void hasAnyFor_bothColorsAtBoardEdges_findsMoves() {
+        Board board = new Board();
+        Position white = new Position(0, 0);
+        Position black = new Position(7, 7);
+        board.placePiece(white, new Piece(PieceType.ROOK, PieceColor.WHITE));
+        board.placePiece(black, new Piece(PieceType.ROOK, PieceColor.BLACK));
+        List<Position> queried = new ArrayList<>();
+        LegalMoves legalMoves = (actual, position) -> {
+            queried.add(position);
+            return Set.of(new Position(0, 1));
+        };
+
+        assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
+        assertTrue(legalMoves.hasAnyFor(board, PieceColor.BLACK));
+        assertEquals(List.of(white, black), queried);
+    }
 }
