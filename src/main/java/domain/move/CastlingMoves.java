@@ -14,9 +14,21 @@ public final class CastlingMoves implements LegalMoves {
     private static final int KING_SIDE_TRANSIT_COLUMN = 5;
     private static final int QUEEN_SIDE_ROOK_PATH_COLUMN = 1;
     private static final int QUEEN_SIDE_TRANSIT_COLUMN = 3;
-    private static final CheckDetector CHECK_DETECTOR = new CheckDetector();
     private static final int QUEEN_SIDE_DESTINATION_COLUMN = 2;
     private static final int KING_SIDE_DESTINATION_COLUMN = 6;
+    private static final Map<PieceColor, Integer> HOME_ROWS = Map.of(
+            PieceColor.WHITE, WHITE_HOME_ROW,
+            PieceColor.BLACK, BLACK_HOME_ROW);
+    private static final Map<CastlingSide, Integer> ROOK_HOME_COLUMNS = Map.of(
+            CastlingSide.KING_SIDE, KING_ROOK_HOME_COLUMN,
+            CastlingSide.QUEEN_SIDE, QUEEN_ROOK_HOME_COLUMN);
+    private static final Map<CastlingSide, Integer> TRANSIT_COLUMNS = Map.of(
+            CastlingSide.KING_SIDE, KING_SIDE_TRANSIT_COLUMN,
+            CastlingSide.QUEEN_SIDE, QUEEN_SIDE_TRANSIT_COLUMN);
+    private static final Map<CastlingSide, Integer> DESTINATION_COLUMNS = Map.of(
+            CastlingSide.KING_SIDE, KING_SIDE_DESTINATION_COLUMN,
+            CastlingSide.QUEEN_SIDE, QUEEN_SIDE_DESTINATION_COLUMN);
+    private static final CheckDetector CHECK_DETECTOR = new CheckDetector();
     private static final List<Castle> CASTLES = List.of(
             new Castle(PieceColor.WHITE, CastlingSide.KING_SIDE),
             new Castle(PieceColor.WHITE, CastlingSide.QUEEN_SIDE),
@@ -57,13 +69,10 @@ public final class CastlingMoves implements LegalMoves {
         private Castle(PieceColor color, CastlingSide side) {
             this.color = color;
             this.side = side;
-            int homeRow = color == PieceColor.BLACK ? BLACK_HOME_ROW : WHITE_HOME_ROW;
-            int rookColumn = side == CastlingSide.KING_SIDE
-                    ? KING_ROOK_HOME_COLUMN : QUEEN_ROOK_HOME_COLUMN;
-            int transitColumn = side == CastlingSide.KING_SIDE
-                    ? KING_SIDE_TRANSIT_COLUMN : QUEEN_SIDE_TRANSIT_COLUMN;
-            int destinationColumn = side == CastlingSide.KING_SIDE
-                    ? KING_SIDE_DESTINATION_COLUMN : QUEEN_SIDE_DESTINATION_COLUMN;
+            int homeRow = HOME_ROWS.get(color);
+            int rookColumn = ROOK_HOME_COLUMNS.get(side);
+            int transitColumn = TRANSIT_COLUMNS.get(side);
+            int destinationColumn = DESTINATION_COLUMNS.get(side);
             kingHome = new Position(homeRow, KING_HOME_COLUMN);
             rookHome = new Position(homeRow, rookColumn);
             transit = new Position(homeRow, transitColumn);
