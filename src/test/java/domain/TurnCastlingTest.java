@@ -112,6 +112,18 @@ public class TurnCastlingTest {
         assertTrue(selection.getHighlights().isEmpty());
     }
 
+    @Test
+    public void click_castle_preservesCaptureLists() {
+        Board board = whiteKingsideBoard();
+        PieceSelection selection = new PieceSelection(board);
+        Turn turn = new Turn(board, selection);
+
+        castle(turn, selection, new Move(at(7, 4), at(7, 6)));
+
+        assertTrue(turn.getCapturedBy(WHITE).isEmpty());
+        assertTrue(turn.getCapturedBy(BLACK).isEmpty());
+    }
+
     private static void castle(Turn turn, PieceSelection selection, Move move) {
         turn.click(move.getFrom());
         assertTrue(selection.getHighlights().contains(move.getTo()));
