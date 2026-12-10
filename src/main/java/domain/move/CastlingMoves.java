@@ -47,6 +47,7 @@ public final class CastlingMoves implements LegalMoves {
     private static final class Castle {
         private final Position kingHome;
         private final Position rookHome;
+        private final Position transit;
         private final Position destination;
         private final Piece king;
         private final Piece rook;
@@ -59,10 +60,13 @@ public final class CastlingMoves implements LegalMoves {
             int homeRow = color == PieceColor.BLACK ? BLACK_HOME_ROW : WHITE_HOME_ROW;
             int rookColumn = side == CastlingSide.KING_SIDE
                     ? KING_ROOK_HOME_COLUMN : QUEEN_ROOK_HOME_COLUMN;
+            int transitColumn = side == CastlingSide.KING_SIDE
+                    ? KING_SIDE_TRANSIT_COLUMN : QUEEN_SIDE_TRANSIT_COLUMN;
             int destinationColumn = side == CastlingSide.KING_SIDE
                     ? KING_SIDE_DESTINATION_COLUMN : QUEEN_SIDE_DESTINATION_COLUMN;
             kingHome = new Position(homeRow, KING_HOME_COLUMN);
             rookHome = new Position(homeRow, rookColumn);
+            transit = new Position(homeRow, transitColumn);
             destination = new Position(homeRow, destinationColumn);
             king = new Piece(PieceType.KING, color);
             rook = new Piece(PieceType.ROOK, color);
@@ -82,17 +86,22 @@ public final class CastlingMoves implements LegalMoves {
                 return false;
             }
             return board.getPiece(rookHome).filter(rook::equals).isPresent()
-                    && isPathClear(board);
+                    && isPathClear(board)
+                    && isTransitSafe(board);
         }
 
         private boolean isPathClear(Board board) {
             if (side == CastlingSide.KING_SIDE) {
-                Position transit = new Position(kingHome.getRow(), KING_SIDE_TRANSIT_COLUMN);
                 return board.isEmpty(transit) && board.isEmpty(destination);
             }
             Position rookPath = new Position(kingHome.getRow(), QUEEN_SIDE_ROOK_PATH_COLUMN);
-            Position transit = new Position(kingHome.getRow(), QUEEN_SIDE_TRANSIT_COLUMN);
             return board.isEmpty(rookPath) && board.isEmpty(destination) && board.isEmpty(transit);
+        }
+
+        private boolean isTransitSafe(Board board) {
+            Board afterTransit = board.copy();
+            afterTransit.movePiece(kingHome, transit);
+            return !CHECK_DETECTOR.isInCheck(afterTransit, color);
         }
     }
 }
