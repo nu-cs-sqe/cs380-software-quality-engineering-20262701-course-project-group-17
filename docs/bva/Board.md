@@ -166,4 +166,4 @@ Issue [#51](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-2026
 | TC76 | move a rook that did not start on its own home square | all rights remain true | `movePiece_offHomeRook_keepsRights` | ✅ |
 | TC77 | remove a wrong-color rook from another color's home square | rights for both colors remain true | `removePiece_wrongColorHomeRook_keepsRights` | ✅ |
 | TC78 | remove a home rook, then place another rook there | the lost right stays false | `placePiece_afterHomeRookRemoval_doesNotRestoreRight` | ✅ |
-| TC79 | replace White's h1 rook through `placePiece` | White kingside false; queenside true | `placePiece_overwritesHomeRook_revokesRight` | :x: |
+| TC79 | replace White's h1 rook through `placePiece` | White kingside false; queenside true | `placePiece_overwritesHomeRook_revokesRight` | ✅ |
