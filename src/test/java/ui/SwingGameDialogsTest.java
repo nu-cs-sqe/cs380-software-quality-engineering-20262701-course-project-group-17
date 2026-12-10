@@ -4,8 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import javax.swing.JOptionPane;
 import java.awt.Component;
-import java.util.Locale;
-import java.util.ResourceBundle;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -17,12 +16,14 @@ public class SwingGameDialogsTest {
                 ResourceBundle.getBundle("messages", Locale.ENGLISH), asker);
 
         boolean confirmed = dialogs.confirmResignation(null);
+        SwingGameDialogs.ConfirmationPrompt prompt =
+                Objects.requireNonNull(asker.prompt);
 
         assertAll(
                 () -> assertTrue(confirmed),
-                () -> assertEquals("Confirm Resignation", asker.prompt.title()),
-                () -> assertEquals("Are you sure you want to resign?", asker.prompt.message()),
-                () -> assertArrayEquals(new String[] {"Yes", "No"}, asker.prompt.options()));
+                () -> assertEquals("Confirm Resignation", prompt.title()),
+                () -> assertEquals("Are you sure you want to resign?", prompt.message()),
+                () -> assertArrayEquals(new String[] {"Yes", "No"}, prompt.options()));
     }
 
     private static final class RecordingAsker implements SwingGameDialogs.ConfirmationAsker {
