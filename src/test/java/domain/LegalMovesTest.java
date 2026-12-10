@@ -1,11 +1,14 @@
 package domain;
 
+import domain.piece.Piece;
 import domain.piece.PieceColor;
+import domain.piece.PieceType;
 import org.junit.jupiter.api.Test;
 
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LegalMovesTest {
     @Test
@@ -13,5 +16,14 @@ public class LegalMovesTest {
         LegalMoves legalMoves = (board, position) -> Set.of();
 
         assertFalse(legalMoves.hasAnyFor(new Board(), PieceColor.WHITE));
+    }
+
+    @Test
+    public void hasAnyFor_oneOwnPieceHasMove_returnsTrue() {
+        Board board = new Board();
+        board.placePiece(new Position(4, 4), new Piece(PieceType.ROOK, PieceColor.WHITE));
+        LegalMoves legalMoves = (actual, position) -> Set.of(new Position(3, 4));
+
+        assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
     }
 }
