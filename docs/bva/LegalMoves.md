@@ -29,7 +29,7 @@ All tests will be in `src/test/java/domain/LegalMovesTest.java`.
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC1 | empty board; query `WHITE` | `false`; a side with no pieces has no legal move | `hasAnyFor_noOwnPiece_returnsFalse` | :x: |
+| TC1 | empty board; query `WHITE` | `false`; a side with no pieces has no legal move | `hasAnyFor_noOwnPiece_returnsFalse` | :white_check_mark: |
 | TC2 | one White piece; `from` returns one destination for it | `true` | `hasAnyFor_oneOwnPieceHasMove_returnsTrue` | :x: |
 | TC3 | one White piece; `from` returns no destination for it | `false` | `hasAnyFor_ownPieceHasNoMove_returnsFalse` | :x: |
 | TC4 | only a Black piece has a destination; query `WHITE` | `false`, and the opposing piece is not passed to `from` | `hasAnyFor_onlyOpponentHasMove_returnsFalse` | :x: |
