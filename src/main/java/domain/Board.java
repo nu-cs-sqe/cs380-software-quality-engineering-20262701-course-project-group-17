@@ -57,6 +57,10 @@ public class Board {
             copy.grid[row] = grid[row].clone();
         }
         copy.lastMove = lastMove;
+        copy.castlingRights.put(PieceColor.WHITE,
+                EnumSet.copyOf(castlingRights.get(PieceColor.WHITE)));
+        copy.castlingRights.put(PieceColor.BLACK,
+                EnumSet.copyOf(castlingRights.get(PieceColor.BLACK)));
         return copy;
     }
 
