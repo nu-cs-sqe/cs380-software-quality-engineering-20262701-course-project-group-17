@@ -64,6 +64,13 @@ public class MoveExecutorCastlingTest {
         assertEquals(at(7, 6), lastMove.getTo());
     }
 
+    @Test
+    public void execute_castle_returnsNoCapture() {
+        Board board = castleBoard(WHITE, 7, 7);
+
+        assertTrue(MoveExecutor.execute(board, new Move(at(7, 4), at(7, 6))).isEmpty());
+    }
+
     private static void assertCastle(PieceColor color, int row, int rookColumn) {
         Board board = castleBoard(color, row, rookColumn);
         int direction = Integer.signum(rookColumn - 4);
