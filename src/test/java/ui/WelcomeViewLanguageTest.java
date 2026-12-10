@@ -83,6 +83,21 @@ public class WelcomeViewLanguageTest {
         });
     }
 
+    @Test
+    public void chooseLanguage_whileNameErrorShows_translatesError() throws Exception {
+        onEdt(() -> {
+            WelcomeView view = new WelcomeView(Languages.standard(), (game, messages) -> {
+            });
+
+            component(view, JButton.class, "start-game").doClick(0);
+            selector(view).setSelectedItem(CHINESE);
+
+            JLabel error = component(view, JLabel.class, "validation-message");
+            assertTrue(error.isVisible());
+            assertEquals(CHINESE_ERROR, error.getText());
+        });
+    }
+
     private static JComboBox<?> selector(WelcomeView view) {
         return component(view, JComboBox.class, "language-selector");
     }
