@@ -113,6 +113,23 @@ public class TurnCheckmateTest {
         assertEquals(EndReason.CHECKMATE, result.getReason());
     }
 
+    @Test
+    public void click_promotionDeliversMate_promotesBeforeEnding() {
+        Board board = new Board();
+        board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(1, 2), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(1, 1), piece(PieceType.PAWN, PieceColor.WHITE));
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(1, 1), at(0, 1));
+
+        assertEquals(piece(PieceType.QUEEN, PieceColor.WHITE),
+                board.getPiece(at(0, 1)).orElseThrow());
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(PieceColor.WHITE, result.getWinner().orElseThrow());
+        assertEquals(EndReason.CHECKMATE, result.getReason());
+    }
+
     private static void play(Turn turn, Position from, Position to) {
         turn.click(from);
         turn.click(to);
