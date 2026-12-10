@@ -41,4 +41,4 @@ All tests are in `src/test/java/domain/GameResultTest.java`.
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC10 | `draw(STALEMATE)` | `getReason()` is `STALEMATE` | `draw_stalemate_hasStalemateReason` | :white_check_mark: |
-| TC11 | `draw(STALEMATE)` | `getWinner()` is `Optional.empty()` | `draw_stalemate_hasNoWinner` | :x: |
+| TC11 | `draw(STALEMATE)` | `getWinner()` is `Optional.empty()` | `draw_stalemate_hasNoWinner` | :white_check_mark: |

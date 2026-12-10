@@ -74,6 +74,13 @@ public class GameResultTest {
     }
 
     @Test
+    public void draw_stalemate_hasNoWinner() {
+        GameResult result = GameResult.draw(EndReason.STALEMATE);
+
+        assertEquals(Optional.empty(), result.getWinner());
+    }
+
+    @Test
     public void draw_nullReason_throwsNullPointerException() {
         NullPointerException exception = assertThrows(NullPointerException.class,
                 () -> GameResult.draw(null));
