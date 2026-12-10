@@ -100,6 +100,18 @@ public class TurnCastlingTest {
         play(turn, at(1, 4), at(0, 4));
     }
 
+    @Test
+    public void click_castle_clearsSelectionAndHighlights() {
+        Board board = whiteKingsideBoard();
+        PieceSelection selection = new PieceSelection(board);
+        Turn turn = new Turn(board, selection);
+
+        castle(turn, selection, new Move(at(7, 4), at(7, 6)));
+
+        assertTrue(selection.getSelected().isEmpty());
+        assertTrue(selection.getHighlights().isEmpty());
+    }
+
     private static void castle(Turn turn, PieceSelection selection, Move move) {
         turn.click(move.getFrom());
         assertTrue(selection.getHighlights().contains(move.getTo()));
