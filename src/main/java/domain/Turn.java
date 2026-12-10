@@ -70,6 +70,8 @@ public class Turn {
         }
         if (checkDetector.isInCheck(board, currentColor)) {
             endGame(GameResult.win(opponent(), EndReason.CHECKMATE));
+        } else {
+            endGame(GameResult.draw(EndReason.STALEMATE));
         }
     }
 
