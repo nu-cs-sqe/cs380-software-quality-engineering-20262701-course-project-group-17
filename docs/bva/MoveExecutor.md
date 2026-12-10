@@ -37,5 +37,5 @@ See [Castling requirements](../requirements/castling.md). These cases live in `M
 | TC13 | legal castle | returns no capture | `execute_castle_returnsNoCapture` | ✅ |
 | TC14 | king makes ordinary one-square move with home rooks present | moves only the king | `execute_ordinaryKingMove_leavesRooksInPlace` | ✅ |
 | TC15 | king attempts a same-rank two-file move away from home | rejects the attempt | `execute_offHomeCastleAttempt_rejectsMove` | ✅ |
-| TC16 | legal castle with both of the mover's rights initially available | permanently revokes both rights for the mover | `execute_castle_revokesBothRights` | ✅ |
+| TC16 | legal castle with both of the mover's rights initially available | both rights are revoked immediately after the castle | `execute_castle_revokesBothRights` | ✅ |
 | TC17 | rook moves two files from e1 to g1 | moves only the rook on e1 | `execute_rookMovesTwoFiles_keepsOrdinaryMove` | ✅ |
