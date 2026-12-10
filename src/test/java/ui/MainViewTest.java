@@ -162,6 +162,25 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void clickResign_confirmed_disablesEndGameControls()
+            throws Exception {
+        onEdt(() -> {
+            MainView view = new MainView(
+                    new TestMessages(), new Game("Alice", "Bob"),
+                    new TestDialogs(true, false));
+            JButton resign = component(
+                    view, JButton.class, "resign-game");
+            JButton draw = component(
+                    view, JButton.class, "offer-draw");
+
+            resign.doClick(0);
+
+            assertFalse(resign.isEnabled());
+            assertFalse(draw.isEnabled());
+        });
+    }
+
     private static JButton square(
             Container root, int row, int col) {
         return component(
