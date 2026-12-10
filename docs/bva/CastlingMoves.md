@@ -99,4 +99,4 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 |----|---------------|-----------------|-------------|--------------|
 | TC42 | permissive candidates; `board` is `null` | `NullPointerException`: "board must not be null" | `from_nullBoardWithPermissiveCandidates_throwsNullPointerException` | ✅ |
 | TC43 | permissive candidates; `position` is `null` | `NullPointerException`: "position must not be null" | `from_nullPositionWithPermissiveCandidates_throwsNullPointerException` | ✅ |
-| TC44 | permissive candidates; source square is empty | `IllegalArgumentException`: "position must hold a piece" | `from_emptySourceWithPermissiveCandidates_throwsIllegalArgumentException` | :x: |
+| TC44 | permissive candidates; source square is empty | `IllegalArgumentException`: "position must hold a piece" | `from_emptySourceWithPermissiveCandidates_throwsIllegalArgumentException` | ✅ |

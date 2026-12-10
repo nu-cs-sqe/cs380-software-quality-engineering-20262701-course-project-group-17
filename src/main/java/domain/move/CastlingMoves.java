@@ -22,6 +22,8 @@ public final class CastlingMoves implements LegalMoves {
     public Set<Position> from(Board board, Position position) {
         Objects.requireNonNull(board, "board must not be null");
         Objects.requireNonNull(position, "position must not be null");
+        board.getPiece(position)
+                .orElseThrow(() -> new IllegalArgumentException("position must hold a piece"));
         Set<Position> destinations = new HashSet<>(candidates.from(board, position));
         if (isWhiteKingSideReady(board, position)) {
             destinations.add(WHITE_KING_SIDE_DESTINATION);
