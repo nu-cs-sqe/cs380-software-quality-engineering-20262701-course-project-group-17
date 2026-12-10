@@ -392,6 +392,7 @@ public class GameStatsViewTest {
                     {"game.reason.resignation", "gave-up"},
                     {"game.result.draw", "DRAW {0}"},
                     {"game.reason.agreement", "agreed"},
+                    {"game.reason.stalemate", "stalemate"},
             };
         }
     }
