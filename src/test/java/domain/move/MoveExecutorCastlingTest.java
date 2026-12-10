@@ -135,6 +135,22 @@ public class MoveExecutorCastlingTest {
         assertTrue(board.isEmpty(at(7, 6)));
     }
 
+    @Test
+    public void execute_rightRevoked_rejectsClearCastle() {
+        Board board = castleBoard(WHITE, 7, 7);
+        board.movePiece(at(7, 4), at(6, 4));
+        board.movePiece(at(6, 4), at(7, 4));
+        Move before = board.getLastMove().orElseThrow();
+
+        assertThrows(IllegalArgumentException.class, () -> MoveExecutor.execute(board, new Move(at(7, 4), at(7, 6))));
+
+        assertTrue(board.isEmpty(at(7, 5)));
+        assertTrue(board.isEmpty(at(7, 6)));
+        assertEquals(Optional.of(new Piece(KING, WHITE)), board.getPiece(at(7, 4)));
+        assertEquals(Optional.of(new Piece(ROOK, WHITE)), board.getPiece(at(7, 7)));
+        assertSame(before, board.getLastMove().orElseThrow());
+    }
+
     private static void assertCastle(PieceColor color, int row, int rookColumn) {
         Board board = castleBoard(color, row, rookColumn);
         int direction = Integer.signum(rookColumn - 4);
