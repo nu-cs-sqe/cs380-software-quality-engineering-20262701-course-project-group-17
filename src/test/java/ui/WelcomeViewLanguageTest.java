@@ -36,8 +36,44 @@ public class WelcomeViewLanguageTest {
         });
     }
 
+    @Test
+    public void chooseLanguage_chinese_translatesWelcomeScreenRightAway() throws Exception {
+        onEdt(() -> {
+            WelcomeView view = new WelcomeView(Languages.standard(), (game, messages) -> {
+            });
+
+            selector(view).setSelectedItem(CHINESE);
+
+            assertEquals("国际象棋", component(view, JLabel.class, "welcome-title").getText());
+            assertEquals("玩家 1 姓名（白方）", fieldLabel(view, "player-one-name"));
+            assertEquals("玩家 2 姓名（黑方）", fieldLabel(view, "player-two-name"));
+            assertEquals("开始游戏", component(view, JButton.class, "start-game").getText());
+            assertEquals("语言", labelFor(view, selector(view)).getText());
+        });
+    }
+
+    @Test
+    public void chooseLanguage_chineseThenEnglish_restoresEnglish() throws Exception {
+        onEdt(() -> {
+            WelcomeView view = new WelcomeView(Languages.standard(), (game, messages) -> {
+            });
+
+            selector(view).setSelectedItem(CHINESE);
+            selector(view).setSelectedItem(ENGLISH);
+
+            assertEquals("Chess", component(view, JLabel.class, "welcome-title").getText());
+            assertEquals("Player 1 name (White)", fieldLabel(view, "player-one-name"));
+            assertEquals("Start Game", component(view, JButton.class, "start-game").getText());
+            assertEquals("Language", labelFor(view, selector(view)).getText());
+        });
+    }
+
     private static JComboBox<?> selector(WelcomeView view) {
         return component(view, JComboBox.class, "language-selector");
+    }
+
+    private static String fieldLabel(WelcomeView view, String fieldName) {
+        return labelFor(view, component(view, JTextField.class, fieldName)).getText();
     }
 
     @SuppressWarnings("unchecked")
