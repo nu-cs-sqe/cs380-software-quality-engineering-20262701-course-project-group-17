@@ -56,4 +56,8 @@ public class PieceSelection {
     public Set<Position> getHighlights() {
         return highlights;
     }
+
+    public boolean hasAnyLegalMove(PieceColor color) {
+        return legalMoves.hasAnyFor(board, color);
+    }
 }

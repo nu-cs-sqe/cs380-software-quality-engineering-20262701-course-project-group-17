@@ -68,5 +68,5 @@ TC8 to TC10, TC14 and TC15 use a strict mock with `verify`, so they fail if `sel
 ### Method under test: `hasAnyLegalMove(PieceColor color)`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC26 | the configured rules report no legal move for `WHITE` on this board | `false`; the same board and color are delegated | `hasAnyLegalMove_noneAvailable_returnsFalse` | :x: |
-| TC27 | the configured rules report a legal move for `BLACK` on this board | `true`; the same board and color are delegated | `hasAnyLegalMove_oneAvailable_returnsTrue` | :x: |
+| TC26 | the configured rules report no legal move for `WHITE` on this board | `false`; the same board and color are delegated | `hasAnyLegalMove_noneAvailable_returnsFalse` | :white_check_mark: |
+| TC27 | the configured rules report a legal move for `BLACK` on this board | `true`; the same board and color are delegated | `hasAnyLegalMove_oneAvailable_returnsTrue` | :white_check_mark: |
