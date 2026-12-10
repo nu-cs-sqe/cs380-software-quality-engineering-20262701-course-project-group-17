@@ -35,4 +35,4 @@ All tests are in `src/test/java/domain/GameResultTest.java`.
 ### Checkmate result (issue #49)
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC9 | `win(BLACK, CHECKMATE)` | `getReason()` is `CHECKMATE` | `win_checkmate_hasCheckmateReason` | :x: |
+| TC9 | `win(BLACK, CHECKMATE)` | `getReason()` is `CHECKMATE` | `win_checkmate_hasCheckmateReason` | :white_check_mark: |
