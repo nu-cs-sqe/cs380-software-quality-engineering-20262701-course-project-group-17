@@ -154,4 +154,4 @@ combinations of legal-move availability and check state without duplicating the 
 | TC60 | White king h1 and pawn g2, Black king f3 and queen f4; g2-g3 Qf4xg3 | White is stalemated; result has no winner and reason `STALEMATE` | `click_whiteStalemated_endsInDraw` | :white_check_mark: |
 | TC61 | Qc5-b6 stalemate while the queen was selected | selection and highlights are empty | `click_stalemate_clearsSelectionAndHighlights` | :white_check_mark: |
 | TC62 | after Qc5-b6 stalemate, click Black's king on a8 | nothing becomes selected | `click_pieceAfterStalemate_selectsNothing` | :white_check_mark: |
-| TC63 | compare all 64 squares after Qc5-b6 with the expected completed position | stalemate detection leaves the final board unchanged | `click_stalemate_keepsFinalBoard` | :x: |
+| TC63 | compare all 64 squares after Qc5-b6 with the expected completed position | stalemate detection leaves the final board unchanged | `click_stalemate_keepsFinalBoard` | :white_check_mark: |

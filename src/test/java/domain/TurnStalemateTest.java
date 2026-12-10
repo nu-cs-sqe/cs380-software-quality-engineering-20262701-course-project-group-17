@@ -117,6 +117,20 @@ public class TurnStalemateTest {
         assertTrue(selection.getHighlights().isEmpty());
     }
 
+    @Test
+    public void click_stalemate_keepsFinalBoard() {
+        Board board = blackStalemateBoard();
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Board expected = new Board();
+        expected.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
+        expected.placePiece(at(2, 2), piece(PieceType.KING, PieceColor.WHITE));
+        expected.placePiece(at(2, 1), piece(PieceType.QUEEN, PieceColor.WHITE));
+
+        play(turn, at(3, 2), at(2, 1));
+
+        assertSamePosition(expected, board);
+    }
+
     private static void playFoolsMate(Turn turn) {
         play(turn, at(6, 5), at(5, 5));
         play(turn, at(1, 4), at(3, 4));
@@ -135,6 +149,15 @@ public class TurnStalemateTest {
     private static void play(Turn turn, Position from, Position to) {
         turn.click(from);
         turn.click(to);
+    }
+
+    private static void assertSamePosition(Board expected, Board actual) {
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                Position position = at(row, col);
+                assertEquals(expected.getPiece(position), actual.getPiece(position));
+            }
+        }
     }
 
     private static Position at(int row, int col) {
