@@ -7,6 +7,7 @@ import static domain.CastlingSide.KING_SIDE;
 import static domain.CastlingSide.QUEEN_SIDE;
 import static domain.piece.PieceColor.BLACK;
 import static domain.piece.PieceColor.WHITE;
+import static domain.piece.PieceType.BISHOP;
 import static domain.piece.PieceType.KING;
 import static domain.piece.PieceType.PAWN;
 import static domain.piece.PieceType.ROOK;
@@ -153,6 +154,18 @@ public class BoardCastlingRightsTest {
 
         assertTrue(board.hasCastlingRight(BLACK, KING_SIDE));
         assertTrue(board.hasCastlingRight(BLACK, QUEEN_SIDE));
+    }
+
+    @Test
+    public void movePiece_capturesWhiteKingRook_revokesKingSide() {
+        Board board = new Board();
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        board.placePiece(at(6, 6), new Piece(BISHOP, BLACK));
+
+        board.movePiece(at(6, 6), at(7, 7));
+
+        assertFalse(board.hasCastlingRight(WHITE, KING_SIDE));
+        assertTrue(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
     private static Position at(int row, int col) {
