@@ -196,6 +196,26 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void clickOfferDraw_declined_keepsGameActive()
+            throws Exception {
+        onEdt(() -> {
+            MainView view = new MainView(
+                    new TestMessages(), new Game("Alice", "Bob"),
+                    new TestDialogs(false, false));
+            JButton resign = component(
+                    view, JButton.class, "resign-game");
+            JButton draw = component(
+                    view, JButton.class, "offer-draw");
+
+            draw.doClick(0);
+
+            assertText(view, "game-status", "PLAYING");
+            assertTrue(resign.isEnabled());
+            assertTrue(draw.isEnabled());
+        });
+    }
+
     private static JButton square(
             Container root, int row, int col) {
         return component(
