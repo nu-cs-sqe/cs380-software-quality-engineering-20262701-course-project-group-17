@@ -79,4 +79,15 @@ public class LanguagesTest {
     public void resolve_rootLocale_fallsBackToDefault() {
         assertEquals(ENGLISH, Languages.standard().resolve(ROOT));
     }
+
+    @Test
+    public void resolve_nullLocale_throwsNullPointerException() {
+        Languages languages = Languages.standard();
+
+        NullPointerException exception = assertThrows(
+                NullPointerException.class,
+                () -> languages.resolve(null));
+
+        assertEquals("locale must not be null", exception.getMessage());
+    }
 }
