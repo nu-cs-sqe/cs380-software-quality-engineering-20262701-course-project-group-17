@@ -2,7 +2,7 @@
 
 The requirements are in
 [localized-resource-bundles.md](../requirements/localized-resource-bundles.md). Resource-file tests are in
-`src/test/java/ui/MessagesTest.java`; confirmation-dialog tests will be in
+`src/test/java/ui/MessagesTest.java`; confirmation-dialog tests are in
 `src/test/java/ui/SwingGameDialogsTest.java`.
 
 ## Steps 1-3: Input Analysis
