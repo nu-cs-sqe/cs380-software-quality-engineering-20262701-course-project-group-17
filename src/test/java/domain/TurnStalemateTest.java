@@ -56,6 +56,21 @@ public class TurnStalemateTest {
         assertEquals(EndReason.CHECKMATE, result.getReason());
     }
 
+    @Test
+    public void click_checkWithOneEscape_doesNotEndGame() {
+        Board board = new Board();
+        board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(2, 2), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(1, 2), piece(PieceType.QUEEN, PieceColor.WHITE));
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(1, 2), at(0, 2));
+
+        assertTrue(new CheckDetector().isInCheck(board, PieceColor.BLACK));
+        assertEquals(Set.of(at(1, 0)), rules.from(board, at(0, 0)));
+        assertTrue(turn.getResult().isEmpty());
+    }
+
     private static void playFoolsMate(Turn turn) {
         play(turn, at(6, 5), at(5, 5));
         play(turn, at(1, 4), at(3, 4));
