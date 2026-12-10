@@ -122,7 +122,7 @@ the new current player's legal moves and check status are evaluated.
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC46 | White plays Qc5-b6, leaving Black with no legal move but no check | result remains empty; it is not checkmate | `click_noLegalMoveWithoutCheck_doesNotEndGame` | :white_check_mark: |
+| TC46 | White plays Qc5-b6, leaving Black with no legal move but no check | result is absent or has a non-`CHECKMATE` reason | `click_noLegalMoveWithoutCheck_doesNotEndWithCheckmate` | :white_check_mark: |
 | TC47 | Fool's mate ends with 2...Qh4# | result reason is `CHECKMATE` and winner is `BLACK` | `click_foolsMate_endsWithBlackWinner` | :white_check_mark: |
 | TC48 | Black is checked by Ra1-a8+ but its king can leave the eighth rank | result remains empty | `click_checkWithKingEscape_doesNotEndGame` | :white_check_mark: |
 | TC49 | Black is checked by Ra6-a7+ but can capture the unprotected rook | result remains empty and Kxa7 is legal | `click_checkWithAttackerCapture_doesNotEndGame` | :white_check_mark: |

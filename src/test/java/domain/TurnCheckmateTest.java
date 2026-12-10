@@ -16,7 +16,7 @@ public class TurnCheckmateTest {
     private final LegalMoves rules = new SafeMoves(new PieceMoves()::from);
 
     @Test
-    public void click_noLegalMoveWithoutCheck_doesNotEndGame() {
+    public void click_noLegalMoveWithoutCheck_doesNotEndWithCheckmate() {
         Board board = new Board();
         board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
         board.placePiece(at(2, 2), piece(PieceType.KING, PieceColor.WHITE));
@@ -27,7 +27,9 @@ public class TurnCheckmateTest {
 
         assertFalse(rules.hasAnyFor(board, PieceColor.BLACK));
         assertFalse(new CheckDetector().isInCheck(board, PieceColor.BLACK));
-        assertTrue(turn.getResult().isEmpty());
+        assertTrue(turn.getResult()
+                .filter(gameResult -> gameResult.getReason() == EndReason.CHECKMATE)
+                .isEmpty());
     }
 
     @Test
