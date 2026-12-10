@@ -7,7 +7,9 @@ import java.util.*;
 
 public final class CastlingMoves implements LegalMoves {
     private static final Position BLACK_KING_HOME = new Position(0, 4);
+    private static final Position BLACK_QUEEN_ROOK_HOME = new Position(0, 0);
     private static final Position BLACK_KING_ROOK_HOME = new Position(0, 7);
+    private static final Position BLACK_QUEEN_SIDE_DESTINATION = new Position(0, 2);
     private static final Position BLACK_KING_SIDE_DESTINATION = new Position(0, 6);
     private static final Position WHITE_KING_HOME = new Position(7, 4);
     private static final Position WHITE_QUEEN_ROOK_HOME = new Position(7, 0);
@@ -41,7 +43,20 @@ public final class CastlingMoves implements LegalMoves {
         if (isBlackKingSideReady(board, position)) {
             destinations.add(BLACK_KING_SIDE_DESTINATION);
         }
+        if (isBlackQueenSideReady(board, position)) {
+            destinations.add(BLACK_QUEEN_SIDE_DESTINATION);
+        }
         return Set.copyOf(destinations);
+    }
+
+    private static boolean isBlackQueenSideReady(Board board, Position position) {
+        if (board.getPiece(position).filter(BLACK_KING::equals).isEmpty()) {
+            return false;
+        }
+        if (!BLACK_KING_HOME.equals(position)) {
+            return false;
+        }
+        return board.getPiece(BLACK_QUEEN_ROOK_HOME).filter(BLACK_ROOK::equals).isPresent();
     }
 
     private static boolean isBlackKingSideReady(Board board, Position position) {
