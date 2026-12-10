@@ -55,6 +55,11 @@ public class TurnCastlingEndGameTest {
         assertCastleExcludedAfterRookMove(new Position(7, 5), EndReason.STALEMATE);
     }
 
+    @Test
+    public void click_attackedCastleDestination_endsInStalemate() {
+        assertCastleExcludedAfterRookMove(new Position(7, 6), EndReason.STALEMATE);
+    }
+
     private static Board boardWithBlackCastle() {
         Board board = new Board();
         board.placePiece(E8, new Piece(KING, BLACK));
