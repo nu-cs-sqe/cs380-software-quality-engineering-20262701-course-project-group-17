@@ -34,6 +34,21 @@ public class MessagesTest {
         }
     }
 
+    @Test
+    public void resourceFiles_allLocales_defineLocalizedConfirmationOptions() throws IOException {
+        assertConfirmationOptions("messages.properties", "Yes", "No");
+        assertConfirmationOptions("messages_en.properties", "Yes", "No");
+        assertConfirmationOptions("messages_zh.properties", "是", "否");
+    }
+
+    private static void assertConfirmationOptions(
+            String resourceName, String yes, String no) throws IOException {
+        Properties properties = propertiesIn(resourceName);
+        assertAll(
+                () -> assertEquals(yes, properties.getProperty("game.dialog.option.yes")),
+                () -> assertEquals(no, properties.getProperty("game.dialog.option.no")));
+    }
+
     private static Set<String> keysIn(String resourceName) throws IOException {
         return propertiesIn(resourceName).stringPropertyNames();
     }
