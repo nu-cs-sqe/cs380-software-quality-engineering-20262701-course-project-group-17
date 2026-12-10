@@ -115,6 +115,17 @@ public class CastlingMovesTest {
         assertEquals(Set.of(at(7, 6)), destinations);
     }
 
+    @Test
+    public void from_result_cannotBeChanged() {
+        Board board = new Board();
+        board.placePiece(at(4, 4), new Piece(ROOK, WHITE));
+        LegalMoves ordinary = (ignoredBoard, ignoredPosition) -> Set.of(at(4, 5));
+        Set<Position> destinations = new CastlingMoves(ordinary).from(board, at(4, 4));
+
+        assertThrows(UnsupportedOperationException.class,
+                () -> destinations.add(at(4, 6)));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
