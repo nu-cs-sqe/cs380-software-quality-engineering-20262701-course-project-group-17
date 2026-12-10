@@ -31,6 +31,28 @@ public final class WelcomeView extends JPanel {
 
     public WelcomeView(Languages languages, BiConsumer<Game, ResourceBundle> onGameStarted) {
         this(languages.messagesFor(languages.getDefault()), game -> onGameStarted.accept(game, null));
+        ResourceBundle messages = languages.messagesFor(languages.getDefault());
+        add(createLanguageRow(languages, messages), BorderLayout.SOUTH);
+    }
+
+    private static JPanel createLanguageRow(Languages languages, ResourceBundle messages) {
+        JComboBox<Locale> selector = new JComboBox<>(languages.getSupported().toArray(new Locale[0]));
+        selector.setName("language-selector");
+        selector.setRenderer(languageNameRenderer(languages));
+        selector.setSelectedItem(languages.getDefault());
+        JLabel label = new JLabel(messages.getString("language.label"));
+        label.setName("language-label");
+        label.setLabelFor(selector);
+        JPanel row = new JPanel(new FlowLayout(FlowLayout.CENTER, GAP, 0));
+        row.add(label);
+        row.add(selector);
+        return row;
+    }
+
+    private static ListCellRenderer<Object> languageNameRenderer(Languages languages) {
+        DefaultListCellRenderer renderer = new DefaultListCellRenderer();
+        return (list, locale, index, selected, focused) -> renderer.getListCellRendererComponent(
+                list, languages.displayName((Locale) locale), index, selected, focused);
     }
 
     private void configurePanel(ResourceBundle messages, Consumer<Game> onGameStarted) {

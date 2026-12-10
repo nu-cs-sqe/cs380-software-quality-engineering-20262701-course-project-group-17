@@ -1,11 +1,9 @@
 package ui;
 
-import domain.Game;
 import language.Languages;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
-import java.util.*;
 
 import static java.util.Locale.*;
 import static org.junit.jupiter.api.Assertions.*;
