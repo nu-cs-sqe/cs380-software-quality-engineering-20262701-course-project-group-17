@@ -14,6 +14,7 @@ import static domain.piece.PieceType.KNIGHT;
 import static domain.piece.PieceType.PAWN;
 import static domain.piece.PieceType.ROOK;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CastlingMovesAttackTest {
     private final CastlingMoves moves = new CastlingMoves((board, position) -> Set.of());
@@ -66,6 +67,16 @@ public class CastlingMovesAttackTest {
         board.placePiece(at(6, 1), new Piece(PAWN, BLACK));
 
         assertFalse(moves.from(board, at(7, 4)).contains(at(7, 2)));
+    }
+
+    @Test
+    public void from_rookSquareAttacked_keepsCastle() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        board.placePiece(at(0, 7), new Piece(ROOK, BLACK));
+
+        assertTrue(moves.from(board, at(7, 4)).contains(at(7, 6)));
     }
 
     private static Position at(int row, int col) {
