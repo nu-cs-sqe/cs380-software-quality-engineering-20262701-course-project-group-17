@@ -26,6 +26,23 @@ public class SwingGameDialogsTest {
                 () -> assertArrayEquals(new String[] {"Yes", "No"}, prompt.options()));
     }
 
+    @Test
+    public void acceptDraw_chineseBundle_passesLocalizedPromptAndDeclinesNo() {
+        RecordingAsker asker = new RecordingAsker(JOptionPane.NO_OPTION);
+        SwingGameDialogs dialogs = new SwingGameDialogs(
+                ResourceBundle.getBundle("messages", Locale.SIMPLIFIED_CHINESE), asker);
+
+        boolean accepted = dialogs.acceptDraw(null);
+        SwingGameDialogs.ConfirmationPrompt prompt =
+                Objects.requireNonNull(asker.prompt);
+
+        assertAll(
+                () -> assertFalse(accepted),
+                () -> assertEquals("确认和棋", prompt.title()),
+                () -> assertEquals("接受协议和棋吗？", prompt.message()),
+                () -> assertArrayEquals(new String[] {"是", "否"}, prompt.options()));
+    }
+
     private static final class RecordingAsker implements SwingGameDialogs.ConfirmationAsker {
         private final int answer;
         private SwingGameDialogs.ConfirmationPrompt prompt;
