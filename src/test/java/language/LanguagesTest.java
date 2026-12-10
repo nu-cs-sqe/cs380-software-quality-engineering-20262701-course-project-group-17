@@ -117,4 +117,12 @@ public class LanguagesTest {
             Locale.setDefault(computerLocale);
         }
     }
+
+    @Test
+    public void displayName_supportedLocales_namesEachInItsOwnLanguage() {
+        Languages languages = Languages.standard();
+
+        assertEquals("English", languages.displayName(ENGLISH));
+        assertEquals("中文", languages.displayName(CHINESE));
+    }
 }

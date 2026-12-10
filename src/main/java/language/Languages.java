@@ -41,4 +41,8 @@ public final class Languages {
     public ResourceBundle messagesFor(Locale locale) {
         return ResourceBundle.getBundle(BUNDLE_NAME, resolve(locale));
     }
+
+    public String displayName(Locale locale) {
+        return "";
+    }
 }
