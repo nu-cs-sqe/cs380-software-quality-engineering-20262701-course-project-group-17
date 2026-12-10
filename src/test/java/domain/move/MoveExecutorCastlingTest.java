@@ -107,6 +107,20 @@ public class MoveExecutorCastlingTest {
         assertFalse(board.hasCastlingRight(WHITE, CastlingSide.QUEEN_SIDE));
     }
 
+    @Test
+    public void execute_rookMovesTwoFiles_keepsOrdinaryMove() {
+        Board board = new Board();
+        Piece rook = new Piece(ROOK, WHITE);
+        board.placePiece(at(7, 4), rook);
+        board.placePiece(at(7, 7), rook);
+
+        MoveExecutor.execute(board, new Move(at(7, 4), at(7, 6)));
+
+        assertEquals(Optional.of(rook), board.getPiece(at(7, 6)));
+        assertEquals(Optional.of(rook), board.getPiece(at(7, 7)));
+        assertTrue(board.isEmpty(at(7, 5)));
+    }
+
     private static void assertCastle(PieceColor color, int row, int rookColumn) {
         Board board = castleBoard(color, row, rookColumn);
         int direction = Integer.signum(rookColumn - 4);
