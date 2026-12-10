@@ -8,6 +8,13 @@ public interface LegalMoves {
     Set<Position> from(Board board, Position position);
 
     default boolean hasAnyFor(Board board, PieceColor color) {
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                if (!board.isEmpty(new Position(row, col))) {
+                    return true;
+                }
+            }
+        }
         return false;
     }
 }
