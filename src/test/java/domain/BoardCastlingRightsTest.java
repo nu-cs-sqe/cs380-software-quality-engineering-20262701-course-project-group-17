@@ -353,6 +353,19 @@ public class BoardCastlingRightsTest {
         assertTrue(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
+    @Test
+    public void removePiece_wrongColorHomeRook_keepsRights() {
+        Board board = new Board();
+        board.placePiece(at(7, 7), new Piece(ROOK, BLACK));
+
+        board.removePiece(at(7, 7));
+
+        assertTrue(board.hasCastlingRight(WHITE, KING_SIDE));
+        assertTrue(board.hasCastlingRight(WHITE, QUEEN_SIDE));
+        assertTrue(board.hasCastlingRight(BLACK, KING_SIDE));
+        assertTrue(board.hasCastlingRight(BLACK, QUEEN_SIDE));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }

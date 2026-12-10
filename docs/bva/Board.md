@@ -164,5 +164,5 @@ Issue [#51](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-2026
 | TC74 | revoke a right on the copy | original rights remain unchanged | `copy_moveOnCopy_leavesOriginalRightsUnchanged` | ✅ |
 | TC75 | revoke a right on the original | copy rights remain unchanged | `copy_moveOnOriginal_leavesCopyRightsUnchanged` | ✅ |
 | TC76 | move a rook that did not start on its own home square | all rights remain true | `movePiece_offHomeRook_keepsRights` | ✅ |
-| TC77 | remove a wrong-color rook from another color's home square | rights for both colors remain true | `removePiece_wrongColorHomeRook_keepsRights` | :x: |
+| TC77 | remove a wrong-color rook from another color's home square | rights for both colors remain true | `removePiece_wrongColorHomeRook_keepsRights` | ✅ |
 | TC78 | remove a home rook, then place another rook there | the lost right stays false | `placePiece_afterHomeRookRemoval_doesNotRestoreRight` | :x: |
