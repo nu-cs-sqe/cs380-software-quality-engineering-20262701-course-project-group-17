@@ -50,6 +50,11 @@ public class TurnCastlingEndGameTest {
         assertEquals(reason, turn.getResult().orElseThrow().getReason());
     }
 
+    @Test
+    public void click_attackedCastleTransit_endsInStalemate() {
+        assertCastleExcludedAfterRookMove(new Position(7, 5), EndReason.STALEMATE);
+    }
+
     private static Board boardWithBlackCastle() {
         Board board = new Board();
         board.placePiece(E8, new Piece(KING, BLACK));
