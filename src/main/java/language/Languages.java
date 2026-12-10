@@ -39,6 +39,6 @@ public final class Languages {
     }
 
     public ResourceBundle messagesFor(Locale locale) {
-        return ResourceBundle.getBundle(BUNDLE_NAME, Locale.ROOT);
+        return ResourceBundle.getBundle(BUNDLE_NAME, resolve(locale));
     }
 }

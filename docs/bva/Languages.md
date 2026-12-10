@@ -38,8 +38,8 @@ All tests will be in `src/test/java/language/LanguagesTest.java`.
 ### Method under test: `messagesFor(Locale locale)`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC12 | standard list; English | a bundle whose `welcome.title` is "Chess" | `messagesFor_english_loadsEnglishMessages` | :x: |
-| TC13 | standard list; Chinese | a bundle whose `welcome.title` is "国际象棋" | `messagesFor_chinese_loadsChineseMessages` | :x: |
+| TC12 | standard list; English | a bundle whose `welcome.title` is "Chess" | `messagesFor_english_loadsEnglishMessages` | :white_check_mark: |
+| TC13 | standard list; Chinese | a bundle whose `welcome.title` is "国际象棋" | `messagesFor_chinese_loadsChineseMessages` | :white_check_mark: |
 | TC14 | standard list; French, while the computer's own locale is Chinese | a bundle whose `welcome.title` is "Chess" | `messagesFor_unsupportedLocaleOnChineseComputer_loadsEnglishMessages` | :x: |
 
 ### Method under test: `displayName(Locale locale)`
