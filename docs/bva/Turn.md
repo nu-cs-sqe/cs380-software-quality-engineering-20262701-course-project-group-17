@@ -131,4 +131,4 @@ the new current player's legal moves and check status are evaluated.
 | TC52 | White plays b7-b8=Q# | promotion is completed first; b8 holds a White queen and the result is checkmate | `click_promotionDeliversMate_promotesBeforeEnding` | :white_check_mark: |
 | TC53 | Fool's mate completes while the mating queen was selected | selected square and highlights are empty after checkmate | `click_checkmate_clearsSelectionAndHighlights` | :white_check_mark: |
 | TC54 | Fool's mate, then click White's a2 pawn | nothing becomes selected | `click_pieceAfterCheckmate_selectsNothing` | :white_check_mark: |
-| TC55 | Fool's mate, snapshot the board, then try a2-a3 | all 64 squares still match the final position | `click_moveAfterCheckmate_keepsFinalBoard` | :x: |
+| TC55 | Fool's mate, snapshot the board, then try a2-a3 | all 64 squares still match the final position | `click_moveAfterCheckmate_keepsFinalBoard` | :white_check_mark: |
