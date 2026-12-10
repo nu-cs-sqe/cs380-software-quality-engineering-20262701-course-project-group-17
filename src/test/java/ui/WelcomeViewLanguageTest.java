@@ -1,9 +1,12 @@
 package ui;
 
+import domain.Game;
 import language.Languages;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
+import java.util.ResourceBundle;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static java.util.Locale.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -96,6 +99,42 @@ public class WelcomeViewLanguageTest {
             assertTrue(error.isVisible());
             assertEquals(CHINESE_ERROR, error.getText());
         });
+    }
+
+    @Test
+    public void startGame_defaultLanguage_passesGameAndEnglishMessages() throws Exception {
+        onEdt(() -> {
+            AtomicReference<Game> startedGame = new AtomicReference<>();
+            AtomicReference<ResourceBundle> chosenMessages = new AtomicReference<>();
+            WelcomeView view = new WelcomeView(Languages.standard(), (game, messages) -> {
+                startedGame.set(game);
+                chosenMessages.set(messages);
+            });
+
+            enterNamesAndStart(view);
+
+            assertEquals("Alice", startedGame.get().getWhitePlayer().getName());
+            assertEquals("Chess", chosenMessages.get().getString("welcome.title"));
+        });
+    }
+
+    @Test
+    public void startGame_afterChoosingChinese_passesChineseMessages() throws Exception {
+        onEdt(() -> {
+            AtomicReference<ResourceBundle> chosenMessages = new AtomicReference<>();
+            WelcomeView view = new WelcomeView(Languages.standard(), (game, messages) -> chosenMessages.set(messages));
+
+            selector(view).setSelectedItem(CHINESE);
+            enterNamesAndStart(view);
+
+            assertEquals("国际象棋", chosenMessages.get().getString("welcome.title"));
+        });
+    }
+
+    private static void enterNamesAndStart(WelcomeView view) {
+        component(view, JTextField.class, "player-one-name").setText("Alice");
+        component(view, JTextField.class, "player-two-name").setText("Bob");
+        component(view, JButton.class, "start-game").doClick(0);
     }
 
     private static JComboBox<?> selector(WelcomeView view) {
