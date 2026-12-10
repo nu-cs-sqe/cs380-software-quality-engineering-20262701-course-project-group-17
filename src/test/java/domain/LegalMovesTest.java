@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -59,5 +60,22 @@ public class LegalMovesTest {
 
         assertFalse(legalMoves.hasAnyFor(board, PieceColor.WHITE));
         assertTrue(queried.isEmpty());
+    }
+
+    @Test
+    public void hasAnyFor_laterOwnPieceHasMove_returnsTrue() {
+        Board board = new Board();
+        Position first = new Position(0, 0);
+        Position later = new Position(7, 7);
+        board.placePiece(first, new Piece(PieceType.ROOK, PieceColor.WHITE));
+        board.placePiece(later, new Piece(PieceType.ROOK, PieceColor.WHITE));
+        List<Position> queried = new ArrayList<>();
+        LegalMoves legalMoves = (actual, position) -> {
+            queried.add(position);
+            return position.equals(later) ? Set.of(new Position(6, 7)) : Set.of();
+        };
+
+        assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
+        assertEquals(List.of(first, later), queried);
     }
 }
