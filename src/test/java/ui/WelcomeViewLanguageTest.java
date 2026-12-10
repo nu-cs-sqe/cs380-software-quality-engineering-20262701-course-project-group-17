@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.util.ResourceBundle;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.BiConsumer;
 
 import static java.util.Locale.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -128,6 +129,31 @@ public class WelcomeViewLanguageTest {
             enterNamesAndStart(view);
 
             assertEquals("国际象棋", chosenMessages.get().getString("welcome.title"));
+        });
+    }
+
+    @Test
+    public void constructor_nullLanguages_throwsNullPointerException() throws Exception {
+        onEdt(() -> {
+            NullPointerException exception = assertThrows(
+                    NullPointerException.class,
+                    () -> new WelcomeView((Languages) null, (game, messages) -> {
+                    }));
+
+            assertEquals("languages must not be null", exception.getMessage());
+        });
+    }
+
+    @Test
+    public void constructor_languagesWithNullCallback_throwsNullPointerException() throws Exception {
+        onEdt(() -> {
+            Languages languages = Languages.standard();
+
+            NullPointerException exception = assertThrows(
+                    NullPointerException.class,
+                    () -> new WelcomeView(languages, (BiConsumer<Game, ResourceBundle>) null));
+
+            assertEquals("game started callback must not be null", exception.getMessage());
         });
     }
 
