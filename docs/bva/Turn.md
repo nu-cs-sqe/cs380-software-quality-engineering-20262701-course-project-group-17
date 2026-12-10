@@ -14,7 +14,7 @@ The behavior comes from the acceptance criteria in issue [#26 feature: move a pi
 | Selected square | optional state | nothing selected, or one square | nothing selected, one square selected |
 | Highlighted square clicked | square state | empty or holding an opponent's piece | empty, an opponent's piece, an own piece (a broken `LegalMoves`) |
 | `capturer` in `getCapturedBy` | `PieceColor` reference | `WHITE` or `BLACK`; not `null` | `WHITE`, `BLACK`, `null` |
-| Game result | optional state | still playing, or over | still playing, over by resignation, agreement, or checkmate |
+| Game result | optional state | still playing, or over | still playing, over by resignation, agreement, checkmate, or stalemate |
 
 `Position` already rejects off-board squares (see [Position.md](Position.md)), so `click` has no off-board cases. A null argument throws `NullPointerException` with a message that names the argument.
 
@@ -132,3 +132,26 @@ the new current player's legal moves and check status are evaluated.
 | TC53 | Fool's mate completes while the mating queen was selected | selected square and highlights are empty after checkmate | `click_checkmate_clearsSelectionAndHighlights` | :white_check_mark: |
 | TC54 | Fool's mate, then click White's a2 pawn | nothing becomes selected | `click_pieceAfterCheckmate_selectsNothing` | :white_check_mark: |
 | TC55 | Fool's mate, snapshot the board, then try a2-a3 | all 64 squares still match the final position | `click_moveAfterCheckmate_keepsFinalBoard` | :white_check_mark: |
+
+### Stalemate (issue #50)
+
+These tests use real `SafeMoves` and are in `src/test/java/domain/TurnStalemateTest.java`. They exercise all four
+combinations of legal-move availability and check state without duplicating the whole-board move scan.
+
+| Has a legal move | In check | Expected outcome | Coverage |
+|------------------|----------|------------------|----------|
+| yes | no | game remains active | TC57 |
+| yes | yes | game remains active | TC59 |
+| no | yes | checkmate | TC58 and existing TC47/TC51 |
+| no | no | stalemate draw | TC56 and TC60 |
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC56 | Black king a8, White king c6, White queen c5; White plays Qc5-b6 | result has no winner and reason `STALEMATE` | `click_blackStalemated_endsInDraw` | :x: |
+| TC57 | Black king a8, White king c6, White queen d6; White plays Qd6-d7 | Black has exactly one legal move, Kb8; result remains empty | `click_oneLegalMoveRemains_doesNotEndGame` | :x: |
+| TC58 | Fool's mate ends with 2...Qh4# | result remains a Black `CHECKMATE` win, not stalemate | `click_noLegalMoveWhileChecked_remainsCheckmate` | :x: |
+| TC59 | Black king a8, White king c6, White queen c7; White plays Qc7-c8+ | Black has exactly one legal escape, Ka7; result remains empty | `click_checkWithOneEscape_doesNotEndGame` | :x: |
+| TC60 | White king h1 and pawn g2, Black king f3 and queen f4; g2-g3 Qf4xg3 | White is stalemated; result has no winner and reason `STALEMATE` | `click_whiteStalemated_endsInDraw` | :x: |
+| TC61 | Qc5-b6 stalemate while the queen was selected | selection and highlights are empty | `click_stalemate_clearsSelectionAndHighlights` | :x: |
+| TC62 | after Qc5-b6 stalemate, click Black's king on a8 | nothing becomes selected | `click_pieceAfterStalemate_selectsNothing` | :x: |
+| TC63 | compare all 64 squares after Qc5-b6 with the expected completed position | stalemate detection leaves the final board unchanged | `click_stalemate_keepsFinalBoard` | :x: |
