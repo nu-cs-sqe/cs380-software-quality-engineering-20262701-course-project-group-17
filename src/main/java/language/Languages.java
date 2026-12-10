@@ -28,6 +28,6 @@ public final class Languages {
     }
 
     public Locale resolve(Locale locale) {
-        return Locale.ROOT;
+        return locale;
     }
 }

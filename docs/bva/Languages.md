@@ -28,8 +28,8 @@ All tests will be in `src/test/java/language/LanguagesTest.java`.
 ### Method under test: `resolve(Locale locale)`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC6 | standard list; English | English | `resolve_supportedLocale_returnsIt` | :x: |
-| TC7 | standard list; Chinese | Chinese | `resolve_secondSupportedLocale_returnsIt` | :x: |
+| TC6 | standard list; English | English | `resolve_supportedLocale_returnsIt` | :white_check_mark: |
+| TC7 | standard list; Chinese | Chinese | `resolve_secondSupportedLocale_returnsIt` | :white_check_mark: |
 | TC8 | standard list; `zh_CN` | Chinese | `resolve_sameLanguageWithRegion_returnsSupportedLocale` | :x: |
 | TC9 | standard list; French | English | `resolve_unsupportedLocale_fallsBackToDefault` | :x: |
 | TC10 | standard list; `Locale.ROOT` | English | `resolve_rootLocale_fallsBackToDefault` | :x: |
