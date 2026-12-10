@@ -1,35 +1,23 @@
 package ui;
 
-import domain.Game;
-import domain.LegalMoves;
-import domain.PieceSelection;
-import domain.Turn;
-import domain.Position;
+import domain.*;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Arrays;
-import java.util.ListResourceBundle;
-import java.util.ResourceBundle;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Stream;
-import java.util.Locale;
-
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GameStatsViewTest {
-    private static final Position WHITE_PAWN =
-            new Position(6, 4);
-    private static final Position WHITE_PAWN_TARGET =
-            new Position(4, 4);
-    private static final Position BLACK_PAWN =
-            new Position(1, 3);
-    private static final Position CAPTURE_SQUARE =
-            new Position(3, 3);
-    private static final Position BLACK_QUEEN =
-            new Position(0, 3);
+    private static final Position WHITE_PAWN = new Position(6, 4);
+    private static final Position WHITE_PAWN_TARGET = new Position(4, 4);
+    private static final Position BLACK_PAWN = new Position(1, 3);
+    private static final Position CAPTURE_SQUARE = new Position(3, 3);
+    private static final Position BLACK_QUEEN = new Position(0, 3);
+    private static final Position BLACK_ROOK = new Position(0, 0);
+    private static final Position CHECKING_ROOK = new Position(5, 4);
 
     @Test
     public void constructor_game_displaysWhitePlayerAndColor() throws Exception {
@@ -143,17 +131,25 @@ public class GameStatsViewTest {
     }
 
     @Test
-    public void showCheck_thenRefresh_displaysCurrentStatus()
+    public void refresh_whenCheckStartsAndEnds_recalculatesStatus()
             throws Exception {
         onEdt(() -> {
             Fixture fixture = new Fixture();
+            fixture.game.getBoard().movePiece(
+                    WHITE_PAWN, WHITE_PAWN_TARGET);
+            fixture.game.getBoard().movePiece(
+                    BLACK_ROOK, CHECKING_ROOK);
 
-            fixture.view.showCheck();
+            fixture.view.refresh();
+
             assertEquals(
                     "CHECK",
                     text(fixture.view, "game-status"));
 
+            fixture.game.getBoard().movePiece(
+                    CHECKING_ROOK, BLACK_ROOK);
             fixture.view.refresh();
+
             assertEquals(
                     "PLAYING",
                     text(fixture.view, "game-status"));
@@ -267,8 +263,7 @@ public class GameStatsViewTest {
             assertText(view, "white-player", "Alice (White)");
             assertText(view, "current-turn", "Turn: Alice (White)");
             assertText(view, "white-captures", "Alice captured: none");
-            view.showCheck();
-            assertText(view, "game-status", "Check");
+            assertText(view, "game-status", "Game in progress");
         });
     }
 
