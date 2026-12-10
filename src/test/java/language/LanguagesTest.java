@@ -35,4 +35,23 @@ public class LanguagesTest {
 
         assertEquals("supported must contain at least one locale", exception.getMessage());
     }
+
+    @Test
+    public void constructor_oneLocale_isTheDefault() {
+        Languages languages = new Languages(List.of(CHINESE));
+
+        assertEquals(List.of(CHINESE), languages.getSupported());
+        assertEquals(CHINESE, languages.getDefault());
+    }
+
+    @Test
+    public void getSupported_afterChangingSourceList_isUnchangedAndReadOnly() {
+        List<Locale> source = new ArrayList<>(List.of(ENGLISH, CHINESE));
+        Languages languages = new Languages(source);
+
+        source.add(FRENCH);
+
+        assertEquals(List.of(ENGLISH, CHINESE), languages.getSupported());
+        assertThrows(UnsupportedOperationException.class, () -> languages.getSupported().add(FRENCH));
+    }
 }

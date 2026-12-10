@@ -22,8 +22,8 @@ All tests will be in `src/test/java/language/LanguagesTest.java`.
 | TC1 | `standard()` | `getSupported()` is [English, Chinese] and `getDefault()` is English | `standard_supportedLanguages_englishFirstThenChinese` | :white_check_mark: |
 | TC2 | construct with `null` | `NullPointerException`: "supported must not be null" | `constructor_nullList_throwsNullPointerException` | :white_check_mark: |
 | TC3 | construct with an empty list | `IllegalArgumentException`: "supported must contain at least one locale" | `constructor_emptyList_throwsIllegalArgumentException` | :white_check_mark: |
-| TC4 | construct with [Chinese] | `getSupported()` is [Chinese] and `getDefault()` is Chinese | `constructor_oneLocale_isTheDefault` | :x: |
-| TC5 | construct with a list, then add French to that list | `getSupported()` is still the original list, and adding to it throws `UnsupportedOperationException` | `getSupported_afterChangingSourceList_isUnchangedAndReadOnly` | :x: |
+| TC4 | construct with [Chinese] | `getSupported()` is [Chinese] and `getDefault()` is Chinese | `constructor_oneLocale_isTheDefault` | :white_check_mark: |
+| TC5 | construct with a list, then add French to that list | `getSupported()` is still the original list, and adding to it throws `UnsupportedOperationException` | `getSupported_afterChangingSourceList_isUnchangedAndReadOnly` | :white_check_mark: |
 
 ### Method under test: `resolve(Locale locale)`
 | ID | State / Input | Expected output | Test method | Implemented? |
