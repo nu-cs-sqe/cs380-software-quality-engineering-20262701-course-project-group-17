@@ -28,6 +28,7 @@ public final class Languages {
     }
 
     public Locale resolve(Locale locale) {
+        Objects.requireNonNull(locale, "locale must not be null");
         return supported.stream()
                 .filter(candidate -> candidate.getLanguage().equals(locale.getLanguage()))
                 .findFirst()

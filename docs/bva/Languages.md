@@ -33,7 +33,7 @@ All tests will be in `src/test/java/language/LanguagesTest.java`.
 | TC8 | standard list; `zh_CN` | Chinese | `resolve_sameLanguageWithRegion_returnsSupportedLocale` | :white_check_mark: |
 | TC9 | standard list; French | English | `resolve_unsupportedLocale_fallsBackToDefault` | :white_check_mark: |
 | TC10 | standard list; `Locale.ROOT` | English | `resolve_rootLocale_fallsBackToDefault` | :white_check_mark: |
-| TC11 | standard list; `null` | `NullPointerException`: "locale must not be null" | `resolve_nullLocale_throwsNullPointerException` | :x: |
+| TC11 | standard list; `null` | `NullPointerException`: "locale must not be null" | `resolve_nullLocale_throwsNullPointerException` | :white_check_mark: |
 
 ### Method under test: `messagesFor(Locale locale)`
 | ID | State / Input | Expected output | Test method | Implemented? |
