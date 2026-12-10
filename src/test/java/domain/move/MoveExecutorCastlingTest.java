@@ -121,6 +121,20 @@ public class MoveExecutorCastlingTest {
         assertTrue(board.isEmpty(at(7, 5)));
     }
 
+    @Test
+    public void execute_bothSidesReady_usesRequestedDestination() {
+        Board board = castleBoard(WHITE, 7, 7);
+        Piece rook = new Piece(ROOK, WHITE);
+        board.placePiece(at(7, 0), rook);
+
+        MoveExecutor.execute(board, new Move(at(7, 4), at(7, 2)));
+
+        assertEquals(Optional.of(new Piece(KING, WHITE)), board.getPiece(at(7, 2)));
+        assertEquals(Optional.of(rook), board.getPiece(at(7, 3)));
+        assertEquals(Optional.of(rook), board.getPiece(at(7, 7)));
+        assertTrue(board.isEmpty(at(7, 6)));
+    }
+
     private static void assertCastle(PieceColor color, int row, int rookColumn) {
         Board board = castleBoard(color, row, rookColumn);
         int direction = Integer.signum(rookColumn - 4);

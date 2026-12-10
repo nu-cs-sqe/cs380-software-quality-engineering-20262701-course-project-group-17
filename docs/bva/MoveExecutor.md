@@ -39,5 +39,5 @@ See [Castling requirements](../requirements/castling.md). These cases live in `M
 | TC15 | king attempts a same-rank two-file move away from home | rejects the attempt | `execute_offHomeCastleAttempt_rejectsMove` | ✅ |
 | TC16 | legal castle with both of the mover's rights initially available | both rights are revoked immediately after the castle | `execute_castle_revokesBothRights` | ✅ |
 | TC17 | rook moves two files from e1 to g1 | moves only the rook on e1 | `execute_rookMovesTwoFiles_keepsOrdinaryMove` | ✅ |
-| TC18 | both castles are legal and the move requests c1 | executes the requested queenside castle | `execute_bothSidesReady_usesRequestedDestination` | :x: |
+| TC18 | both castles are legal and the move requests c1 | executes the requested queenside castle | `execute_bothSidesReady_usesRequestedDestination` | ✅ |
 | TC19 | White king returned to e1 and both the path and rook are ready | rejects the castle because the right is gone | `execute_rightRevoked_rejectsClearCastle` | :x: |
