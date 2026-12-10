@@ -146,7 +146,7 @@ Issue [#51](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-2026
 | TC56 | White a1 rook moves away and back | White queenside false; kingside true | `movePiece_whiteQueenRookAwayAndBack_revokesOnlyQueenSide` | ✅ |
 | TC57 | Black h8 rook moves away and back | Black kingside false; queenside true | `movePiece_blackKingRookAwayAndBack_revokesOnlyKingSide` | ✅ |
 | TC58 | Black a8 rook moves away and back | Black queenside false; kingside true | `movePiece_blackQueenRookAwayAndBack_revokesOnlyQueenSide` | ✅ |
-| TC59 | unrelated White pawn move | both White rights remain true | `movePiece_unrelatedWhitePawn_keepsWhiteRights` | :x: |
+| TC59 | unrelated White pawn move | both White rights remain true | `movePiece_unrelatedWhitePawn_keepsWhiteRights` | ✅ |
 | TC60 | unrelated Black pawn move | both Black rights remain true | `movePiece_unrelatedBlackPawn_keepsBlackRights` | :x: |
 | TC61 | White h1 rook is captured | White kingside false; queenside true | `movePiece_capturesWhiteKingRook_revokesKingSide` | :x: |
 | TC62 | White a1 rook is captured | White queenside false; kingside true | `movePiece_capturesWhiteQueenRook_revokesQueenSide` | :x: |

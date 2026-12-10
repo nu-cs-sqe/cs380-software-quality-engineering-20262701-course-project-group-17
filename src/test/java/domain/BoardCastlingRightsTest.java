@@ -8,6 +8,7 @@ import static domain.CastlingSide.QUEEN_SIDE;
 import static domain.piece.PieceColor.BLACK;
 import static domain.piece.PieceColor.WHITE;
 import static domain.piece.PieceType.KING;
+import static domain.piece.PieceType.PAWN;
 import static domain.piece.PieceType.ROOK;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -130,6 +131,17 @@ public class BoardCastlingRightsTest {
 
         assertTrue(board.hasCastlingRight(BLACK, KING_SIDE));
         assertFalse(board.hasCastlingRight(BLACK, QUEEN_SIDE));
+    }
+
+    @Test
+    public void movePiece_unrelatedWhitePawn_keepsWhiteRights() {
+        Board board = new Board();
+        board.placePiece(at(6, 4), new Piece(PAWN, WHITE));
+
+        board.movePiece(at(6, 4), at(4, 4));
+
+        assertTrue(board.hasCastlingRight(WHITE, KING_SIDE));
+        assertTrue(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
     private static Position at(int row, int col) {
