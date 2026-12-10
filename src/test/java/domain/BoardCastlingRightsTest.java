@@ -180,6 +180,18 @@ public class BoardCastlingRightsTest {
         assertFalse(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
+    @Test
+    public void movePiece_capturesBlackKingRook_revokesKingSide() {
+        Board board = new Board();
+        board.placePiece(at(0, 7), new Piece(ROOK, BLACK));
+        board.placePiece(at(1, 6), new Piece(BISHOP, WHITE));
+
+        board.movePiece(at(1, 6), at(0, 7));
+
+        assertFalse(board.hasCastlingRight(BLACK, KING_SIDE));
+        assertTrue(board.hasCastlingRight(BLACK, QUEEN_SIDE));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
