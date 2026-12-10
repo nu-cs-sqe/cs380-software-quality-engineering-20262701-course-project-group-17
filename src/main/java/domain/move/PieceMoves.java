@@ -6,8 +6,10 @@ import domain.piece.Piece;
 import domain.piece.PieceType;
 
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 public final class PieceMoves {
@@ -27,6 +29,13 @@ public final class PieceMoves {
         Objects.requireNonNull(position, "position must not be null");
         Piece piece = board.getPiece(position)
                 .orElseThrow(() -> new IllegalArgumentException("position must hold a piece"));
-        return rules.get(piece.getType()).destinations(board, position, piece.getColor());
+        Set<Position> destinations = new HashSet<>(
+                rules.get(piece.getType()).destinations(board, position, piece.getColor()));
+        enPassantSquare(board, position).ifPresent(destinations::add);
+        return Set.copyOf(destinations);
+    }
+
+    private static Optional<Position> enPassantSquare(Board board, Position from) {
+        return board.getLastMove().flatMap(lastMove -> EnPassant.destination(board, from, lastMove));
     }
 }

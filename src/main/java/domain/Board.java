@@ -16,6 +16,7 @@ public class Board {
     };
 
     private final Piece[][] grid = new Piece[Position.BOARD_SIZE][Position.BOARD_SIZE];
+    private Move lastMove;
 
     public static Board createStandard() {
         Board board = new Board();
@@ -43,7 +44,12 @@ public class Board {
         for (int row = 0; row < Position.BOARD_SIZE; row++) {
             copy.grid[row] = grid[row].clone();
         }
+        copy.lastMove = lastMove;
         return copy;
+    }
+
+    public Optional<Move> getLastMove() {
+        return Optional.ofNullable(lastMove);
     }
 
     public boolean isEmpty(Position position) {
@@ -68,6 +74,7 @@ public class Board {
         requireNotSameColor(piece, captured);
         placePiece(to, piece);
         removePiece(from);
+        lastMove = new Move(from, to);
         return captured;
     }
 
@@ -85,7 +92,9 @@ public class Board {
         }
     }
 
-    private void removePiece(Position position) {
+    public Optional<Piece> removePiece(Position position) {
+        Optional<Piece> removed = getPiece(position);
         grid[position.getRow()][position.getCol()] = null;
+        return removed;
     }
 }

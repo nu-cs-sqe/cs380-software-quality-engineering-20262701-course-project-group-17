@@ -1,5 +1,6 @@
 package domain;
 
+import domain.move.MoveExecutor;
 import domain.piece.PieceColor;
 
 import java.util.Objects;
@@ -32,7 +33,7 @@ public final class SafeMoves implements LegalMoves {
 
     private boolean keepsKingSafe(Board board, Move move, PieceColor mover) {
         Board after = board.copy();
-        after.movePiece(move.getFrom(), move.getTo());
+        MoveExecutor.execute(after, move);
         return !checkDetector.isInCheck(after, mover);
     }
 }
