@@ -129,6 +129,7 @@ public class Board {
 
     public Optional<Piece> removePiece(Position position) {
         Optional<Piece> removed = getPiece(position);
+        removed.ifPresent(piece -> revokeRightsForLoss(piece, position));
         grid[position.getRow()][position.getCol()] = null;
         return removed;
     }
