@@ -4,6 +4,7 @@ import domain.Board;
 import domain.Game;
 import org.junit.jupiter.api.Test;
 import domain.Position;
+import domain.PromotionChooser;
 import domain.piece.Piece;
 import domain.piece.PieceColor;
 import domain.piece.PieceType;
@@ -131,6 +132,22 @@ public class MainViewTest {
 
             assertEquals("♖", square(view, 6, 4).getText());
             assertEquals("", square(view, 6, 3).getText());
+        });
+    }
+
+    @Test
+    public void clickSquare_promotion_displaysChosenPiece() throws Exception {
+        onEdt(() -> {
+            Game game = new Game("Alice", "Bob");
+            Board board = game.getBoard();
+            board.removePiece(at(0, 0));
+            board.placePiece(at(1, 0), piece(PieceType.PAWN, PieceColor.WHITE));
+            MainView view = new MainView(new TestMessages(), game, new TestDialogs(false, false));
+
+            square(view, 1, 0).doClick(0);
+            square(view, 0, 0).doClick(0);
+
+            assertEquals("♘", square(view, 0, 0).getText());
         });
     }
 
@@ -331,6 +348,10 @@ public class MainViewTest {
         @Override
         public boolean acceptDraw(Component parent) {
             return acceptDraw;
+        }
+
+        public PromotionChooser promotionChooser(Component parent) {
+            return color -> PieceType.KNIGHT;
         }
     }
 
