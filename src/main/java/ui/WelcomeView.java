@@ -31,7 +31,7 @@ public final class WelcomeView extends JPanel {
     }
 
     public WelcomeView(Languages languages, BiConsumer<Game, ResourceBundle> onGameStarted) {
-        this(languages.messagesFor(languages.getDefault()), onGameStarted);
+        this(defaultMessages(languages), onGameStarted);
         add(createLanguageRow(languages), BorderLayout.SOUTH);
     }
 
@@ -40,6 +40,11 @@ public final class WelcomeView extends JPanel {
         Objects.requireNonNull(onGameStarted, "game started callback must not be null");
         configurePanel(onGameStarted);
         showText(messages);
+    }
+
+    private static ResourceBundle defaultMessages(Languages languages) {
+        Objects.requireNonNull(languages, "languages must not be null");
+        return languages.messagesFor(languages.getDefault());
     }
 
     private static BiConsumer<Game, ResourceBundle> ignoringMessages(Consumer<Game> onGameStarted) {
