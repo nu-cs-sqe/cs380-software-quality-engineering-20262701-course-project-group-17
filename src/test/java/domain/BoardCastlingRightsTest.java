@@ -1,11 +1,13 @@
 package domain;
 
+import domain.piece.Piece;
 import org.junit.jupiter.api.Test;
 
 import static domain.CastlingSide.KING_SIDE;
 import static domain.CastlingSide.QUEEN_SIDE;
 import static domain.piece.PieceColor.BLACK;
 import static domain.piece.PieceColor.WHITE;
+import static domain.piece.PieceType.KING;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardCastlingRightsTest {
@@ -55,5 +57,21 @@ public class BoardCastlingRightsTest {
                 () -> board.hasCastlingRight(WHITE, null));
 
         assertEquals("side must not be null", exception.getMessage());
+    }
+
+    @Test
+    public void movePiece_whiteKingAwayAndBack_revokesBothRights() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+
+        board.movePiece(at(7, 4), at(6, 4));
+        board.movePiece(at(6, 4), at(7, 4));
+
+        assertFalse(board.hasCastlingRight(WHITE, KING_SIDE));
+        assertFalse(board.hasCastlingRight(WHITE, QUEEN_SIDE));
+    }
+
+    private static Position at(int row, int col) {
+        return new Position(row, col);
     }
 }
