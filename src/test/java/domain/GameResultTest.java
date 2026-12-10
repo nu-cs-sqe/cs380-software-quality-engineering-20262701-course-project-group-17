@@ -30,6 +30,13 @@ public class GameResultTest {
     }
 
     @Test
+    public void win_checkmate_hasCheckmateReason() {
+        GameResult result = GameResult.win(PieceColor.BLACK, EndReason.CHECKMATE);
+
+        assertEquals(EndReason.CHECKMATE, result.getReason());
+    }
+
+    @Test
     public void win_nullWinner_throwsNullPointerException() {
         NullPointerException exception = assertThrows(NullPointerException.class,
                 () -> GameResult.win(null, EndReason.RESIGNATION));
