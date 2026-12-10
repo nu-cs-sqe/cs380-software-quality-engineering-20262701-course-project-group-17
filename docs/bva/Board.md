@@ -159,7 +159,7 @@ Issue [#51](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-2026
 | TC69 | remove Black a8 rook | Black queenside false; kingside true | `removePiece_blackQueenRook_revokesQueenSide` | ✅ |
 | TC70 | remove an empty rook home square | all rights remain true | `removePiece_emptyHomeSquare_keepsRights` | ✅ |
 | TC71 | remove a home king | both rights for that color become false | `removePiece_homeKing_revokesBothRights` | ✅ |
-| TC72 | a king move onto a same-color piece is rejected | all rights and the prior last move remain unchanged | `movePiece_rejectedKingMove_keepsRights` | :x: |
+| TC72 | a king move onto a same-color piece is rejected | all rights and the prior last move remain unchanged | `movePiece_rejectedKingMove_keepsRights` | ✅ |
 | TC73 | copy a board with mixed rights | copy has the same four values | `copy_mixedCastlingRights_keepsAllRights` | :x: |
 | TC74 | revoke a right on the copy | original rights remain unchanged | `copy_moveOnCopy_leavesOriginalRightsUnchanged` | :x: |
 | TC75 | revoke a right on the original | copy rights remain unchanged | `copy_moveOnOriginal_leavesCopyRightsUnchanged` | :x: |

@@ -10,6 +10,7 @@ import static domain.piece.PieceColor.WHITE;
 import static domain.piece.PieceType.BISHOP;
 import static domain.piece.PieceType.KING;
 import static domain.piece.PieceType.PAWN;
+import static domain.piece.PieceType.QUEEN;
 import static domain.piece.PieceType.ROOK;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -281,6 +282,24 @@ public class BoardCastlingRightsTest {
 
         assertFalse(board.hasCastlingRight(WHITE, KING_SIDE));
         assertFalse(board.hasCastlingRight(WHITE, QUEEN_SIDE));
+    }
+
+    @Test
+    public void movePiece_rejectedKingMove_keepsRights() {
+        Board board = new Board();
+        board.placePiece(at(6, 0), new Piece(PAWN, WHITE));
+        board.movePiece(at(6, 0), at(5, 0));
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(6, 4), new Piece(QUEEN, WHITE));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> board.movePiece(at(7, 4), at(6, 4)));
+
+        Move lastMove = board.getLastMove().orElseThrow();
+        assertEquals(at(6, 0), lastMove.getFrom());
+        assertEquals(at(5, 0), lastMove.getTo());
+        assertTrue(board.hasCastlingRight(WHITE, KING_SIDE));
+        assertTrue(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
     private static Position at(int row, int col) {
