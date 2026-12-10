@@ -103,6 +103,21 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void clickSquare_legalMove_refreshesCurrentTurn()
+            throws Exception {
+        onEdt(() -> {
+            MainView view = new MainView(
+                    new TestMessages(), new Game("Alice", "Bob"));
+
+            square(view, 6, 4).doClick(0);
+            square(view, 4, 4).doClick(0);
+
+            assertText(
+                    view, "current-turn", "MOVE Bob / DARK");
+        });
+    }
+
     private static JButton square(
             Container root, int row, int col) {
         return component(
