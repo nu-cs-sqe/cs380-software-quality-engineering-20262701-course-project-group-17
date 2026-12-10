@@ -32,7 +32,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | TC4 | `position` is `null` | `NullPointerException`: "position must not be null" | `from_nullPosition_throwsNullPointerException` | ✅ |
 | TC5 | source square is empty | `IllegalArgumentException`: "position must hold a piece" | `from_emptySquare_throwsIllegalArgumentException` | ✅ |
 | TC6 | a castle-ready king also has ordinary one-square moves | ordinary moves remain and castling is added | `from_castlingReady_retainsOrdinaryKingMoves` | ✅ |
-| TC7 | wrapped candidates already contain the castling square | destination occurs once | `from_existingCastleDestination_hasNoDuplicate` | :x: |
+| TC7 | wrapped candidates already contain the castling square | destination occurs once | `from_existingCastleDestination_hasNoDuplicate` | ✅ |
 | TC8 | caller tries to add to the returned set | `UnsupportedOperationException` | `from_result_cannotBeChanged` | :x: |
 
 ### Successful sides and piece eligibility

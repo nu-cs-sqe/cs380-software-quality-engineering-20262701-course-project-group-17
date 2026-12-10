@@ -103,6 +103,18 @@ public class CastlingMovesTest {
         assertEquals(Set.of(at(6, 3), at(6, 4), at(7, 6)), destinations);
     }
 
+    @Test
+    public void from_existingCastleDestination_hasNoDuplicate() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        LegalMoves existing = (ignoredBoard, ignoredPosition) -> Set.of(at(7, 6));
+
+        Set<Position> destinations = new CastlingMoves(existing).from(board, at(7, 4));
+
+        assertEquals(Set.of(at(7, 6)), destinations);
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
