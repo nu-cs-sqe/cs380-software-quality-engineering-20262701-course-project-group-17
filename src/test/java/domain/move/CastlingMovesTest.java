@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Set;
 
 import static domain.piece.PieceColor.WHITE;
+import static domain.piece.PieceType.KING;
 import static domain.piece.PieceType.ROOK;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -88,6 +89,18 @@ public class CastlingMovesTest {
                 () -> moves.from(new Board(), at(7, 4)));
 
         assertEquals("position must hold a piece", exception.getMessage());
+    }
+
+    @Test
+    public void from_castlingReady_retainsOrdinaryKingMoves() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        LegalMoves ordinary = (ignoredBoard, ignoredPosition) -> Set.of(at(6, 3), at(6, 4));
+
+        Set<Position> destinations = new CastlingMoves(ordinary).from(board, at(7, 4));
+
+        assertEquals(Set.of(at(6, 3), at(6, 4), at(7, 6)), destinations);
     }
 
     private static Position at(int row, int col) {
