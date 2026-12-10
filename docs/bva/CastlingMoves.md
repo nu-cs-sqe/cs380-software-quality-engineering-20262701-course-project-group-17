@@ -48,7 +48,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | TC15 | White king is off e1 | no castling destination | `from_kingOffHomeSquare_omitsCastles` | ✅ |
 | TC16 | Black king is placed on White's e1 | no castling destination | `from_blackKingOnWhiteHome_omitsCastles` | ✅ |
 | TC17 | kingside rook is absent | omits g-file destination | `from_missingKingSideRook_omitsCastle` | ✅ |
-| TC18 | kingside home square has an opposing rook | omits g-file destination | `from_opponentKingSideRook_omitsCastle` | :x: |
+| TC18 | kingside home square has an opposing rook | omits g-file destination | `from_opponentKingSideRook_omitsCastle` | ✅ |
 | TC19 | kingside home square has a same-color non-rook | omits g-file destination | `from_wrongPieceOnRookSquare_omitsCastle` | :x: |
 
 ### Permanent rights

@@ -50,6 +50,15 @@ public class CastlingMovesEligibilityTest {
         assertFalse(moves.from(board, at(7, 4)).contains(at(7, 6)));
     }
 
+    @Test
+    public void from_opponentKingSideRook_omitsCastle() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 7), new Piece(ROOK, BLACK));
+
+        assertFalse(moves.from(board, at(7, 4)).contains(at(7, 6)));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
