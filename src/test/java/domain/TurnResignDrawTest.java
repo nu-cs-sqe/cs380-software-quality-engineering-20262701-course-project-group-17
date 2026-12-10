@@ -138,6 +138,8 @@ public class TurnResignDrawTest {
 
     private Turn newTurn() {
         expect(legalMoves.from(board, WHITE_PAWN)).andStubReturn(Set.of(WHITE_PAWN_TARGET));
+        expect(legalMoves.hasAnyFor(board, PieceColor.WHITE)).andStubReturn(true);
+        expect(legalMoves.hasAnyFor(board, PieceColor.BLACK)).andStubReturn(true);
         replay(legalMoves);
         return new Turn(board, selection);
     }
