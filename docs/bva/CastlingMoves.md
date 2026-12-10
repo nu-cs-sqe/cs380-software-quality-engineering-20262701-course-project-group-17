@@ -69,7 +69,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | TC26 | g1 is occupied | omits White kingside | `from_kingSideGFileBlocked_omitsCastle` | ✅ |
 | TC27 | b1 is occupied | omits White queenside | `from_queenSideBFileBlocked_omitsCastle` | ✅ |
 | TC28 | c1 is occupied | omits White queenside | `from_queenSideCFileBlocked_omitsCastle` | ✅ |
-| TC29 | d1 is occupied | omits White queenside | `from_queenSideDFileBlocked_omitsCastle` | :x: |
+| TC29 | d1 is occupied | omits White queenside | `from_queenSideDFileBlocked_omitsCastle` | ✅ |
 
 ### Attacked-square boundaries
 
