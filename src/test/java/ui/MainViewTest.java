@@ -181,6 +181,21 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void clickOfferDraw_accepted_endsGameAsDraw()
+            throws Exception {
+        onEdt(() -> {
+            MainView view = new MainView(
+                    new TestMessages(), new Game("Alice", "Bob"),
+                    new TestDialogs(false, true));
+
+            component(
+                    view, JButton.class, "offer-draw").doClick(0);
+
+            assertText(view, "game-status", "DRAW agreed");
+        });
+    }
+
     private static JButton square(
             Container root, int row, int col) {
         return component(
@@ -277,6 +292,8 @@ public class MainViewTest {
                     {"game.action.offerDraw", "OFFER DRAW"},
                     {"game.result.win", "WIN {0} / {1} / {2}"},
                     {"game.reason.resignation", "gave-up"},
+                    {"game.result.draw", "DRAW {0}"},
+                    {"game.reason.agreement", "agreed"},
             };
         }
     }
