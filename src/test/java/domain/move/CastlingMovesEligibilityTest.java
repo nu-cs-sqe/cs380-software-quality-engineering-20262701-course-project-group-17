@@ -53,6 +53,16 @@ public class CastlingMovesEligibilityTest {
     }
 
     @Test
+    public void from_bothSidesReady_addsBothDestinations() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 0), new Piece(ROOK, WHITE));
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+
+        assertEquals(Set.of(at(7, 2), at(7, 6)), moves.from(board, at(7, 4)));
+    }
+
+    @Test
     public void from_nonKingOnHomeSquare_omitsCastles() {
         Board board = new Board();
         board.placePiece(at(7, 4), new Piece(ROOK, WHITE));
