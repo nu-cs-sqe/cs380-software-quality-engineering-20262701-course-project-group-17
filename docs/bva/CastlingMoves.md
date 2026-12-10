@@ -55,7 +55,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC20 | king moved away and returned | omits both castling destinations | `from_kingMovedAwayAndBack_omitsBothCastles` | :x: |
+| TC20 | king moved away and returned | omits both castling destinations | `from_kingMovedAwayAndBack_omitsBothCastles` | ✅ |
 | TC21 | kingside rook moved away and returned | omits kingside only | `from_kingSideRookMovedAwayAndBack_omitsOnlyKingSide` | :x: |
 | TC22 | queenside rook moved away and returned | omits queenside only | `from_queenSideRookMovedAwayAndBack_omitsOnlyQueenSide` | :x: |
 | TC23 | queenside rook moved; kingside otherwise ready | kingside remains available | `from_queenSideRookMoved_keepsKingSide` | :x: |

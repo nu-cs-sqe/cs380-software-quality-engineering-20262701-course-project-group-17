@@ -46,8 +46,12 @@ public final class CastlingMoves implements LegalMoves {
         private final Position destination;
         private final Piece king;
         private final Piece rook;
+        private final PieceColor color;
+        private final CastlingSide side;
 
         private Castle(PieceColor color, CastlingSide side) {
+            this.color = color;
+            this.side = side;
             int homeRow = color == PieceColor.BLACK ? BLACK_HOME_ROW : WHITE_HOME_ROW;
             int rookColumn = side == CastlingSide.KING_SIDE
                     ? KING_ROOK_HOME_COLUMN : QUEEN_ROOK_HOME_COLUMN;
@@ -65,6 +69,9 @@ public final class CastlingMoves implements LegalMoves {
                 return false;
             }
             if (!kingHome.equals(position)) {
+                return false;
+            }
+            if (!board.hasCastlingRight(color, side)) {
                 return false;
             }
             return board.getPiece(rookHome).filter(rook::equals).isPresent();
