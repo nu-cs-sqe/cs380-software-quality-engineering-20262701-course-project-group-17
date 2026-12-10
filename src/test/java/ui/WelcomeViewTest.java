@@ -5,11 +5,11 @@ import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.util.*;
 import java.awt.*;
-import java.util.stream.Stream;
 import domain.Game;
 
 import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
+import static ui.SwingFinder.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class WelcomeViewTest {
@@ -230,44 +230,6 @@ public class WelcomeViewTest {
             assertEquals("国际象棋", title.getText());
             assertEquals("开始游戏", start.getText());
         });
-    }
-
-
-
-    private static <T extends Component> T component(
-            Container root, Class<T> type, String name) {
-        return descendants(root)
-                .filter(type::isInstance)
-                .map(type::cast)
-                .filter(child -> name.equals(child.getName()))
-                .findFirst()
-                .orElseThrow(() -> new AssertionError("missing component: " + name));
-    }
-
-    private static Stream<Component> descendants(Container root) {
-        return Arrays.stream(root.getComponents())
-                .flatMap(WelcomeViewTest::componentAndDescendants);
-    }
-
-    private static Stream<Component> componentAndDescendants(Component component) {
-        Stream<Component> current = Stream.of(component);
-        if (component instanceof Container) {
-            return Stream.concat(current, descendants((Container) component));
-        }
-        return current;
-    }
-
-    private static JLabel labelFor(Container root, JTextField field) {
-        return descendants(root)
-                .filter(JLabel.class::isInstance)
-                .map(JLabel.class::cast)
-                .filter(label -> field.equals(label.getLabelFor()))
-                .findFirst()
-                .orElseThrow(() -> new AssertionError("missing field label"));
-    }
-
-    private static void onEdt(Runnable action) throws Exception {
-        SwingUtilities.invokeAndWait(action);
     }
 
     private static final class TestMessages extends ListResourceBundle {
