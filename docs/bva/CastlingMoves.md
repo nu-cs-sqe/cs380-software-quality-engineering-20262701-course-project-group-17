@@ -66,7 +66,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC25 | f1 is occupied | omits White kingside | `from_kingSideFFileBlocked_omitsCastle` | ✅ |
-| TC26 | g1 is occupied | omits White kingside | `from_kingSideGFileBlocked_omitsCastle` | :x: |
+| TC26 | g1 is occupied | omits White kingside | `from_kingSideGFileBlocked_omitsCastle` | ✅ |
 | TC27 | b1 is occupied | omits White queenside | `from_queenSideBFileBlocked_omitsCastle` | :x: |
 | TC28 | c1 is occupied | omits White queenside | `from_queenSideCFileBlocked_omitsCastle` | :x: |
 | TC29 | d1 is occupied | omits White queenside | `from_queenSideDFileBlocked_omitsCastle` | :x: |

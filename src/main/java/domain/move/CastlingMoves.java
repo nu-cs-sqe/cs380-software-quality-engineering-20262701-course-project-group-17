@@ -76,12 +76,15 @@ public final class CastlingMoves implements LegalMoves {
                 return false;
             }
             return board.getPiece(rookHome).filter(rook::equals).isPresent()
-                    && isKingSideTransitClear(board);
+                    && isKingSidePathClear(board);
         }
 
-        private boolean isKingSideTransitClear(Board board) {
-            return side != CastlingSide.KING_SIDE
-                    || board.isEmpty(new Position(kingHome.getRow(), KING_SIDE_TRANSIT_COLUMN));
+        private boolean isKingSidePathClear(Board board) {
+            if (side != CastlingSide.KING_SIDE) {
+                return true;
+            }
+            Position transit = new Position(kingHome.getRow(), KING_SIDE_TRANSIT_COLUMN);
+            return board.isEmpty(transit) && board.isEmpty(destination);
         }
     }
 }
