@@ -144,6 +144,17 @@ public class BoardCastlingRightsTest {
         assertTrue(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
+    @Test
+    public void movePiece_unrelatedBlackPawn_keepsBlackRights() {
+        Board board = new Board();
+        board.placePiece(at(1, 4), new Piece(PAWN, BLACK));
+
+        board.movePiece(at(1, 4), at(3, 4));
+
+        assertTrue(board.hasCastlingRight(BLACK, KING_SIDE));
+        assertTrue(board.hasCastlingRight(BLACK, QUEEN_SIDE));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
