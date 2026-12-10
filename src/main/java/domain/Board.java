@@ -53,6 +53,7 @@ public class Board {
     }
 
     public boolean hasCastlingRight(PieceColor color, CastlingSide side) {
+        Objects.requireNonNull(color, "color must not be null");
         return true;
     }
 
