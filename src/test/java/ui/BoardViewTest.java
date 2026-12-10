@@ -145,6 +145,21 @@ public class BoardViewTest {
         });
     }
 
+    @Test
+    public void refresh_boardChanged_updatesPieces() throws Exception {
+        onEdt(() -> {
+            Board board = Board.createStandard();
+            BoardView view = new BoardView(board);
+            board.movePiece(
+                    new Position(6, 4), new Position(4, 4));
+
+            view.refresh();
+
+            assertEquals("", square(view, 6, 4).getText());
+            assertEquals("♙", square(view, 4, 4).getText());
+        });
+    }
+
     private static String rowText(Container root, int row) {
         StringBuilder text = new StringBuilder();
         for (int col = 0; col < 8; col++) {
