@@ -90,3 +90,18 @@ This design implements issue #28. The class diagram source is [resign-draw.puml]
 2. Asking for confirmation and asking the opponent to accept the draw are dialogs, so they belong to the UI. The domain is only told about a confirmed resignation or an accepted draw. A cancelled resignation or a declined draw calls nothing, so the game simply continues with the same player to move.
 3. `getResult()` returns an `Optional<GameResult>`, following *Clean Code* Ch. 7. The UI disables both buttons when the result is present, and `Turn` still refuses a second ending in case a button is not disabled.
 4. Showing the result and blocking moves after the game ends belong to issue #29 (end the game and start a new one). When `Game` (Cindy) is built, it can map the winning color to the white or black `Player`.
+
+# Design: End the Game and Start a New One
+
+This design implements issue #29. The class diagram source is [end-game.puml](end-game.puml).
+
+| Class | Responsibility | Owner |
+|-------|----------------|-------|
+| `Turn` | `click(Position)` does nothing once the game is over. `resign()` and `agreeToDraw()` also clear the selected piece, so the final board shows no highlights. | Max |
+
+## Design decisions
+1. `Turn` already holds the result, so it is the one place that blocks moves. The board view doesn't need its own check, and a click that slips through still changes nothing.
+2. A click after the game ends is ignored instead of throwing, because clicking the final board is a normal thing for a player to do.
+3. No new class is needed for a new game. The `New Game` button returns to the welcome screen, and starting from there creates a new `Board.createStandard()`, `PieceSelection` and `Turn`, so nothing from the old game carries over.
+4. Showing the winner's name, color and reason, and the `New Game` button, are UI wiring and will be done when the Swing views are merged. The names come from Cindy's `Game`, which can map the winning color to its `Player`. Checkmate and stalemate add their own `EndReason` values when those features are built, and they end the game through the same result, so they are blocked the same way.
+
