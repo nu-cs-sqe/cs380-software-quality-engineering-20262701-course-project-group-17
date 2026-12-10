@@ -227,6 +227,17 @@ public class BoardCastlingRightsTest {
         assertTrue(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
+    @Test
+    public void removePiece_whiteQueenRook_revokesQueenSide() {
+        Board board = new Board();
+        board.placePiece(at(7, 0), new Piece(ROOK, WHITE));
+
+        board.removePiece(at(7, 0));
+
+        assertTrue(board.hasCastlingRight(WHITE, KING_SIDE));
+        assertFalse(board.hasCastlingRight(WHITE, QUEEN_SIDE));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }

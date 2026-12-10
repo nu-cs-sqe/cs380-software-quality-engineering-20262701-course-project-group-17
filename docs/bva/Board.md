@@ -154,7 +154,7 @@ Issue [#51](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-2026
 | TC64 | Black a8 rook is captured | Black queenside false; kingside true | `movePiece_capturesBlackQueenRook_revokesQueenSide` | ✅ |
 | TC65 | another rook is placed on a captured rook's home square | the lost right stays false | `placePiece_afterHomeRookCapture_doesNotRestoreRight` | ✅ |
 | TC66 | remove White h1 rook | White kingside false; queenside true | `removePiece_whiteKingRook_revokesKingSide` | ✅ |
-| TC67 | remove White a1 rook | White queenside false; kingside true | `removePiece_whiteQueenRook_revokesQueenSide` | :x: |
+| TC67 | remove White a1 rook | White queenside false; kingside true | `removePiece_whiteQueenRook_revokesQueenSide` | ✅ |
 | TC68 | remove Black h8 rook | Black kingside false; queenside true | `removePiece_blackKingRook_revokesKingSide` | :x: |
 | TC69 | remove Black a8 rook | Black queenside false; kingside true | `removePiece_blackQueenRook_revokesQueenSide` | :x: |
 | TC70 | remove an empty rook home square | all rights remain true | `removePiece_emptyHomeSquare_keepsRights` | :x: |
