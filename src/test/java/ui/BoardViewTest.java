@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.awt.*;
 import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
 
@@ -128,6 +129,19 @@ public class BoardViewTest {
                     buttons(view)
                             .filter(button -> !button.getText().isEmpty())
                             .count());
+        });
+    }
+
+    @Test
+    public void click_square_notifiesWithPosition() throws Exception {
+        onEdt(() -> {
+            AtomicReference<Position> clicked = new AtomicReference<>();
+            BoardView view = new BoardView(
+                    new Board(), clicked::set);
+
+            square(view, 3, 4).doClick(0);
+
+            assertEquals(new Position(3, 4), clicked.get());
         });
     }
 
