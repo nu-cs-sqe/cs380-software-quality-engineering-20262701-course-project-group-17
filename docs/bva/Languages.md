@@ -30,7 +30,7 @@ All tests will be in `src/test/java/language/LanguagesTest.java`.
 |----|---------------|-----------------|-------------|--------------|
 | TC6 | standard list; English | English | `resolve_supportedLocale_returnsIt` | :white_check_mark: |
 | TC7 | standard list; Chinese | Chinese | `resolve_secondSupportedLocale_returnsIt` | :white_check_mark: |
-| TC8 | standard list; `zh_CN` | Chinese | `resolve_sameLanguageWithRegion_returnsSupportedLocale` | :x: |
+| TC8 | standard list; `zh_CN` | Chinese | `resolve_sameLanguageWithRegion_returnsSupportedLocale` | :white_check_mark: |
 | TC9 | standard list; French | English | `resolve_unsupportedLocale_fallsBackToDefault` | :x: |
 | TC10 | standard list; `Locale.ROOT` | English | `resolve_rootLocale_fallsBackToDefault` | :x: |
 | TC11 | standard list; `null` | `NullPointerException`: "locale must not be null" | `resolve_nullLocale_throwsNullPointerException` | :x: |

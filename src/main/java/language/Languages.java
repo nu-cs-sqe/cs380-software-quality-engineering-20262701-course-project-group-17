@@ -28,6 +28,9 @@ public final class Languages {
     }
 
     public Locale resolve(Locale locale) {
-        return locale;
+        return supported.stream()
+                .filter(candidate -> candidate.getLanguage().equals(locale.getLanguage()))
+                .findFirst()
+                .orElseThrow();
     }
 }
