@@ -41,6 +41,15 @@ public final class CastlingMoves implements LegalMoves {
         this.candidates = Objects.requireNonNull(candidates, "candidates must not be null");
     }
 
+    static boolean executeIfReady(Board board, Move move) {
+        return CASTLES.stream()
+                .filter(castle -> castle.destination.equals(move.getTo()))
+                .filter(castle -> castle.isReady(board, move.getFrom()))
+                .findFirst()
+                .map(castle -> castle.execute(board))
+                .orElse(false);
+    }
+
     @Override
     public Set<Position> from(Board board, Position position) {
         Objects.requireNonNull(board, "board must not be null");
@@ -112,6 +121,12 @@ public final class CastlingMoves implements LegalMoves {
             Board afterMove = board.copy();
             afterMove.movePiece(kingHome, position);
             return !CHECK_DETECTOR.isInCheck(afterMove, color);
+        }
+
+        private boolean execute(Board board) {
+            board.movePiece(rookHome, transit);
+            board.movePiece(kingHome, destination);
+            return true;
         }
     }
 }
