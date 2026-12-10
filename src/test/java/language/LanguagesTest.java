@@ -104,4 +104,17 @@ public class LanguagesTest {
 
         assertEquals("国际象棋", messages.getString("welcome.title"));
     }
+
+    @Test
+    public void messagesFor_unsupportedLocaleOnChineseComputer_loadsEnglishMessages() {
+        Locale computerLocale = Locale.getDefault();
+        Locale.setDefault(CHINESE);
+        try {
+            ResourceBundle messages = Languages.standard().messagesFor(FRENCH);
+
+            assertEquals("Chess", messages.getString("welcome.title"));
+        } finally {
+            Locale.setDefault(computerLocale);
+        }
+    }
 }
