@@ -115,6 +115,21 @@ public class CastlingMovesEligibilityTest {
         assertFalse(moves.from(board, at(7, 4)).contains(at(7, 6)));
     }
 
+    @Test
+    public void from_kingMovedAwayAndBack_omitsBothCastles() {
+        Board board = new Board();
+        board.placePiece(at(0, 4), new Piece(KING, BLACK));
+        board.placePiece(at(0, 0), new Piece(ROOK, BLACK));
+        board.placePiece(at(0, 7), new Piece(ROOK, BLACK));
+        board.movePiece(at(0, 4), at(1, 4));
+        board.movePiece(at(1, 4), at(0, 4));
+
+        Set<Position> destinations = moves.from(board, at(0, 4));
+
+        assertFalse(destinations.contains(at(0, 2)));
+        assertFalse(destinations.contains(at(0, 6)));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
