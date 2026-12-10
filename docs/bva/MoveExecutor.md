@@ -21,3 +21,19 @@ All tests are in `src/test/java/domain/move/MoveExecutorTest.java`.
 | TC4 | black pawn (4,3); white pawn just moved (6,4) to (4,4); (4,3) to (5,4) | (5,4) holds the black pawn, (4,4) is empty, returns the white pawn | `execute_blackEnPassant_removesPawnBeside` | ✅ |
 | TC5 | the board from TC3; (3,4) straight to (2,4) | (2,4) holds the white pawn, the black pawn stays on (3,3), returns empty | `execute_pawnMovesStraight_leavesPawnBeside` | ✅ |
 | TC6 | `board` is `null`, or `move` is `null` | `NullPointerException`: "board must not be null" / "move must not be null" | `execute_nullArgument_throwsNullPointerException` | ✅ |
+
+## Castling
+
+See [Castling requirements](../requirements/castling.md). These cases live in `MoveExecutorCastlingTest`.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC7 | White e1 to g1, legal kingside castle | moves the king to g1 and rook to f1 | `execute_whiteKingside_movesKingAndRook` | :x: |
+| TC8 | White e1 to g1 with f1 occupied | rejects before changing board, history or rights | `execute_blockedCastle_leavesBoardUnchanged` | :x: |
+| TC9 | White e1 to c1, legal queenside castle | moves both pieces to c1/d1 | `execute_whiteQueenside_movesKingAndRook` | :x: |
+| TC10 | Black e8 to g8, legal kingside castle | moves both pieces to g8/f8 | `execute_blackKingside_movesKingAndRook` | :x: |
+| TC11 | Black e8 to c8, legal queenside castle | moves both pieces to c8/d8 | `execute_blackQueenside_movesKingAndRook` | :x: |
+| TC12 | legal castle after an earlier move | lastMove records king origin and destination | `execute_castle_recordsKingMoveLast` | :x: |
+| TC13 | legal castle | returns no capture and removes both rights for the mover | `execute_castle_returnsNoCaptureAndRevokesRights` | :x: |
+| TC14 | king makes ordinary one-square move with home rooks present | moves only the king | `execute_ordinaryKingMove_leavesRooksInPlace` | :x: |
+| TC15 | king attempts a same-rank two-file move away from home | rejects the attempt | `execute_offHomeCastleAttempt_rejectsMove` | :x: |
