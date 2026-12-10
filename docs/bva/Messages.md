@@ -23,7 +23,7 @@ The resource tests load each physical properties file directly, rather than reso
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC1 | Load the root, English, and Chinese physical properties files | All three key sets are equal | `resourceFiles_allLocales_defineSameKeys` | :white_check_mark: |
-| TC2 | Inspect every value in all three physical properties files | No value is empty or whitespace-only | `resourceFiles_allLocales_defineOnlyNonBlankValues` | :x: |
+| TC2 | Inspect every value in all three physical properties files | No value is empty or whitespace-only | `resourceFiles_allLocales_defineOnlyNonBlankValues` | :white_check_mark: |
 | TC3 | Inspect the confirmation-option entries in all three physical files | Root and English explicitly define `Yes`/`No`; Chinese explicitly defines `是`/`否` | `resourceFiles_allLocales_defineLocalizedConfirmationOptions` | :x: |
 | TC4 | Ask for resignation with the English bundle; the controlled dialog returns Yes | The dialog receives the localized title, message, `Yes`/`No` options, and the method returns `true` | `confirmResignation_englishBundle_passesLocalizedPromptAndConfirmsYes` | :x: |
 | TC5 | Ask to accept a draw with the Chinese bundle; the controlled dialog returns No | The dialog receives the localized title, message, `是`/`否` options, and the method returns `false` | `acceptDraw_chineseBundle_passesLocalizedPromptAndDeclinesNo` | :x: |
