@@ -27,18 +27,27 @@ public final class WelcomeView extends JPanel {
     private transient ResourceBundle messages;
 
     public WelcomeView(ResourceBundle messages, Consumer<Game> onGameStarted) {
+        this(messages, ignoringMessages(onGameStarted));
+    }
+
+    public WelcomeView(Languages languages, BiConsumer<Game, ResourceBundle> onGameStarted) {
+        this(languages.messagesFor(languages.getDefault()), onGameStarted);
+        add(createLanguageRow(languages), BorderLayout.SOUTH);
+    }
+
+    private WelcomeView(ResourceBundle messages, BiConsumer<Game, ResourceBundle> onGameStarted) {
         Objects.requireNonNull(messages, "messages must not be null");
         Objects.requireNonNull(onGameStarted, "game started callback must not be null");
         configurePanel(onGameStarted);
         showText(messages);
     }
 
-    public WelcomeView(Languages languages, BiConsumer<Game, ResourceBundle> onGameStarted) {
-        this(languages.messagesFor(languages.getDefault()), game -> onGameStarted.accept(game, null));
-        add(createLanguageRow(languages), BorderLayout.SOUTH);
+    private static BiConsumer<Game, ResourceBundle> ignoringMessages(Consumer<Game> onGameStarted) {
+        Objects.requireNonNull(onGameStarted, "game started callback must not be null");
+        return (game, messages) -> onGameStarted.accept(game);
     }
 
-    private void configurePanel(Consumer<Game> onGameStarted) {
+    private void configurePanel(BiConsumer<Game, ResourceBundle> onGameStarted) {
         setLayout(new BorderLayout(GAP, GAP));
         setBorder(BorderFactory.createEmptyBorder(BORDER, BORDER, BORDER, BORDER));
         add(title, BorderLayout.NORTH);
@@ -136,11 +145,11 @@ public final class WelcomeView extends JPanel {
         return button;
     }
 
-    private void startGame(Consumer<Game> onGameStarted) {
+    private void startGame(BiConsumer<Game, ResourceBundle> onGameStarted) {
         try {
             Game game = new Game(playerOneNameField.getText(), playerTwoNameField.getText());
             clearError();
-            onGameStarted.accept(game);
+            onGameStarted.accept(game, messages);
         } catch (IllegalArgumentException ignored) {
             showError(messages.getString(INVALID_NAME_KEY));
         }
