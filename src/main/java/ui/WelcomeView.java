@@ -16,26 +16,46 @@ public final class WelcomeView extends JPanel {
     private static final int BORDER = 32;
     private static final float TITLE_FONT_SIZE = 28.0F;
 
-    private final JTextField playerOneNameField;
-    private final JTextField playerTwoNameField;
-    private final JLabel errorLabel;
+    private final JLabel title = createTitle();
+    private final JLabel playerOneLabel = new JLabel();
+    private final JLabel playerTwoLabel = new JLabel();
+    private final JTextField playerOneNameField = createNameField("player-one-name");
+    private final JTextField playerTwoNameField = createNameField("player-two-name");
+    private final JLabel errorLabel = createErrorLabel();
+    private final JButton startButton = createStartButton();
+    private transient ResourceBundle messages;
 
     public WelcomeView(ResourceBundle messages, Consumer<Game> onGameStarted) {
         Objects.requireNonNull(messages, "messages must not be null");
         Objects.requireNonNull(onGameStarted, "game started callback must not be null");
-        playerOneNameField = createNameField("player-one-name");
-        playerTwoNameField = createNameField("player-two-name");
-        errorLabel = createErrorLabel();
-        configurePanel(messages, onGameStarted);
+        configurePanel(onGameStarted);
+        showText(messages);
     }
 
     public WelcomeView(Languages languages, BiConsumer<Game, ResourceBundle> onGameStarted) {
         this(languages.messagesFor(languages.getDefault()), game -> onGameStarted.accept(game, null));
-        ResourceBundle messages = languages.messagesFor(languages.getDefault());
-        add(createLanguageRow(languages, messages), BorderLayout.SOUTH);
+        add(createLanguageRow(languages), BorderLayout.SOUTH);
     }
 
-    private static JPanel createLanguageRow(Languages languages, ResourceBundle messages) {
+    private void configurePanel(Consumer<Game> onGameStarted) {
+        setLayout(new BorderLayout(GAP, GAP));
+        setBorder(BorderFactory.createEmptyBorder(BORDER, BORDER, BORDER, BORDER));
+        add(title, BorderLayout.NORTH);
+        add(createForm(), BorderLayout.CENTER);
+        startButton.addActionListener(event -> startGame(onGameStarted));
+    }
+
+    private void showText(ResourceBundle chosen) {
+        messages = chosen;
+        title.setText(chosen.getString("welcome.title"));
+        playerOneLabel.setText(chosen.getString("welcome.playerOne"));
+        playerTwoLabel.setText(chosen.getString("welcome.playerTwo"));
+        startButton.setText(chosen.getString("welcome.start"));
+        revalidate();
+        repaint();
+    }
+
+    private JPanel createLanguageRow(Languages languages) {
         JComboBox<Locale> selector = new JComboBox<>(languages.getSupported().toArray(new Locale[0]));
         selector.setName("language-selector");
         selector.setRenderer(languageNameRenderer(languages));
@@ -43,10 +63,13 @@ public final class WelcomeView extends JPanel {
         JLabel label = new JLabel(messages.getString("language.label"));
         label.setName("language-label");
         label.setLabelFor(selector);
-        JPanel row = new JPanel(new FlowLayout(FlowLayout.CENTER, GAP, 0));
-        row.add(label);
-        row.add(selector);
-        return row;
+        selector.addActionListener(event -> chooseLanguage(languages, selector, label));
+        return createRow(label, selector);
+    }
+
+    private void chooseLanguage(Languages languages, JComboBox<Locale> selector, JLabel label) {
+        showText(languages.messagesFor((Locale) selector.getSelectedItem()));
+        label.setText(messages.getString("language.label"));
     }
 
     private static ListCellRenderer<Object> languageNameRenderer(Languages languages) {
@@ -55,49 +78,45 @@ public final class WelcomeView extends JPanel {
                 list, languages.displayName((Locale) locale), index, selected, focused);
     }
 
-    private void configurePanel(ResourceBundle messages, Consumer<Game> onGameStarted) {
-        setLayout(new BorderLayout(GAP, GAP));
-        setBorder(BorderFactory.createEmptyBorder(BORDER, BORDER, BORDER, BORDER));
-        add(createTitle(messages), BorderLayout.NORTH);
-        add(createForm(messages, onGameStarted), BorderLayout.CENTER);
-    }
-
-    private JLabel createTitle(ResourceBundle messages) {
-        JLabel title = new JLabel(messages.getString("welcome.title"), SwingConstants.CENTER);
+    private static JLabel createTitle() {
+        JLabel title = new JLabel("", SwingConstants.CENTER);
         title.setName("welcome-title");
         title.setFont(title.getFont().deriveFont(Font.BOLD, TITLE_FONT_SIZE));
         return title;
     }
 
-    private JPanel createForm(ResourceBundle messages, Consumer<Game> onGameStarted) {
+    private JPanel createForm() {
         JPanel form = new JPanel();
         form.setLayout(new BoxLayout(form, BoxLayout.Y_AXIS));
-        form.add(createNameRow(messages.getString("welcome.playerOne"), playerOneNameField));
+        form.add(createNameRow(playerOneLabel, playerOneNameField));
         form.add(Box.createVerticalStrut(GAP));
-        form.add(createNameRow(messages.getString("welcome.playerTwo"), playerTwoNameField));
+        form.add(createNameRow(playerTwoLabel, playerTwoNameField));
         form.add(Box.createVerticalStrut(GAP));
         form.add(errorLabel);
         form.add(Box.createVerticalStrut(GAP));
-        form.add(createStartButton(messages, onGameStarted));
+        form.add(startButton);
         return form;
     }
 
-    private JPanel createNameRow(String labelText, JTextField field) {
-        JLabel label = new JLabel(labelText);
+    private static JPanel createNameRow(JLabel label, JTextField field) {
         label.setLabelFor(field);
+        return createRow(label, field);
+    }
+
+    private static JPanel createRow(JLabel label, JComponent input) {
         JPanel row = new JPanel(new FlowLayout(FlowLayout.CENTER, GAP, 0));
         row.add(label);
-        row.add(field);
+        row.add(input);
         return row;
     }
 
-    private JTextField createNameField(String componentName) {
+    private static JTextField createNameField(String componentName) {
         JTextField field = new JTextField(NAME_FIELD_COLUMNS);
         field.setName(componentName);
         return field;
     }
 
-    private JLabel createErrorLabel() {
+    private static JLabel createErrorLabel() {
         JLabel error = new JLabel("");
         error.setName("validation-message");
         error.setForeground(Color.RED);
@@ -106,22 +125,20 @@ public final class WelcomeView extends JPanel {
         return error;
     }
 
-    private JButton createStartButton(ResourceBundle messages, Consumer<Game> onGameStarted) {
-        JButton button = new JButton(messages.getString("welcome.start"));
-        String invalidNameMessage = messages.getString("welcome.error.invalidName");
+    private static JButton createStartButton() {
+        JButton button = new JButton();
         button.setName("start-game");
         button.setAlignmentX(Component.CENTER_ALIGNMENT);
-        button.addActionListener(event -> startGame(onGameStarted, invalidNameMessage));
         return button;
     }
 
-    private void startGame(Consumer<Game> onGameStarted, String invalidNameMessage) {
+    private void startGame(Consumer<Game> onGameStarted) {
         try {
             Game game = new Game(playerOneNameField.getText(), playerTwoNameField.getText());
             clearError();
             onGameStarted.accept(game);
         } catch (IllegalArgumentException ignored) {
-            showError(invalidNameMessage);
+            showError(messages.getString("welcome.error.invalidName"));
         }
     }
 
@@ -139,4 +156,3 @@ public final class WelcomeView extends JPanel {
         repaint();
     }
 }
-
