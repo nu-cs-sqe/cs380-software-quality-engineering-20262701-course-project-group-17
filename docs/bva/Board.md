@@ -149,7 +149,7 @@ Issue [#51](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-2026
 | TC59 | unrelated White pawn move | both White rights remain true | `movePiece_unrelatedWhitePawn_keepsWhiteRights` | ✅ |
 | TC60 | unrelated Black pawn move | both Black rights remain true | `movePiece_unrelatedBlackPawn_keepsBlackRights` | ✅ |
 | TC61 | White h1 rook is captured | White kingside false; queenside true | `movePiece_capturesWhiteKingRook_revokesKingSide` | ✅ |
-| TC62 | White a1 rook is captured | White queenside false; kingside true | `movePiece_capturesWhiteQueenRook_revokesQueenSide` | :x: |
+| TC62 | White a1 rook is captured | White queenside false; kingside true | `movePiece_capturesWhiteQueenRook_revokesQueenSide` | ✅ |
 | TC63 | Black h8 rook is captured | Black kingside false; queenside true | `movePiece_capturesBlackKingRook_revokesKingSide` | :x: |
 | TC64 | Black a8 rook is captured | Black queenside false; kingside true | `movePiece_capturesBlackQueenRook_revokesQueenSide` | :x: |
 | TC65 | another rook is placed on a captured rook's home square | the lost right stays false | `placePiece_afterHomeRookCapture_doesNotRestoreRight` | :x: |
