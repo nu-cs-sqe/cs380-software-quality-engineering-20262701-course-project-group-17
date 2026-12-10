@@ -43,6 +43,21 @@ public class TurnCheckmateTest {
         assertEquals(EndReason.CHECKMATE, result.getReason());
     }
 
+    @Test
+    public void click_checkWithKingEscape_doesNotEndGame() {
+        Board board = new Board();
+        board.placePiece(at(0, 6), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(7, 7), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(7, 0), piece(PieceType.ROOK, PieceColor.WHITE));
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(7, 0), at(0, 0));
+
+        assertTrue(new CheckDetector().isInCheck(board, PieceColor.BLACK));
+        assertFalse(rules.from(board, at(0, 6)).isEmpty());
+        assertTrue(turn.getResult().isEmpty());
+    }
+
     private static void play(Turn turn, Position from, Position to) {
         turn.click(from);
         turn.click(to);
