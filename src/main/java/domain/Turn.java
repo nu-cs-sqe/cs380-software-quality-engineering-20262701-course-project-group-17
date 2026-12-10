@@ -15,6 +15,7 @@ public class Turn {
     private final PieceSelection selection;
     private final PromotionChooser promotionChooser;
     private final CapturedPieces capturedPieces = new CapturedPieces();
+    private final CheckDetector checkDetector = new CheckDetector();
     private PieceColor currentColor = PieceColor.WHITE;
     private GameResult result;
 
@@ -36,6 +37,7 @@ public class Turn {
         if (isHighlighted(position)) {
             moveSelectedPieceTo(position);
             passTurn();
+            endIfNoLegalMove();
         } else {
             selection.select(position, currentColor);
         }
@@ -60,6 +62,17 @@ public class Turn {
 
     private void passTurn() {
         currentColor = opponent();
+    }
+
+    private void endIfNoLegalMove() {
+        if (selection.hasAnyLegalMove(currentColor)) {
+            return;
+        }
+        if (checkDetector.isInCheck(board, currentColor)) {
+            endGame(GameResult.win(opponent(), EndReason.CHECKMATE));
+        } else {
+            endGame(GameResult.draw(EndReason.STALEMATE));
+        }
     }
 
     private PieceColor opponent() {

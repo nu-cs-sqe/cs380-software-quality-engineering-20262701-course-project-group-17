@@ -14,7 +14,7 @@ The behavior comes from the acceptance criteria in issue [#26 feature: move a pi
 | Selected square | optional state | nothing selected, or one square | nothing selected, one square selected |
 | Highlighted square clicked | square state | empty or holding an opponent's piece | empty, an opponent's piece, an own piece (a broken `LegalMoves`) |
 | `capturer` in `getCapturedBy` | `PieceColor` reference | `WHITE` or `BLACK`; not `null` | `WHITE`, `BLACK`, `null` |
-| Game result | optional state | still playing, or over | still playing, over by resignation, over by agreement |
+| Game result | optional state | still playing, or over | still playing, over by resignation, agreement, checkmate, or stalemate |
 
 `Position` already rejects off-board squares (see [Position.md](Position.md)), so `click` has no off-board cases. A null argument throws `NullPointerException` with a message that names the argument.
 
@@ -113,3 +113,45 @@ TC33, TC34 and TC37 cover "after the game ends, the final board stays visible, a
 | TC43 | the board from TC40 with the two-argument constructor; white plays (1,0) to (0,0) | (0,0) holds a white queen | `click_noChooserGiven_promotesToQueen` | ✅ |
 | TC44 | standard board; chooser that fails if asked; white plays (6,4) to (4,4) | the pawn is on (4,4) and the chooser was never asked | `click_pawnShortOfLastRow_doesNotAskChooser` | ✅ |
 | TC45 | `new Turn(board, selection, null)` | `NullPointerException`: "promotionChooser must not be null" | `constructor_nullPromotionChooser_throwsNullPointerException` | ✅ |
+
+### Checkmate (issue #49)
+
+These tests use real `SafeMoves` and are in `src/test/java/domain/TurnCheckmateTest.java`. A completed move is
+executed, captured pieces are removed, promotion is completed, selection is cleared, and the turn is passed before
+the new current player's legal moves and check status are evaluated.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC46 | White plays Qc5-b6, leaving Black with no legal move but no check | result is absent or has a non-`CHECKMATE` reason | `click_noLegalMoveWithoutCheck_doesNotEndWithCheckmate` | :white_check_mark: |
+| TC47 | Fool's mate ends with 2...Qh4# | result reason is `CHECKMATE` and winner is `BLACK` | `click_foolsMate_endsWithBlackWinner` | :white_check_mark: |
+| TC48 | Black is checked by Ra1-a8+ but its king can leave the eighth rank | result remains empty | `click_checkWithKingEscape_doesNotEndGame` | :white_check_mark: |
+| TC49 | Black is checked by Ra6-a7+ but can capture the unprotected rook | result remains empty and Kxa7 is legal | `click_checkWithAttackerCapture_doesNotEndGame` | :white_check_mark: |
+| TC50 | Black is checked by Ra1-a8+ but its knight can block on b8 or d8 | result remains empty and both blocks are legal | `click_checkWithBlockingMove_doesNotEndGame` | :white_check_mark: |
+| TC51 | White delivers back-rank mate with Ra1-a8# | result reason is `CHECKMATE` and winner is `WHITE` | `click_backRankMate_endsWithWhiteWinner` | :white_check_mark: |
+| TC52 | White plays b7-b8=Q# | promotion is completed first; b8 holds a White queen and the result is checkmate | `click_promotionDeliversMate_promotesBeforeEnding` | :white_check_mark: |
+| TC53 | Fool's mate completes while the mating queen was selected | selected square and highlights are empty after checkmate | `click_checkmate_clearsSelectionAndHighlights` | :white_check_mark: |
+| TC54 | Fool's mate, then click White's a2 pawn | nothing becomes selected | `click_pieceAfterCheckmate_selectsNothing` | :white_check_mark: |
+| TC55 | Fool's mate, snapshot the board, then try a2-a3 | all 64 squares still match the final position | `click_moveAfterCheckmate_keepsFinalBoard` | :white_check_mark: |
+
+### Stalemate (issue #50)
+
+These tests use real `SafeMoves` and are in `src/test/java/domain/TurnStalemateTest.java`. They exercise all four
+combinations of legal-move availability and check state without duplicating the whole-board move scan.
+
+| Has a legal move | In check | Expected outcome | Coverage |
+|------------------|----------|------------------|----------|
+| yes | no | game remains active | TC57 |
+| yes | yes | game remains active | TC59 |
+| no | yes | checkmate | TC58 and existing TC47/TC51 |
+| no | no | stalemate draw | TC56 and TC60 |
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC56 | Black king a8, White king c6, White queen c5; White plays Qc5-b6 | result has no winner and reason `STALEMATE` | `click_blackStalemated_endsInDraw` | :white_check_mark: |
+| TC57 | Black king a8, White king c6, White queen d6; White plays Qd6-d7 | Black has exactly one legal move, Kb8; result remains empty | `click_oneLegalMoveRemains_doesNotEndGame` | :white_check_mark: |
+| TC58 | Fool's mate ends with 2...Qh4# | result remains a Black `CHECKMATE` win, not stalemate | `click_noLegalMoveWhileChecked_remainsCheckmate` | :white_check_mark: |
+| TC59 | Black king a8, White king c6, White queen c7; White plays Qc7-c8+ | Black has exactly one legal escape, Ka7; result remains empty | `click_checkWithOneEscape_doesNotEndGame` | :white_check_mark: |
+| TC60 | White king h1 and pawn g2, Black king f3 and queen f4; g2-g3 Qf4xg3 | White is stalemated; result has no winner and reason `STALEMATE` | `click_whiteStalemated_endsInDraw` | :white_check_mark: |
+| TC61 | Qc5-b6 stalemate while the queen was selected | selection and highlights are empty | `click_stalemate_clearsSelectionAndHighlights` | :white_check_mark: |
+| TC62 | after Qc5-b6 stalemate, click Black's king on a8 | nothing becomes selected | `click_pieceAfterStalemate_selectsNothing` | :white_check_mark: |
+| TC63 | compare all 64 squares after Qc5-b6 with the expected completed position | stalemate detection leaves the final board unchanged | `click_stalemate_keepsFinalBoard` | :white_check_mark: |

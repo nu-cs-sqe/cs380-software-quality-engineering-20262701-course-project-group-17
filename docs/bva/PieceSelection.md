@@ -1,8 +1,8 @@
 # BVA: `domain.PieceSelection`
 
-`PieceSelection` stores which piece the current player has selected and the squares that piece can move to. Its public methods are `PieceSelection(Board, LegalMoves)`, `select(Position, PieceColor)`, `clear()`, `getSelected()` and `getHighlights()`. `clear()` was added for issue [#26](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26), so the selection can be emptied after a move.
+`PieceSelection` stores which piece the current player has selected and the squares that piece can move to. Its public methods are `PieceSelection(Board, LegalMoves)`, `select(Position, PieceColor)`, `clear()`, `getSelected()`, `getHighlights()` and `hasAnyLegalMove(PieceColor)`. `clear()` was added for issue [#26](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26), so the selection can be emptied after a move. `hasAnyLegalMove` supports issues [#49](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/49) and [#50](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/50) by applying the same configured rules to this selection's board.
 
-The behavior comes from the acceptance criteria in issue [#25 feature: select a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/25). `LegalMoves` is an interface with no logic, so it doesn't get its own BVA file. In the tests it is an EasyMock mock.
+The selection behavior comes from the acceptance criteria in issue [#25 feature: select a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/25). The whole-board query is specified in [LegalMoves.md](LegalMoves.md). In the selection tests `LegalMoves` is an EasyMock mock.
 
 ## Steps 1-3: Input analysis
 | Input | Kind | Valid range | Values tested |
@@ -13,6 +13,7 @@ The behavior comes from the acceptance criteria in issue [#25 feature: select a 
 | `turn` in `select` | `PieceColor` reference | `WHITE` or `BLACK`; not `null` | `WHITE`, `BLACK`, `null` |
 | Selected square | optional state | nothing selected, or one square | nothing selected, one square selected |
 | Legal moves of the selected piece | collection | 0 to many squares | 0, 1, 2 |
+| Any legal move for a color | boolean state | at least one, or none | `true`, `false` |
 
 `Position` already rejects off-board squares (see [Position.md](Position.md)), so `select` has no off-board cases. A null argument throws `NullPointerException` with a message that names the argument.
 
@@ -63,3 +64,9 @@ TC8 to TC10, TC14 and TC15 use a strict mock with `verify`, so they fail if `sel
 | TC23 | (6,4) is selected; `clear()` | `getSelected()` is `Optional.empty()` and `getHighlights()` is empty | `clear_pieceSelected_clearsSelectionAndHighlights` | :white_check_mark: |
 | TC24 | nothing selected; `clear()` | `getSelected()` is `Optional.empty()` and `getHighlights()` is empty | `clear_nothingSelected_staysEmpty` | :white_check_mark: |
 | TC25 | (6,4) is selected; `clear()`, then `WHITE` selects (6,4) | `getSelected()` contains (6,4) and `getHighlights()` is {(5,4), (4,4)} | `clear_thenSelectSamePiece_selectsAgain` | :white_check_mark: |
+
+### Method under test: `hasAnyLegalMove(PieceColor color)`
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC26 | the configured rules report no legal move for `WHITE` on this board | `false`; the same board and color are delegated | `hasAnyLegalMove_noneAvailable_returnsFalse` | :white_check_mark: |
+| TC27 | the configured rules report a legal move for `BLACK` on this board | `true`; the same board and color are delegated | `hasAnyLegalMove_oneAvailable_returnsTrue` | :white_check_mark: |
