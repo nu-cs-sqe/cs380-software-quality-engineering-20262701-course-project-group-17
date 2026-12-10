@@ -88,6 +88,28 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void clickSquare_legalMove_movesPieceAndRefreshesBoard()
+            throws Exception {
+        onEdt(() -> {
+            MainView view = new MainView(
+                    new TestMessages(), new Game("Alice", "Bob"));
+
+            square(view, 6, 4).doClick(0);
+            square(view, 4, 4).doClick(0);
+
+            assertEquals("", square(view, 6, 4).getText());
+            assertEquals("♙", square(view, 4, 4).getText());
+        });
+    }
+
+    private static JButton square(
+            Container root, int row, int col) {
+        return component(
+                root, JButton.class,
+                "square-" + row + "-" + col);
+    }
+
     private static void assertText(
             Container root, String name, String expected) {
         assertEquals(
