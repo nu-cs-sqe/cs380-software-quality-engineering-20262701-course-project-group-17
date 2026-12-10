@@ -14,7 +14,7 @@ The controlled endgame fixture suppresses the receiving side's ordinary candidat
 | TC69 | Controlled ordinary candidates, e8 is in check | castling is excluded and scan reports checkmate | `click_checkedCastleCandidate_endsInCheckmate` | ✅ |
 | TC70 | Controlled ordinary candidates, f8 is attacked | castling is excluded and scan reports stalemate | `click_attackedCastleTransit_endsInStalemate` | ✅ |
 | TC71 | Controlled ordinary candidates, g8 is attacked | castling is excluded and scan reports stalemate | `click_attackedCastleDestination_endsInStalemate` | ✅ |
-| TC72 | Full pipeline with ordinary and castling moves available | Turn stays active, transit and castle destinations are highlighted | `click_castleAndOrdinaryMoveAvailable_keepsGameActive` | :x: |
+| TC72 | Full pipeline with ordinary and castling moves available | Turn stays active, transit and castle destinations are highlighted | `click_castleAndOrdinaryMoveAvailable_keepsGameActive` | ✅ |
 | TC73 | White executes a castle | selection and highlights are empty | `click_castle_clearsSelectionAndHighlights` | ✅ |
 | TC74 | White executes a castle | neither side gains a captured piece | `click_castle_preservesCaptureLists` | ✅ |
 | TC75 | Full pipeline after White attacks g8 | Black still has ordinary moves, but g8 is absent from highlights | `click_attackedCastle_omitsHighlight` | :x: |
