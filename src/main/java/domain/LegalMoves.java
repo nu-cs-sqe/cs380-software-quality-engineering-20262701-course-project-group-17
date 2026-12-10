@@ -10,7 +10,11 @@ public interface LegalMoves {
     default boolean hasAnyFor(Board board, PieceColor color) {
         for (int row = 0; row < Position.BOARD_SIZE; row++) {
             for (int col = 0; col < Position.BOARD_SIZE; col++) {
-                if (!board.isEmpty(new Position(row, col))) {
+                Position position = new Position(row, col);
+                boolean hasMove = board.getPiece(position)
+                        .map(piece -> !from(board, position).isEmpty())
+                        .orElse(false);
+                if (hasMove) {
                     return true;
                 }
             }
