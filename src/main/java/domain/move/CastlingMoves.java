@@ -6,20 +6,18 @@ import domain.piece.*;
 import java.util.*;
 
 public final class CastlingMoves implements LegalMoves {
-    private static final Position BLACK_KING_HOME = new Position(0, 4);
-    private static final Position BLACK_QUEEN_ROOK_HOME = new Position(0, 0);
-    private static final Position BLACK_KING_ROOK_HOME = new Position(0, 7);
-    private static final Position BLACK_QUEEN_SIDE_DESTINATION = new Position(0, 2);
-    private static final Position BLACK_KING_SIDE_DESTINATION = new Position(0, 6);
-    private static final Position WHITE_KING_HOME = new Position(7, 4);
-    private static final Position WHITE_QUEEN_ROOK_HOME = new Position(7, 0);
-    private static final Position WHITE_KING_ROOK_HOME = new Position(7, 7);
-    private static final Position WHITE_QUEEN_SIDE_DESTINATION = new Position(7, 2);
-    private static final Position WHITE_KING_SIDE_DESTINATION = new Position(7, 6);
-    private static final Piece WHITE_KING = new Piece(PieceType.KING, PieceColor.WHITE);
-    private static final Piece WHITE_ROOK = new Piece(PieceType.ROOK, PieceColor.WHITE);
-    private static final Piece BLACK_KING = new Piece(PieceType.KING, PieceColor.BLACK);
-    private static final Piece BLACK_ROOK = new Piece(PieceType.ROOK, PieceColor.BLACK);
+    private static final int BLACK_HOME_ROW = 0;
+    private static final int WHITE_HOME_ROW = 7;
+    private static final int KING_HOME_COLUMN = 4;
+    private static final int QUEEN_ROOK_HOME_COLUMN = 0;
+    private static final int KING_ROOK_HOME_COLUMN = 7;
+    private static final int QUEEN_SIDE_DESTINATION_COLUMN = 2;
+    private static final int KING_SIDE_DESTINATION_COLUMN = 6;
+    private static final List<Castle> CASTLES = List.of(
+            new Castle(PieceColor.WHITE, CastlingSide.KING_SIDE),
+            new Castle(PieceColor.WHITE, CastlingSide.QUEEN_SIDE),
+            new Castle(PieceColor.BLACK, CastlingSide.KING_SIDE),
+            new Castle(PieceColor.BLACK, CastlingSide.QUEEN_SIDE));
 
     private final LegalMoves candidates;
 
@@ -34,58 +32,42 @@ public final class CastlingMoves implements LegalMoves {
         board.getPiece(position)
                 .orElseThrow(() -> new IllegalArgumentException("position must hold a piece"));
         Set<Position> destinations = new HashSet<>(candidates.from(board, position));
-        if (isWhiteKingSideReady(board, position)) {
-            destinations.add(WHITE_KING_SIDE_DESTINATION);
-        }
-        if (isWhiteQueenSideReady(board, position)) {
-            destinations.add(WHITE_QUEEN_SIDE_DESTINATION);
-        }
-        if (isBlackKingSideReady(board, position)) {
-            destinations.add(BLACK_KING_SIDE_DESTINATION);
-        }
-        if (isBlackQueenSideReady(board, position)) {
-            destinations.add(BLACK_QUEEN_SIDE_DESTINATION);
+        for (Castle castle : CASTLES) {
+            if (castle.isReady(board, position)) {
+                destinations.add(castle.destination);
+            }
         }
         return Set.copyOf(destinations);
     }
 
-    private static boolean isBlackQueenSideReady(Board board, Position position) {
-        if (board.getPiece(position).filter(BLACK_KING::equals).isEmpty()) {
-            return false;
-        }
-        if (!BLACK_KING_HOME.equals(position)) {
-            return false;
-        }
-        return board.getPiece(BLACK_QUEEN_ROOK_HOME).filter(BLACK_ROOK::equals).isPresent();
-    }
+    private static final class Castle {
+        private final Position kingHome;
+        private final Position rookHome;
+        private final Position destination;
+        private final Piece king;
+        private final Piece rook;
 
-    private static boolean isBlackKingSideReady(Board board, Position position) {
-        if (board.getPiece(position).filter(BLACK_KING::equals).isEmpty()) {
-            return false;
+        private Castle(PieceColor color, CastlingSide side) {
+            int homeRow = color == PieceColor.BLACK ? BLACK_HOME_ROW : WHITE_HOME_ROW;
+            int rookColumn = side == CastlingSide.KING_SIDE
+                    ? KING_ROOK_HOME_COLUMN : QUEEN_ROOK_HOME_COLUMN;
+            int destinationColumn = side == CastlingSide.KING_SIDE
+                    ? KING_SIDE_DESTINATION_COLUMN : QUEEN_SIDE_DESTINATION_COLUMN;
+            kingHome = new Position(homeRow, KING_HOME_COLUMN);
+            rookHome = new Position(homeRow, rookColumn);
+            destination = new Position(homeRow, destinationColumn);
+            king = new Piece(PieceType.KING, color);
+            rook = new Piece(PieceType.ROOK, color);
         }
-        if (!BLACK_KING_HOME.equals(position)) {
-            return false;
-        }
-        return board.getPiece(BLACK_KING_ROOK_HOME).filter(BLACK_ROOK::equals).isPresent();
-    }
 
-    private static boolean isWhiteQueenSideReady(Board board, Position position) {
-        if (!WHITE_KING_HOME.equals(position)) {
-            return false;
+        private boolean isReady(Board board, Position position) {
+            if (board.getPiece(position).filter(king::equals).isEmpty()) {
+                return false;
+            }
+            if (!kingHome.equals(position)) {
+                return false;
+            }
+            return board.getPiece(rookHome).filter(rook::equals).isPresent();
         }
-        if (board.getPiece(position).filter(WHITE_KING::equals).isEmpty()) {
-            return false;
-        }
-        return board.getPiece(WHITE_QUEEN_ROOK_HOME).filter(WHITE_ROOK::equals).isPresent();
-    }
-
-    private static boolean isWhiteKingSideReady(Board board, Position position) {
-        if (!WHITE_KING_HOME.equals(position)) {
-            return false;
-        }
-        if (board.getPiece(position).filter(WHITE_KING::equals).isEmpty()) {
-            return false;
-        }
-        return board.getPiece(WHITE_KING_ROOK_HOME).filter(WHITE_ROOK::equals).isPresent();
     }
 }
