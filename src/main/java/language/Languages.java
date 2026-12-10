@@ -7,6 +7,7 @@ import java.util.ResourceBundle;
 
 public final class Languages {
     private static final String BUNDLE_NAME = "messages";
+    private static final String NAME_KEY = "language.name";
 
     private final List<Locale> supported;
 
@@ -43,6 +44,6 @@ public final class Languages {
     }
 
     public String displayName(Locale locale) {
-        return "";
+        return messagesFor(locale).getString(NAME_KEY);
     }
 }

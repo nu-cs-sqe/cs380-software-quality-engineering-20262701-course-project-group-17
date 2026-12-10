@@ -45,5 +45,5 @@ All tests will be in `src/test/java/language/LanguagesTest.java`.
 ### Method under test: `displayName(Locale locale)`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC15 | standard list; English and Chinese | "English" and "中文" | `displayName_supportedLocales_namesEachInItsOwnLanguage` | :x: |
+| TC15 | standard list; English and Chinese | "English" and "中文" | `displayName_supportedLocales_namesEachInItsOwnLanguage` | :white_check_mark: |
 | TC16 | standard list; French | "English", the default's name | `displayName_unsupportedLocale_namesTheDefault` | :x: |
