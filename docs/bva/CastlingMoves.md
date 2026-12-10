@@ -44,7 +44,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | TC11 | Black king e8 and rook h8; rights and path clear | includes g8 (0,6) | `from_blackKingSideReady_addsCastleDestination` | :x: |
 | TC12 | Black king e8 and rook a8; rights and path clear | includes c8 (0,2) | `from_blackQueenSideReady_addsCastleDestination` | :x: |
 | TC13 | both White home rooks and all paths clear | includes c1 and g1 | `from_bothSidesReady_addsBothDestinations` | :x: |
-| TC14 | a non-king is on e1 | no castling destination | `from_nonKingOnHomeSquare_omitsCastles` | :x: |
+| TC14 | a non-king is on e1 | no castling destination | `from_nonKingOnHomeSquare_omitsCastles` | ✅ |
 | TC15 | White king is off e1 | no castling destination | `from_kingOffHomeSquare_omitsCastles` | :x: |
 | TC16 | Black king is placed on White's e1 | no castling destination | `from_blackKingOnWhiteHome_omitsCastles` | :x: |
 | TC17 | kingside rook is absent | omits g-file destination | `from_missingKingSideRook_omitsCastle` | :x: |
