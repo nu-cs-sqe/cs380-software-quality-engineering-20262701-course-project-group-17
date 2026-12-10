@@ -1,10 +1,17 @@
 package domain.move;
 
 import domain.*;
+import domain.piece.*;
 
 import java.util.*;
 
 public final class CastlingMoves implements LegalMoves {
+    private static final Position WHITE_KING_HOME = new Position(7, 4);
+    private static final Position WHITE_KING_ROOK_HOME = new Position(7, 7);
+    private static final Position WHITE_KING_SIDE_DESTINATION = new Position(7, 6);
+    private static final Piece WHITE_KING = new Piece(PieceType.KING, PieceColor.WHITE);
+    private static final Piece WHITE_ROOK = new Piece(PieceType.ROOK, PieceColor.WHITE);
+
     private final LegalMoves candidates;
 
     public CastlingMoves(LegalMoves candidates) {
@@ -13,6 +20,20 @@ public final class CastlingMoves implements LegalMoves {
 
     @Override
     public Set<Position> from(Board board, Position position) {
-        return Set.copyOf(candidates.from(board, position));
+        Set<Position> destinations = new HashSet<>(candidates.from(board, position));
+        if (isWhiteKingSideReady(board, position)) {
+            destinations.add(WHITE_KING_SIDE_DESTINATION);
+        }
+        return Set.copyOf(destinations);
+    }
+
+    private static boolean isWhiteKingSideReady(Board board, Position position) {
+        if (!WHITE_KING_HOME.equals(position)) {
+            return false;
+        }
+        if (board.getPiece(position).filter(WHITE_KING::equals).isEmpty()) {
+            return false;
+        }
+        return board.getPiece(WHITE_KING_ROOK_HOME).filter(WHITE_ROOK::equals).isPresent();
     }
 }
