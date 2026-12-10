@@ -1,6 +1,6 @@
 # BVA: `domain.Board`
 
-`Board` owns the 8×8 grid. Its public methods come from the design in [design/README.md](../design/README.md): `Board()`, `Board.createStandard()`, `getPiece(Position)`, `isEmpty(Position)`, `placePiece(Position, Piece)` and `movePiece(Position, Position)`. `movePiece` was added for issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26), and issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27) made it capture: it returns the piece that was on `to`.
+`Board` owns the 8×8 grid and permanent castling history. Its public methods come from the design in [design/README.md](../design/README.md): `Board()`, `Board.createStandard()`, `getPiece(Position)`, `isEmpty(Position)`, `placePiece(Position, Piece)`, `movePiece(Position, Position)`, `removePiece(Position)`, `copy()`, `getLastMove()` and `hasCastlingRight(PieceColor, CastlingSide)`. `movePiece` was added for issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26), and issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27) made it capture: it returns the piece that was on `to`.
 
 ## Steps 1-3: Input analysis
 | Input | Kind | Valid range | Values tested |
@@ -118,3 +118,51 @@ These were added for issues [#23](https://github.com/nu-cs-sqe/cs380-software-qu
 | TC44 | standard board; `removePiece((6,4))` | returns the white pawn, and (6,4) is empty | `removePiece_occupiedSquare_returnsAndRemovesPiece` | ✅ |
 | TC45 | standard board; `removePiece((4,4))` | returns `Optional.empty()`, and the board still has 32 pieces | `removePiece_emptySquare_returnsEmpty` | ✅ |
 | TC46 | `removePiece(null)` | `NullPointerException`: "position must not be null" | `removePiece_nullPosition_throwsNullPointerException` | ✅ |
+
+### Method under test: `hasCastlingRight(PieceColor color, CastlingSide side)` and rights history
+
+Issue [#51](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/51) adds four independent, permanent history values. A new board has each historical right, but an actual castle additionally requires the correct home king/rook, clear path and safe king path; those rules are covered in [CastlingMoves.md](CastlingMoves.md).
+
+| Input / state | Kind | Values tested |
+|---------------|------|---------------|
+| `color` | enum reference | White, Black, `null` |
+| `side` | enum reference | kingside, queenside, `null` |
+| successful move | partition | either king, each of four home rooks, non-home rook, unrelated pawn |
+| lost home rook | partition | captured and removed, both colors and sides |
+| move outcome | partition | accepted, rejected before mutation |
+| board ownership | partition | original, copy; later mutation of either one |
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC47 | new board; White kingside | `true` | `hasCastlingRight_newBoardWhiteKingSide_returnsTrue` | :x: |
+| TC48 | new board; White queenside | `true` | `hasCastlingRight_newBoardWhiteQueenSide_returnsTrue` | :x: |
+| TC49 | new board; Black kingside | `true` | `hasCastlingRight_newBoardBlackKingSide_returnsTrue` | :x: |
+| TC50 | new board; Black queenside | `true` | `hasCastlingRight_newBoardBlackQueenSide_returnsTrue` | :x: |
+| TC51 | `color` is `null` | `NullPointerException`: "color must not be null" | `hasCastlingRight_nullColor_throwsNullPointerException` | :x: |
+| TC52 | `side` is `null` | `NullPointerException`: "side must not be null" | `hasCastlingRight_nullSide_throwsNullPointerException` | :x: |
+| TC53 | White king moves away and back | both White rights permanently false | `movePiece_whiteKingAwayAndBack_revokesBothRights` | :x: |
+| TC54 | Black king moves away and back | both Black rights permanently false | `movePiece_blackKingAwayAndBack_revokesBothRights` | :x: |
+| TC55 | White h1 rook moves away and back | White kingside false; queenside true | `movePiece_whiteKingRookAwayAndBack_revokesOnlyKingSide` | :x: |
+| TC56 | White a1 rook moves away and back | White queenside false; kingside true | `movePiece_whiteQueenRookAwayAndBack_revokesOnlyQueenSide` | :x: |
+| TC57 | Black h8 rook moves away and back | Black kingside false; queenside true | `movePiece_blackKingRookAwayAndBack_revokesOnlyKingSide` | :x: |
+| TC58 | Black a8 rook moves away and back | Black queenside false; kingside true | `movePiece_blackQueenRookAwayAndBack_revokesOnlyQueenSide` | :x: |
+| TC59 | unrelated White pawn move | both White rights remain true | `movePiece_unrelatedWhitePawn_keepsWhiteRights` | :x: |
+| TC60 | unrelated Black pawn move | both Black rights remain true | `movePiece_unrelatedBlackPawn_keepsBlackRights` | :x: |
+| TC61 | White h1 rook is captured | White kingside false; queenside true | `movePiece_capturesWhiteKingRook_revokesKingSide` | :x: |
+| TC62 | White a1 rook is captured | White queenside false; kingside true | `movePiece_capturesWhiteQueenRook_revokesQueenSide` | :x: |
+| TC63 | Black h8 rook is captured | Black kingside false; queenside true | `movePiece_capturesBlackKingRook_revokesKingSide` | :x: |
+| TC64 | Black a8 rook is captured | Black queenside false; kingside true | `movePiece_capturesBlackQueenRook_revokesQueenSide` | :x: |
+| TC65 | another rook is placed on a captured rook's home square | the lost right stays false | `placePiece_afterHomeRookCapture_doesNotRestoreRight` | :x: |
+| TC66 | remove White h1 rook | White kingside false; queenside true | `removePiece_whiteKingRook_revokesKingSide` | :x: |
+| TC67 | remove White a1 rook | White queenside false; kingside true | `removePiece_whiteQueenRook_revokesQueenSide` | :x: |
+| TC68 | remove Black h8 rook | Black kingside false; queenside true | `removePiece_blackKingRook_revokesKingSide` | :x: |
+| TC69 | remove Black a8 rook | Black queenside false; kingside true | `removePiece_blackQueenRook_revokesQueenSide` | :x: |
+| TC70 | remove an empty rook home square | all rights remain true | `removePiece_emptyHomeSquare_keepsRights` | :x: |
+| TC71 | remove a home king | both rights for that color become false | `removePiece_homeKing_revokesBothRights` | :x: |
+| TC72 | a king move onto a same-color piece is rejected | all rights and the prior last move remain unchanged | `movePiece_rejectedKingMove_keepsRights` | :x: |
+| TC73 | copy a board with mixed rights | copy has the same four values | `copy_mixedCastlingRights_keepsAllRights` | :x: |
+| TC74 | revoke a right on the copy | original rights remain unchanged | `copy_moveOnCopy_leavesOriginalRightsUnchanged` | :x: |
+| TC75 | revoke a right on the original | copy rights remain unchanged | `copy_moveOnOriginal_leavesCopyRightsUnchanged` | :x: |
+| TC76 | move a rook that did not start on its own home square | all rights remain true | `movePiece_offHomeRook_keepsRights` | :x: |
+| TC77 | remove a wrong-color rook from another color's home square | rights for both colors remain true | `removePiece_wrongColorHomeRook_keepsRights` | :x: |
+| TC78 | remove a home rook, then place another rook there | the lost right stays false | `placePiece_afterHomeRookRemoval_doesNotRestoreRight` | :x: |
