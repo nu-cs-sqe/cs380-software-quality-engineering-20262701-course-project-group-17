@@ -98,4 +98,4 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC42 | permissive candidates; `board` is `null` | `NullPointerException`: "board must not be null" | `from_nullBoardWithPermissiveCandidates_throwsNullPointerException` | ✅ |
-| TC43 | permissive candidates; `position` is `null` | `NullPointerException`: "position must not be null" | `from_nullPositionWithPermissiveCandidates_throwsNullPointerException` | :x: |
+| TC43 | permissive candidates; `position` is `null` | `NullPointerException`: "position must not be null" | `from_nullPositionWithPermissiveCandidates_throwsNullPointerException` | ✅ |
