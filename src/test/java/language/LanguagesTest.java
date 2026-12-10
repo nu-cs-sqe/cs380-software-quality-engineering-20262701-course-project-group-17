@@ -74,4 +74,9 @@ public class LanguagesTest {
     public void resolve_unsupportedLocale_fallsBackToDefault() {
         assertEquals(ENGLISH, Languages.standard().resolve(FRENCH));
     }
+
+    @Test
+    public void resolve_rootLocale_fallsBackToDefault() {
+        assertEquals(ENGLISH, Languages.standard().resolve(ROOT));
+    }
 }
