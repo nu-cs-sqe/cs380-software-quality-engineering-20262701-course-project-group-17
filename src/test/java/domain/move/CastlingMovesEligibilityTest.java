@@ -11,10 +11,19 @@ import static domain.piece.PieceColor.WHITE;
 import static domain.piece.PieceType.KING;
 import static domain.piece.PieceType.KNIGHT;
 import static domain.piece.PieceType.ROOK;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CastlingMovesEligibilityTest {
     private final CastlingMoves moves = new CastlingMoves((board, position) -> Set.of());
+
+    @Test
+    public void from_whiteKingSideReady_addsCastleDestination() {
+        Board board = new Board();
+        board.placePiece(at(7, 4), new Piece(KING, WHITE));
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+
+        assertTrue(moves.from(board, at(7, 4)).contains(at(7, 6)));
+    }
 
     @Test
     public void from_nonKingOnHomeSquare_omitsCastles() {
