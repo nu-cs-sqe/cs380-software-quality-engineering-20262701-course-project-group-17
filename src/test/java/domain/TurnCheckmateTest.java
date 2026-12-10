@@ -58,6 +58,21 @@ public class TurnCheckmateTest {
         assertTrue(turn.getResult().isEmpty());
     }
 
+    @Test
+    public void click_checkWithAttackerCapture_doesNotEndGame() {
+        Board board = new Board();
+        board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(7, 7), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(2, 0), piece(PieceType.ROOK, PieceColor.WHITE));
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(2, 0), at(1, 0));
+
+        assertTrue(new CheckDetector().isInCheck(board, PieceColor.BLACK));
+        assertTrue(rules.from(board, at(0, 0)).contains(at(1, 0)));
+        assertTrue(turn.getResult().isEmpty());
+    }
+
     private static void play(Turn turn, Position from, Position to) {
         turn.click(from);
         turn.click(to);
