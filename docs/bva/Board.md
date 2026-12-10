@@ -21,7 +21,8 @@ Placing a piece on an occupied square replaces the old piece. Move legality belo
 `movePiece` only moves what is there. It throws `IllegalArgumentException` when `from` is empty or equal to `to`, because both would lose or invent a piece. It also throws `IllegalArgumentException` when `to` holds a piece of the same color, because a piece can never capture its own side. When `to` holds an opponent's piece, that piece is captured: it leaves the board and `movePiece` returns it. When `to` is empty, `movePiece` returns `Optional.empty()`. Whether the move is legal is checked before it is called (see [Turn.md](Turn.md)).
 
 ## Step 4: Test cases
-All tests are in `src/test/java/domain/BoardTest.java`.
+Tests are split across `BoardTest`, `BoardMovePieceTest`, `BoardLastMoveTest`, `BoardCopyTest`,
+`BoardCastlingRightsTest` and `BoardCastlingPlacementTest` in `src/test/java/domain/`.
 
 ### Method under test: `Board()`
 | ID | State / Input | Expected output | Test method | Implemented? |
