@@ -51,6 +51,19 @@ public class MoveExecutorCastlingTest {
         assertCastle(BLACK, 0, 0);
     }
 
+    @Test
+    public void execute_castle_recordsKingMoveLast() {
+        Board board = castleBoard(WHITE, 7, 7);
+        board.placePiece(at(6, 0), new Piece(PAWN, WHITE));
+        board.movePiece(at(6, 0), at(5, 0));
+
+        MoveExecutor.execute(board, new Move(at(7, 4), at(7, 6)));
+
+        Move lastMove = board.getLastMove().orElseThrow();
+        assertEquals(at(7, 4), lastMove.getFrom());
+        assertEquals(at(7, 6), lastMove.getTo());
+    }
+
     private static void assertCastle(PieceColor color, int row, int rookColumn) {
         Board board = castleBoard(color, row, rookColumn);
         int direction = Integer.signum(rookColumn - 4);
