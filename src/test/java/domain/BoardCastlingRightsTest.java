@@ -6,7 +6,7 @@ import static domain.CastlingSide.KING_SIDE;
 import static domain.CastlingSide.QUEEN_SIDE;
 import static domain.piece.PieceColor.BLACK;
 import static domain.piece.PieceColor.WHITE;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardCastlingRightsTest {
     @Test
@@ -35,5 +35,15 @@ public class BoardCastlingRightsTest {
         Board board = new Board();
 
         assertTrue(board.hasCastlingRight(BLACK, QUEEN_SIDE));
+    }
+
+    @Test
+    public void hasCastlingRight_nullColor_throwsNullPointerException() {
+        Board board = new Board();
+
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> board.hasCastlingRight(null, KING_SIDE));
+
+        assertEquals("color must not be null", exception.getMessage());
     }
 }
