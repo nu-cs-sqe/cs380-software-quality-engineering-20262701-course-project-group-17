@@ -1,6 +1,11 @@
 package ui;
 
+import domain.Board;
 import domain.Game;
+import domain.Position;
+import domain.piece.Piece;
+import domain.piece.PieceColor;
+import domain.piece.PieceType;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.JButton;
@@ -36,6 +41,33 @@ public class MainViewGameEndingTest {
             assertFalse(named(view, "resign-game", JButton.class).isEnabled());
             assertFalse(named(view, "offer-draw", JButton.class).isEnabled());
         });
+    }
+
+    @Test
+    public void clickSquare_stalemate_displaysDraw() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            ResourceBundle messages = ResourceBundle.getBundle("messages", Locale.ENGLISH);
+            MainView view = new MainView(messages, gameApproachingStalemate());
+
+            clickSquare(view, 3, 2);
+            clickSquare(view, 2, 1);
+
+            assertEquals("Draw by stalemate.", named(view, "game-status", JLabel.class).getText());
+        });
+    }
+
+    private static Game gameApproachingStalemate() {
+        Game game = new Game("Alice", "Bob");
+        Board board = game.getBoard();
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                board.removePiece(new Position(row, col));
+            }
+        }
+        board.placePiece(new Position(0, 0), new Piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(new Position(2, 2), new Piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(new Position(3, 2), new Piece(PieceType.QUEEN, PieceColor.WHITE));
+        return game;
     }
 
     private static void clickSquare(MainView view, int row, int col) {
