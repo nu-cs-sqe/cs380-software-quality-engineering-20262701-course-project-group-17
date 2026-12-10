@@ -31,6 +31,6 @@ public final class Languages {
         return supported.stream()
                 .filter(candidate -> candidate.getLanguage().equals(locale.getLanguage()))
                 .findFirst()
-                .orElseThrow();
+                .orElse(getDefault());
     }
 }
