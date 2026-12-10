@@ -44,6 +44,25 @@ public class TurnStalemateTest {
         assertTrue(turn.getResult().isEmpty());
     }
 
+    @Test
+    public void click_noLegalMoveWhileChecked_remainsCheckmate() {
+        Board board = Board.createStandard();
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        playFoolsMate(turn);
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(PieceColor.BLACK, result.getWinner().orElseThrow());
+        assertEquals(EndReason.CHECKMATE, result.getReason());
+    }
+
+    private static void playFoolsMate(Turn turn) {
+        play(turn, at(6, 5), at(5, 5));
+        play(turn, at(1, 4), at(3, 4));
+        play(turn, at(6, 6), at(4, 6));
+        play(turn, at(0, 3), at(4, 7));
+    }
+
     private static Board blackStalemateBoard() {
         Board board = new Board();
         board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
