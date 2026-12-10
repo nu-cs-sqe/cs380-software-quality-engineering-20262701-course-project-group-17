@@ -15,6 +15,7 @@ public final class WelcomeView extends JPanel {
     private static final int GAP = 12;
     private static final int BORDER = 32;
     private static final float TITLE_FONT_SIZE = 28.0F;
+    private static final String INVALID_NAME_KEY = "welcome.error.invalidName";
 
     private final JLabel title = createTitle();
     private final JLabel playerOneLabel = new JLabel();
@@ -51,6 +52,9 @@ public final class WelcomeView extends JPanel {
         playerOneLabel.setText(chosen.getString("welcome.playerOne"));
         playerTwoLabel.setText(chosen.getString("welcome.playerTwo"));
         startButton.setText(chosen.getString("welcome.start"));
+        if (errorLabel.isVisible()) {
+            errorLabel.setText(chosen.getString(INVALID_NAME_KEY));
+        }
         revalidate();
         repaint();
     }
@@ -138,7 +142,7 @@ public final class WelcomeView extends JPanel {
             clearError();
             onGameStarted.accept(game);
         } catch (IllegalArgumentException ignored) {
-            showError(messages.getString("welcome.error.invalidName"));
+            showError(messages.getString(INVALID_NAME_KEY));
         }
     }
 
