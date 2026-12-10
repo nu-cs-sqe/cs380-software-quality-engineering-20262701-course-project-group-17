@@ -1,0 +1,48 @@
+package domain;
+
+import domain.piece.*;
+import org.junit.jupiter.api.Test;
+
+import java.util.Optional;
+
+import static domain.piece.PieceColor.*;
+import static domain.piece.PieceType.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class TurnCastlingTest {
+    @Test
+    public void click_standardOpening_castlesWithDefaultRules() {
+        Board board = Board.createStandard();
+        PieceSelection selection = new PieceSelection(board);
+        Turn turn = new Turn(board, selection);
+        play(turn, at(7, 6), at(5, 5));
+        play(turn, at(0, 6), at(2, 5));
+        play(turn, at(6, 6), at(5, 6));
+        play(turn, at(1, 6), at(2, 6));
+        play(turn, at(7, 5), at(6, 6));
+        play(turn, at(0, 5), at(1, 6));
+
+        castle(turn, selection, new Move(at(7, 4), at(7, 6)));
+        castle(turn, selection, new Move(at(0, 4), at(0, 6)));
+
+        assertEquals(Optional.of(new Piece(KING, WHITE)), board.getPiece(at(7, 6)));
+        assertEquals(Optional.of(new Piece(ROOK, WHITE)), board.getPiece(at(7, 5)));
+        assertEquals(Optional.of(new Piece(KING, BLACK)), board.getPiece(at(0, 6)));
+        assertEquals(Optional.of(new Piece(ROOK, BLACK)), board.getPiece(at(0, 5)));
+    }
+
+    private static void castle(Turn turn, PieceSelection selection, Move move) {
+        turn.click(move.getFrom());
+        assertTrue(selection.getHighlights().contains(move.getTo()));
+        turn.click(move.getTo());
+    }
+
+    private static void play(Turn turn, Position from, Position to) {
+        turn.click(from);
+        turn.click(to);
+    }
+
+    private static Position at(int row, int column) {
+        return new Position(row, column);
+    }
+}
