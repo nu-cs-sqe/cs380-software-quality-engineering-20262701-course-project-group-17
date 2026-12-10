@@ -40,7 +40,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC9 | White king e1 and rook h1; rights and path clear | includes g1 (7,6) | `from_whiteKingSideReady_addsCastleDestination` | ✅ |
-| TC10 | White king e1 and rook a1; rights and path clear | includes c1 (7,2) | `from_whiteQueenSideReady_addsCastleDestination` | :x: |
+| TC10 | White king e1 and rook a1; rights and path clear | includes c1 (7,2) | `from_whiteQueenSideReady_addsCastleDestination` | ✅ |
 | TC11 | Black king e8 and rook h8; rights and path clear | includes g8 (0,6) | `from_blackKingSideReady_addsCastleDestination` | :x: |
 | TC12 | Black king e8 and rook a8; rights and path clear | includes c8 (0,2) | `from_blackQueenSideReady_addsCastleDestination` | :x: |
 | TC13 | both White home rooks and all paths clear | includes c1 and g1 | `from_bothSidesReady_addsBothDestinations` | :x: |
