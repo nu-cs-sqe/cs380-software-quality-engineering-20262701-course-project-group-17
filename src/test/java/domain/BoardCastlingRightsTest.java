@@ -204,6 +204,18 @@ public class BoardCastlingRightsTest {
         assertFalse(board.hasCastlingRight(BLACK, QUEEN_SIDE));
     }
 
+    @Test
+    public void placePiece_afterHomeRookCapture_doesNotRestoreRight() {
+        Board board = new Board();
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        board.placePiece(at(6, 6), new Piece(BISHOP, BLACK));
+        board.movePiece(at(6, 6), at(7, 7));
+
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+
+        assertFalse(board.hasCastlingRight(WHITE, KING_SIDE));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
