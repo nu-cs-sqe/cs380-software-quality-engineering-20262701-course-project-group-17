@@ -71,6 +71,27 @@ public class TurnStalemateTest {
         assertTrue(turn.getResult().isEmpty());
     }
 
+    @Test
+    public void click_whiteStalemated_endsInDraw() {
+        Board board = new Board();
+        board.placePiece(at(7, 7), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(6, 6), piece(PieceType.PAWN, PieceColor.WHITE));
+        board.placePiece(at(5, 5), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(4, 5), piece(PieceType.QUEEN, PieceColor.BLACK));
+        Turn turn = new Turn(board, new PieceSelection(board, rules));
+
+        play(turn, at(6, 6), at(5, 6));
+        play(turn, at(4, 5), at(5, 6));
+
+        assertEquals(piece(PieceType.QUEEN, PieceColor.BLACK),
+                board.getPiece(at(5, 6)).orElseThrow());
+        assertFalse(rules.hasAnyFor(board, PieceColor.WHITE));
+        assertFalse(new CheckDetector().isInCheck(board, PieceColor.WHITE));
+        GameResult result = turn.getResult().orElseThrow();
+        assertTrue(result.getWinner().isEmpty());
+        assertEquals(EndReason.STALEMATE, result.getReason());
+    }
+
     private static void playFoolsMate(Turn turn) {
         play(turn, at(6, 5), at(5, 5));
         play(turn, at(1, 4), at(3, 4));
