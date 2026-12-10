@@ -44,6 +44,7 @@ public final class MainView extends JPanel {
     private void clickSquare(Position position) {
         controller.click(position);
         boardView.refresh();
+        gameStatsView.refresh();
     }
 
     private static Turn createTurn(Game game) {
