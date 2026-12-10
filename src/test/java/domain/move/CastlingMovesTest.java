@@ -1,0 +1,28 @@
+package domain.move;
+
+import domain.*;
+import domain.piece.Piece;
+import org.junit.jupiter.api.Test;
+
+import java.util.Set;
+
+import static domain.piece.PieceColor.WHITE;
+import static domain.piece.PieceType.ROOK;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class CastlingMovesTest {
+    @Test
+    public void from_nonKing_preservesOrdinaryDestinations() {
+        Board board = new Board();
+        board.placePiece(at(4, 4), new Piece(ROOK, WHITE));
+        LegalMoves ordinary = (ignoredBoard, ignoredPosition) -> Set.of(at(4, 5));
+
+        Set<Position> destinations = new CastlingMoves(ordinary).from(board, at(4, 4));
+
+        assertEquals(Set.of(at(4, 5)), destinations);
+    }
+
+    private static Position at(int row, int col) {
+        return new Position(row, col);
+    }
+}
