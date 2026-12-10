@@ -80,6 +80,16 @@ public class CastlingMovesTest {
         assertEquals("position must not be null", exception.getMessage());
     }
 
+    @Test
+    public void from_emptySourceWithPermissiveCandidates_throwsIllegalArgumentException() {
+        CastlingMoves moves = new CastlingMoves((board, position) -> Set.of());
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> moves.from(new Board(), at(7, 4)));
+
+        assertEquals("position must hold a piece", exception.getMessage());
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
