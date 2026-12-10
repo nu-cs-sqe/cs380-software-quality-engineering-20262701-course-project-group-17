@@ -9,6 +9,13 @@ public class Board {
     private static final int BLACK_PAWN_ROW = 1;
     private static final int WHITE_PAWN_ROW = 6;
     private static final int WHITE_BACK_RANK_ROW = 7;
+    private static final Map<PieceColor, Map<Position, CastlingSide>> ROOK_HOME_SIDES = Map.of(
+            PieceColor.WHITE, Map.of(
+                    new Position(7, 0), CastlingSide.QUEEN_SIDE,
+                    new Position(7, 7), CastlingSide.KING_SIDE),
+            PieceColor.BLACK, Map.of(
+                    new Position(0, 0), CastlingSide.QUEEN_SIDE,
+                    new Position(0, 7), CastlingSide.KING_SIDE));
     private static final PieceType[] BACK_RANK = {
         PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
         PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
@@ -83,17 +90,26 @@ public class Board {
         Piece piece = getPiece(from).orElseThrow(() -> new IllegalArgumentException("from must hold a piece"));
         Optional<Piece> captured = getPiece(to);
         requireNotSameColor(piece, captured);
-        revokeRightsForMove(piece);
+        revokeRightsForMove(piece, from);
         placePiece(to, piece);
         removePiece(from);
         lastMove = new Move(from, to);
         return captured;
     }
 
-    private void revokeRightsForMove(Piece piece) {
+    private void revokeRightsForMove(Piece piece, Position from) {
         if (piece.getType() == PieceType.KING) {
             castlingRights.get(piece.getColor()).clear();
+            return;
         }
+        if (piece.getType() == PieceType.ROOK) {
+            revokeHomeRookRight(piece, from);
+        }
+    }
+
+    private void revokeHomeRookRight(Piece piece, Position position) {
+        Optional.ofNullable(ROOK_HOME_SIDES.get(piece.getColor()).get(position))
+                .ifPresent(castlingRights.get(piece.getColor())::remove);
     }
 
     private static void requireDifferentPositions(Position from, Position to) {
