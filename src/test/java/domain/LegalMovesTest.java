@@ -26,4 +26,13 @@ public class LegalMovesTest {
 
         assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
     }
+
+    @Test
+    public void hasAnyFor_ownPieceHasNoMove_returnsFalse() {
+        Board board = new Board();
+        board.placePiece(new Position(4, 4), new Piece(PieceType.ROOK, PieceColor.WHITE));
+        LegalMoves legalMoves = (actual, position) -> Set.of();
+
+        assertFalse(legalMoves.hasAnyFor(board, PieceColor.WHITE));
+    }
 }
