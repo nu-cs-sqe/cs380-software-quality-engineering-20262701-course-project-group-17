@@ -76,6 +76,20 @@ public class TurnCastlingEndGameTest {
 
     private static final Position F8 = new Position(0, 5);
 
+    @Test
+    public void click_attackedCastle_omitsHighlight() {
+        Board board = boardWithBlackCastle();
+        PieceSelection selection = new PieceSelection(board);
+        Turn turn = new Turn(board, selection);
+
+        moveWhiteRook(turn, new Position(7, 6));
+        turn.click(E8);
+
+        assertTrue(turn.getResult().isEmpty());
+        assertTrue(selection.getHighlights().contains(F8));
+        assertFalse(selection.getHighlights().contains(G8));
+    }
+
     private static Board boardWithBlackCastle() {
         Board board = new Board();
         board.placePiece(E8, new Piece(KING, BLACK));
