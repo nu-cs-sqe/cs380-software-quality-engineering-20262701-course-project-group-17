@@ -1,7 +1,8 @@
 # BVA: `domain.LegalMoves`
 
-`LegalMoves` supplies the safe destinations for one piece. For issue
-[#49 feature: detect checkmate](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/49),
+`LegalMoves` supplies the safe destinations for one piece. For issues
+[#49 feature: detect checkmate](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/49)
+and [#50 feature: detect stalemate](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/50),
 it also provides `hasAnyFor(Board, PieceColor)`, a shared whole-board query that asks whether one side has at
 least one legal move. The query delegates every piece-level decision to the same `LegalMoves` implementation,
 so a `SafeMoves` instance keeps its existing check, capture, en passant, and promotion behavior.
