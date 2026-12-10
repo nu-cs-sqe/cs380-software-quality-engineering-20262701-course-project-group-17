@@ -2,6 +2,7 @@ package ui;
 
 import domain.Game;
 import domain.PieceSelection;
+import domain.Position;
 import domain.Turn;
 import domain.move.PieceMoves;
 
@@ -13,6 +14,10 @@ import java.util.ResourceBundle;
 public final class MainView extends JPanel {
     private static final long serialVersionUID = 1L;
     private static final int GAP = 12;
+    private final transient Turn turn;
+    private final transient BoardController controller;
+    private final BoardView boardView;
+    private final GameStatsView gameStatsView;
 
     public MainView(ResourceBundle messages, Game game) {
         ResourceBundle checkedMessages =
@@ -21,18 +26,24 @@ public final class MainView extends JPanel {
                         "messages must not be null");
         Game checkedGame = Objects.requireNonNull(
                 game, "game must not be null");
-        Turn turn = createTurn(checkedGame);
+        turn = createTurn(checkedGame);
+        controller = new BoardController(turn);
+        boardView = new BoardView(
+                checkedGame.getBoard(), this::clickSquare);
+        gameStatsView = new GameStatsView(
+                checkedMessages, checkedGame, turn);
+        configurePanel();
+    }
 
+    private void configurePanel() {
         setLayout(new BorderLayout(GAP, GAP));
-        add(
-                new BoardView(checkedGame.getBoard()),
-                BorderLayout.CENTER);
-        add(
-                new GameStatsView(
-                        checkedMessages,
-                        checkedGame,
-                        turn),
-                BorderLayout.EAST);
+        add(boardView, BorderLayout.CENTER);
+        add(gameStatsView, BorderLayout.EAST);
+    }
+
+    private void clickSquare(Position position) {
+        controller.click(position);
+        boardView.refresh();
     }
 
     private static Turn createTurn(Game game) {
