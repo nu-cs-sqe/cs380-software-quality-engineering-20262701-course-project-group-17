@@ -1,5 +1,6 @@
 package domain;
 
+import domain.move.PieceMoves;
 import domain.piece.Piece;
 import domain.piece.PieceColor;
 import domain.piece.PieceType;
@@ -7,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -111,5 +113,46 @@ public class LegalMovesTest {
         };
 
         assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
+    }
+
+    @Test
+    public void hasAnyFor_onlyEnPassantAvailable_leavesBoardUnchanged() {
+        Board board = enPassantOnlyBoard();
+        LegalMoves legalMoves = new SafeMoves(new PieceMoves()::from);
+        List<Optional<Piece>> before = snapshot(board);
+
+        assertEquals(Set.of(at(2, 3)), legalMoves.from(board, at(3, 4)));
+        assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
+        assertEquals(before, snapshot(board));
+    }
+
+    private static Board enPassantOnlyBoard() {
+        Board board = new Board();
+        board.placePiece(at(7, 0), piece(PieceType.KING, PieceColor.WHITE));
+        board.placePiece(at(5, 2), piece(PieceType.KING, PieceColor.BLACK));
+        board.placePiece(at(5, 1), piece(PieceType.QUEEN, PieceColor.BLACK));
+        board.placePiece(at(3, 4), piece(PieceType.PAWN, PieceColor.WHITE));
+        board.placePiece(at(2, 4), piece(PieceType.KNIGHT, PieceColor.BLACK));
+        board.placePiece(at(1, 3), piece(PieceType.PAWN, PieceColor.BLACK));
+        board.movePiece(at(1, 3), at(3, 3));
+        return board;
+    }
+
+    private static List<Optional<Piece>> snapshot(Board board) {
+        List<Optional<Piece>> pieces = new ArrayList<>();
+        for (int row = 0; row < Position.BOARD_SIZE; row++) {
+            for (int col = 0; col < Position.BOARD_SIZE; col++) {
+                pieces.add(board.getPiece(at(row, col)));
+            }
+        }
+        return List.copyOf(pieces);
+    }
+
+    private static Piece piece(PieceType type, PieceColor color) {
+        return new Piece(type, color);
+    }
+
+    private static Position at(int row, int col) {
+        return new Position(row, col);
     }
 }
