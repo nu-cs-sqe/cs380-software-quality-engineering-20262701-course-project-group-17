@@ -1,6 +1,7 @@
 package domain.move;
 
 import domain.Board;
+import domain.CastlingSide;
 import domain.Move;
 import domain.Position;
 import domain.piece.Piece;
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import static domain.piece.PieceColor.BLACK;
 import static domain.piece.PieceColor.WHITE;
 import static domain.piece.PieceType.KING;
 import static domain.piece.PieceType.ROOK;
@@ -40,6 +42,16 @@ public class CastlingMovesPurityTest {
         assertSame(before, board.getLastMove().orElseThrow());
     }
 
+    @Test
+    public void from_castleQuery_leavesRightsUnchanged() {
+        Board board = boardWithLastMoveAndMixedRights();
+        List<Boolean> before = castlingRights(board);
+
+        moves.from(board, at(7, 4));
+
+        assertEquals(before, castlingRights(board));
+    }
+
     private static Board boardWithLastMoveAndMixedRights() {
         Board board = new Board();
         board.placePiece(at(7, 4), new Piece(KING, WHITE));
@@ -58,6 +70,14 @@ public class CastlingMovesPurityTest {
             }
         }
         return List.copyOf(pieces);
+    }
+
+    private static List<Boolean> castlingRights(Board board) {
+        return List.of(
+                board.hasCastlingRight(WHITE, CastlingSide.KING_SIDE),
+                board.hasCastlingRight(WHITE, CastlingSide.QUEEN_SIDE),
+                board.hasCastlingRight(BLACK, CastlingSide.KING_SIDE),
+                board.hasCastlingRight(BLACK, CastlingSide.QUEEN_SIDE));
     }
 
     private static Position at(int row, int col) {
