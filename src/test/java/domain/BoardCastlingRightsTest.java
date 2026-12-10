@@ -46,4 +46,14 @@ public class BoardCastlingRightsTest {
 
         assertEquals("color must not be null", exception.getMessage());
     }
+
+    @Test
+    public void hasCastlingRight_nullSide_throwsNullPointerException() {
+        Board board = new Board();
+
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> board.hasCastlingRight(WHITE, null));
+
+        assertEquals("side must not be null", exception.getMessage());
+    }
 }

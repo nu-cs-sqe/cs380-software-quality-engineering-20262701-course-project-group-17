@@ -139,7 +139,7 @@ Issue [#51](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-2026
 | TC49 | new board; Black kingside | `true` | `hasCastlingRight_newBoardBlackKingSide_returnsTrue` | ✅ |
 | TC50 | new board; Black queenside | `true` | `hasCastlingRight_newBoardBlackQueenSide_returnsTrue` | ✅ |
 | TC51 | `color` is `null` | `NullPointerException`: "color must not be null" | `hasCastlingRight_nullColor_throwsNullPointerException` | ✅ |
-| TC52 | `side` is `null` | `NullPointerException`: "side must not be null" | `hasCastlingRight_nullSide_throwsNullPointerException` | :x: |
+| TC52 | `side` is `null` | `NullPointerException`: "side must not be null" | `hasCastlingRight_nullSide_throwsNullPointerException` | ✅ |
 | TC53 | White king moves away and back | both White rights permanently false | `movePiece_whiteKingAwayAndBack_revokesBothRights` | :x: |
 | TC54 | Black king moves away and back | both Black rights permanently false | `movePiece_blackKingAwayAndBack_revokesBothRights` | :x: |
 | TC55 | White h1 rook moves away and back | White kingside false; queenside true | `movePiece_whiteKingRookAwayAndBack_revokesOnlyKingSide` | :x: |
