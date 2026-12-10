@@ -70,6 +70,16 @@ public class CastlingMovesTest {
         assertEquals("board must not be null", exception.getMessage());
     }
 
+    @Test
+    public void from_nullPositionWithPermissiveCandidates_throwsNullPointerException() {
+        CastlingMoves moves = new CastlingMoves((board, position) -> Set.of());
+
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> moves.from(new Board(), null));
+
+        assertEquals("position must not be null", exception.getMessage());
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
