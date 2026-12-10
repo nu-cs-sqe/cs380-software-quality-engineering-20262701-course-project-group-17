@@ -16,26 +16,34 @@ public final class MainView extends JPanel {
     private static final int GAP = 12;
     private final transient Turn turn;
     private final transient BoardController controller;
+    private final transient GameDialogs dialogs;
     private final BoardView boardView;
     private final GameStatsView gameStatsView;
     private final JButton resignButton;
     private final JButton drawButton;
 
     public MainView(ResourceBundle messages, Game game) {
-        ResourceBundle checkedMessages =
-                Objects.requireNonNull(
-                        messages,
-                        "messages must not be null");
+        this(messages, game, new SwingGameDialogs(messages));
+    }
+
+    MainView(
+            ResourceBundle messages, Game game,
+            GameDialogs dialogs) {
+        ResourceBundle checkedMessages = Objects.requireNonNull(
+                messages, "messages must not be null");
         Game checkedGame = Objects.requireNonNull(
                 game, "game must not be null");
+        this.dialogs = Objects.requireNonNull(
+                dialogs, "dialogs must not be null");
         turn = createTurn(checkedGame);
         controller = new BoardController(turn);
-        boardView = new BoardView(
-                checkedGame.getBoard(), this::clickSquare);
+        boardView = new BoardView(checkedGame.getBoard(), this::clickSquare);
         gameStatsView = new GameStatsView(
                 checkedMessages, checkedGame, turn);
         resignButton = createButton(
                 checkedMessages, "game.action.resign", "resign-game");
+        resignButton.addActionListener(
+                event -> requestResignation());
         drawButton = createButton(
                 checkedMessages, "game.action.offerDraw", "offer-draw");
         configurePanel();
@@ -62,6 +70,13 @@ public final class MainView extends JPanel {
         JButton button = new JButton(messages.getString(key));
         button.setName(name);
         return button;
+    }
+
+    private void requestResignation() {
+        if (dialogs.confirmResignation(this)) {
+            turn.resign();
+            gameStatsView.refresh();
+        }
     }
 
     private void clickSquare(Position position) {
