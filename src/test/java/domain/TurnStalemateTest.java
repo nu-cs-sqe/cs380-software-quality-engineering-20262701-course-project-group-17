@@ -104,6 +104,19 @@ public class TurnStalemateTest {
         assertTrue(selection.getHighlights().isEmpty());
     }
 
+    @Test
+    public void click_pieceAfterStalemate_selectsNothing() {
+        Board board = blackStalemateBoard();
+        PieceSelection selection = new PieceSelection(board, rules);
+        Turn turn = new Turn(board, selection);
+        play(turn, at(3, 2), at(2, 1));
+
+        turn.click(at(0, 0));
+
+        assertTrue(selection.getSelected().isEmpty());
+        assertTrue(selection.getHighlights().isEmpty());
+    }
+
     private static void playFoolsMate(Turn turn) {
         play(turn, at(6, 5), at(5, 5));
         play(turn, at(1, 4), at(3, 4));

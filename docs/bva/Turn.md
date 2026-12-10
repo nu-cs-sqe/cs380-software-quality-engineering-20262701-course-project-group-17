@@ -153,5 +153,5 @@ combinations of legal-move availability and check state without duplicating the 
 | TC59 | Black king a8, White king c6, White queen c7; White plays Qc7-c8+ | Black has exactly one legal escape, Ka7; result remains empty | `click_checkWithOneEscape_doesNotEndGame` | :white_check_mark: |
 | TC60 | White king h1 and pawn g2, Black king f3 and queen f4; g2-g3 Qf4xg3 | White is stalemated; result has no winner and reason `STALEMATE` | `click_whiteStalemated_endsInDraw` | :white_check_mark: |
 | TC61 | Qc5-b6 stalemate while the queen was selected | selection and highlights are empty | `click_stalemate_clearsSelectionAndHighlights` | :white_check_mark: |
-| TC62 | after Qc5-b6 stalemate, click Black's king on a8 | nothing becomes selected | `click_pieceAfterStalemate_selectsNothing` | :x: |
+| TC62 | after Qc5-b6 stalemate, click Black's king on a8 | nothing becomes selected | `click_pieceAfterStalemate_selectsNothing` | :white_check_mark: |
 | TC63 | compare all 64 squares after Qc5-b6 with the expected completed position | stalemate detection leaves the final board unchanged | `click_stalemate_keepsFinalBoard` | :x: |
