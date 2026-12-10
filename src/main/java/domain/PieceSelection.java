@@ -1,5 +1,6 @@
 package domain;
 
+import domain.move.*;
 import domain.piece.PieceColor;
 
 import java.util.Objects;
@@ -11,6 +12,10 @@ public class PieceSelection {
     private final LegalMoves legalMoves;
     private Optional<Position> selected = Optional.empty();
     private Set<Position> highlights = Set.of();
+
+    public PieceSelection(Board board) {
+        this(board, new SafeMoves(new CastlingMoves(new PieceMoves()::from)));
+    }
 
     public PieceSelection(Board board, LegalMoves legalMoves) {
         this.board = Objects.requireNonNull(board, "board must not be null");

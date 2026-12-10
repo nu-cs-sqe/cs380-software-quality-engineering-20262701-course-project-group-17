@@ -6,7 +6,7 @@ The controlled endgame fixture suppresses the receiving side's ordinary candidat
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC64 | Standard board, both players develop knight and bishop | default pipeline offers and executes kingside castles for both colors | `click_standardOpening_castlesWithDefaultRules` | :x: |
+| TC64 | Standard board, both players develop knight and bishop | default pipeline offers and executes kingside castles for both colors | `click_standardOpening_castlesWithDefaultRules` | ✅ |
 | TC65 | Both colors have their queenside home pieces and clear paths | each color can castle queenside | `click_clearQueenside_castlesForEitherColor` | :x: |
 | TC66 | White executes a castle | selection clears, Black moves next and neither side gains a capture | `click_castle_completesOneTurnWithoutCapture` | :x: |
 | TC67 | White castle followed by returning White's king and rook to their home squares | selection omits both castle destinations after the earlier castle | `click_afterCastleAndReturn_cannotCastleAgain` | :x: |
