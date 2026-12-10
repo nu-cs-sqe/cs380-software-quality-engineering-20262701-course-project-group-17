@@ -23,6 +23,17 @@ public class BoardCastlingPlacementTest {
         assertTrue(board.hasCastlingRight(WHITE, QUEEN_SIDE));
     }
 
+    @Test
+    public void placePiece_afterHomeRookOverwrite_doesNotRestoreRight() {
+        Board board = new Board();
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        board.placePiece(at(7, 7), new Piece(KNIGHT, BLACK));
+
+        board.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+
+        assertFalse(board.hasCastlingRight(WHITE, KING_SIDE));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
