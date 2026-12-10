@@ -2,7 +2,7 @@
 
 `MoveExecutor` plays one move on a board, including en passant. It's used by `Turn` for the real move and by `SafeMoves` to try a move on a copy, so both handle en passant the same way. It covers part of issue [#23](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/23); the requirements are in [special-moves-in-play.md](../requirements/special-moves-in-play.md).
 
-Its public method is `static Optional<Piece> execute(Board board, Move move)`. It moves the piece and returns the captured piece, if any. When the move is en passant (a pawn moving onto the en passant square the board's last move allows), it also removes the pawn beside it and returns that pawn.
+Its public method is `static Optional<Piece> execute(Board board, Move move)`. It moves the piece and returns the captured piece, if any. An en passant move removes and returns the pawn beside the destination. A castling attempt is validated before it moves the king and rook, then returns an empty capture.
 
 ## Steps 1-3: Input analysis
 | Input | Kind | Values tested |
@@ -34,6 +34,8 @@ See [Castling requirements](../requirements/castling.md). These cases live in `M
 | TC10 | Black e8 to g8, legal kingside castle | moves both pieces to g8/f8 | `execute_blackKingside_movesKingAndRook` | :x: |
 | TC11 | Black e8 to c8, legal queenside castle | moves both pieces to c8/d8 | `execute_blackQueenside_movesKingAndRook` | :x: |
 | TC12 | legal castle after an earlier move | lastMove records king origin and destination | `execute_castle_recordsKingMoveLast` | :x: |
-| TC13 | legal castle | returns no capture and removes both rights for the mover | `execute_castle_returnsNoCaptureAndRevokesRights` | :x: |
+| TC13 | legal castle | returns no capture | `execute_castle_returnsNoCapture` | :x: |
 | TC14 | king makes ordinary one-square move with home rooks present | moves only the king | `execute_ordinaryKingMove_leavesRooksInPlace` | :x: |
 | TC15 | king attempts a same-rank two-file move away from home | rejects the attempt | `execute_offHomeCastleAttempt_rejectsMove` | :x: |
+| TC16 | legal castle with both of the mover's rights initially available | permanently revokes both rights for the mover | `execute_castle_revokesBothRights` | :x: |
+| TC17 | rook moves two files from e1 to g1 | moves only the rook on e1 | `execute_rookMovesTwoFiles_keepsOrdinaryMove` | :x: |

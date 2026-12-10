@@ -8,13 +8,16 @@ The controlled endgame fixture suppresses the receiving side's ordinary candidat
 |----|---------------|-----------------|-------------|--------------|
 | TC64 | Standard board, both players develop knight and bishop | default pipeline offers and executes kingside castles for both colors | `click_standardOpening_castlesWithDefaultRules` | ✅ |
 | TC65 | Both colors have their queenside home pieces and clear paths | each color can castle queenside | `click_clearQueenside_castlesForEitherColor` | :x: |
-| TC66 | White executes a castle | selection clears, Black moves next and neither side gains a capture | `click_castle_completesOneTurnWithoutCapture` | :x: |
+| TC66 | White executes a castle | Black moves next | `click_castle_passesTurnOnce` | :x: |
 | TC67 | White castle followed by returning White's king and rook to their home squares | selection omits both castle destinations after the earlier castle | `click_afterCastleAndReturn_cannotCastleAgain` | :x: |
 | TC68 | Controlled ordinary candidates, Black's only remaining pipeline candidate is g8 | `hasAnyFor` returns true, Turn stays active and g8 is highlighted | `click_onlyCastleCandidate_doesNotEndGame` | :x: |
 | TC69 | Controlled ordinary candidates, e8 is in check | castling is excluded and scan reports checkmate | `click_checkedCastleCandidate_endsInCheckmate` | :x: |
 | TC70 | Controlled ordinary candidates, f8 is attacked | castling is excluded and scan reports stalemate | `click_attackedCastleTransit_endsInStalemate` | :x: |
 | TC71 | Controlled ordinary candidates, g8 is attacked | castling is excluded and scan reports stalemate | `click_attackedCastleDestination_endsInStalemate` | :x: |
 | TC72 | Full pipeline with ordinary and castling moves available | Turn stays active, transit and castle destinations are highlighted | `click_castleAndOrdinaryMoveAvailable_keepsGameActive` | :x: |
+| TC73 | White executes a castle | selection and highlights are empty | `click_castle_clearsSelectionAndHighlights` | :x: |
+| TC74 | White executes a castle | neither side gains a captured piece | `click_castle_preservesCaptureLists` | :x: |
+| TC75 | Full pipeline after White attacks g8 | Black still has ordinary moves, but g8 is absent from highlights | `click_attackedCastle_omitsHighlight` | :x: |
 
 `Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)`, `getCurrentColor()`, `getCapturedBy(PieceColor)`, `resign()`, `agreeToDraw()` and `getResult()`. Captures and `getCapturedBy` were added for issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27). `resign`, `agreeToDraw` and `getResult` were added for issue [#28 feature: resign or agree to a draw](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/28). Blocking clicks once the game is over was added for issue [#29 feature: end the game and start a new one](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/29).
 
