@@ -96,4 +96,20 @@ public class LegalMovesTest {
         assertTrue(legalMoves.hasAnyFor(board, PieceColor.BLACK));
         assertEquals(List.of(white, black), queried);
     }
+
+    @Test
+    public void hasAnyFor_firstMoveFound_stopsScanning() {
+        Board board = new Board();
+        Position first = new Position(0, 0);
+        board.placePiece(first, new Piece(PieceType.ROOK, PieceColor.WHITE));
+        board.placePiece(new Position(0, 1), new Piece(PieceType.ROOK, PieceColor.WHITE));
+        LegalMoves legalMoves = (actual, position) -> {
+            if (!position.equals(first)) {
+                throw new AssertionError("scan must stop after the first legal move");
+            }
+            return Set.of(new Position(1, 0));
+        };
+
+        assertTrue(legalMoves.hasAnyFor(board, PieceColor.WHITE));
+    }
 }
