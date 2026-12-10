@@ -90,20 +90,21 @@ public class Board {
         Piece piece = getPiece(from).orElseThrow(() -> new IllegalArgumentException("from must hold a piece"));
         Optional<Piece> captured = getPiece(to);
         requireNotSameColor(piece, captured);
-        revokeRightsForMove(piece, from);
+        revokeRightsForLoss(piece, from);
+        captured.ifPresent(capturedPiece -> revokeRightsForLoss(capturedPiece, to));
         placePiece(to, piece);
         removePiece(from);
         lastMove = new Move(from, to);
         return captured;
     }
 
-    private void revokeRightsForMove(Piece piece, Position from) {
+    private void revokeRightsForLoss(Piece piece, Position position) {
         if (piece.getType() == PieceType.KING) {
             castlingRights.get(piece.getColor()).clear();
             return;
         }
         if (piece.getType() == PieceType.ROOK) {
-            revokeHomeRookRight(piece, from);
+            revokeHomeRookRight(piece, position);
         }
     }
 
