@@ -119,7 +119,7 @@ public final class CastlingMoves implements LegalMoves {
             return board.getPiece(rookHome).filter(rook::equals).isPresent()
                     && isPathClear(board)
                     && isKingSafeAt(board, transit)
-                    && isKingSafeAt(board, destination);
+                    && isDestinationSafe(board);
         }
 
         private boolean isPathClear(Board board) {
@@ -139,6 +139,12 @@ public final class CastlingMoves implements LegalMoves {
         private void execute(Board board) {
             board.movePiece(rookHome, transit);
             board.movePiece(kingHome, destination);
+        }
+
+        private boolean isDestinationSafe(Board board) {
+            Board afterCastle = board.copy();
+            execute(afterCastle);
+            return !CHECK_DETECTOR.isInCheck(afterCastle, color);
         }
     }
 }

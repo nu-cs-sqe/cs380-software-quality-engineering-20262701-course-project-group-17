@@ -24,7 +24,7 @@ Public reference arguments reject `null` with a message naming the argument. An 
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC45 | Legal White kingside candidate | destination safety checks the board with king and rook in their final positions | `from_castleReady_checksCompleteDestinationPosition` | :x: |
+| TC45 | Legal White kingside candidate | destination safety checks the board with king and rook in their final positions | `from_castleReady_checksCompleteDestinationPosition` | ✅ |
 
 Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilityTest`, `CastlingMovesPathTest`, `CastlingMovesAttackTest` and `CastlingMovesPurityTest` in `src/test/java/domain/move/`.
 
