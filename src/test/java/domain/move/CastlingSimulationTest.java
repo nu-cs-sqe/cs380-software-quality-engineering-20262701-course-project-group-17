@@ -27,6 +27,20 @@ public class CastlingSimulationTest {
         assertCastlePosition(board.latestCopy);
     }
 
+    @Test
+    public void from_castleCandidate_simulatesKingAndRookOnCopy() {
+        RecordingBoard board = castleBoard();
+        SafeMoves rules = new SafeMoves((ignoredBoard, position) -> Set.of(G1));
+
+        assertEquals(Set.of(G1), rules.from(board, E1));
+
+        assertCastlePosition(board.latestCopy);
+        assertEquals(Optional.of(WHITE_KING), board.getPiece(E1));
+        assertEquals(Optional.of(WHITE_ROOK), board.getPiece(H1));
+        assertTrue(board.isEmpty(F1));
+        assertTrue(board.isEmpty(G1));
+    }
+
     private static void assertCastlePosition(Board board) {
         assertEquals(Optional.of(WHITE_KING), board.getPiece(G1));
         assertEquals(Optional.of(WHITE_ROOK), board.getPiece(F1));

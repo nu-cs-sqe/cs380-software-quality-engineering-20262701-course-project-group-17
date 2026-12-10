@@ -4,7 +4,7 @@
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC14 | Controlled candidate g1 for a castle-ready White king | simulation copy has king and rook in final positions, original board stays unchanged | `from_castleCandidate_simulatesKingAndRookOnCopy` | :x: |
+| TC14 | Controlled candidate g1 for a castle-ready White king | simulation copy has king and rook in final positions, original board stays unchanged | `from_castleCandidate_simulatesKingAndRookOnCopy` | ✅ |
 
 `SafeMoves` finishes the move-legality part of issue
 [#48 feature: detect check](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/48).
