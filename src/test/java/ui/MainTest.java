@@ -205,6 +205,8 @@ public class MainTest {
                     {"game.captured", "TAKEN {0} / {1}"},
                     {"game.none", "nothing"},
                     {"game.status.playing", "PLAYING"},
+                    {"game.action.resign", "RESIGN"},
+                    {"game.action.offerDraw", "OFFER DRAW"},
             };
         }
     }

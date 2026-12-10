@@ -118,6 +118,18 @@ public class MainViewTest {
         });
     }
 
+    @Test
+    public void constructor_game_displaysEndGameControls()
+            throws Exception {
+        onEdt(() -> {
+            MainView view = new MainView(
+                    new TestMessages(), new Game("Alice", "Bob"));
+
+            assertButtonText(view, "resign-game", "RESIGN");
+            assertButtonText(view, "offer-draw", "OFFER DRAW");
+        });
+    }
+
     private static JButton square(
             Container root, int row, int col) {
         return component(
@@ -133,6 +145,13 @@ public class MainViewTest {
                         root,
                         JLabel.class,
                         name).getText());
+    }
+
+    private static void assertButtonText(
+            Container root, String name, String expected) {
+        assertEquals(
+                expected,
+                component(root, JButton.class, name).getText());
     }
 
     private static <T extends Component> T component(
@@ -181,6 +200,8 @@ public class MainViewTest {
                     {"game.captured", "TAKEN {0} / {1}"},
                     {"game.none", "nothing"},
                     {"game.status.playing", "PLAYING"},
+                    {"game.action.resign", "RESIGN"},
+                    {"game.action.offerDraw", "OFFER DRAW"},
             };
         }
     }
