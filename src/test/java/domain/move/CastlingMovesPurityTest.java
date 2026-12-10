@@ -1,6 +1,7 @@
 package domain.move;
 
 import domain.Board;
+import domain.Move;
 import domain.Position;
 import domain.piece.Piece;
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,7 @@ import static domain.piece.PieceColor.WHITE;
 import static domain.piece.PieceType.KING;
 import static domain.piece.PieceType.ROOK;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 public class CastlingMovesPurityTest {
     private final CastlingMoves moves = new CastlingMoves((board, position) -> Set.of());
@@ -26,6 +28,16 @@ public class CastlingMovesPurityTest {
         moves.from(board, at(7, 4));
 
         assertEquals(before, snapshot(board));
+    }
+
+    @Test
+    public void from_castleQuery_leavesLastMoveUnchanged() {
+        Board board = boardWithLastMoveAndMixedRights();
+        Move before = board.getLastMove().orElseThrow();
+
+        moves.from(board, at(7, 4));
+
+        assertSame(before, board.getLastMove().orElseThrow());
     }
 
     private static Board boardWithLastMoveAndMixedRights() {

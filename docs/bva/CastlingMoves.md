@@ -90,7 +90,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC39 | castle query on a board with a last move and mixed rights | all 64 squares unchanged | `from_castleQuery_leavesEverySquareUnchanged` | ✅ |
-| TC40 | same query | last move unchanged | `from_castleQuery_leavesLastMoveUnchanged` | :x: |
+| TC40 | same query | last move unchanged | `from_castleQuery_leavesLastMoveUnchanged` | ✅ |
 | TC41 | same query | all four rights unchanged | `from_castleQuery_leavesRightsUnchanged` | :x: |
 
 ### Independent input validation
