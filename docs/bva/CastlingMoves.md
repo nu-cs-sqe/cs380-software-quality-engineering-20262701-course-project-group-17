@@ -83,7 +83,7 @@ Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilit
 | TC35 | castling rook's square is attacked | castling remains available | `from_rookSquareAttacked_keepsCastle` | ✅ |
 | TC36 | queenside b-file square is attacked | queenside remains available | `from_queenSideBFileAttacked_keepsCastle` | ✅ |
 | TC37 | transit is attacked by the enemy king | omits castling | `from_transitAttackedByEnemyKing_omitsCastle` | ✅ |
-| TC38 | the transit attacker is pinned to its king | omits castling under pseudo-attack semantics | `from_transitAttackerPinned_omitsCastle` | :x: |
+| TC38 | the transit attacker is pinned to its king | omits castling under pseudo-attack semantics | `from_transitAttackerPinned_omitsCastle` | ✅ |
 
 ### Query postconditions
 
