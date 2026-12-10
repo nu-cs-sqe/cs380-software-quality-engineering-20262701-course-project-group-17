@@ -330,6 +330,18 @@ public class BoardCastlingRightsTest {
         assertFalse(copy.hasCastlingRight(WHITE, KING_SIDE));
     }
 
+    @Test
+    public void copy_moveOnOriginal_leavesCopyRightsUnchanged() {
+        Board original = new Board();
+        original.placePiece(at(7, 7), new Piece(ROOK, WHITE));
+        Board copy = original.copy();
+
+        original.movePiece(at(7, 7), at(6, 7));
+
+        assertFalse(original.hasCastlingRight(WHITE, KING_SIDE));
+        assertTrue(copy.hasCastlingRight(WHITE, KING_SIDE));
+    }
+
     private static Position at(int row, int col) {
         return new Position(row, col);
     }
