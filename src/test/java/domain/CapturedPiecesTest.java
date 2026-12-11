@@ -117,4 +117,14 @@ public class CapturedPiecesTest {
         assertEquals(0, capturedPieces.getMaterialAdvantage(PieceColor.WHITE));
         assertEquals(0, capturedPieces.getMaterialAdvantage(PieceColor.BLACK));
     }
+
+    @Test
+    public void getMaterialAdvantage_whiteCapturesKnight_whiteAheadByThree() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        capturedPieces.add(BLACK_KNIGHT);
+
+        assertEquals(3, capturedPieces.getMaterialAdvantage(PieceColor.WHITE));
+        assertEquals(-3, capturedPieces.getMaterialAdvantage(PieceColor.BLACK));
+    }
 }
