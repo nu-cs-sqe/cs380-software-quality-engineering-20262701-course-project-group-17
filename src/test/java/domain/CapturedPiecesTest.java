@@ -151,4 +151,14 @@ public class CapturedPiecesTest {
         assertEquals(0, capturedPieces.getMaterialAdvantage(PieceColor.WHITE));
         assertEquals(0, capturedPieces.getMaterialAdvantage(PieceColor.BLACK));
     }
+
+    @Test
+    public void getMaterialAdvantage_nullColor_throwsNullPointerException() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        NullPointerException exception = assertThrows(NullPointerException.class,
+                () -> capturedPieces.getMaterialAdvantage(null));
+
+        assertEquals("color must not be null", exception.getMessage());
+    }
 }
