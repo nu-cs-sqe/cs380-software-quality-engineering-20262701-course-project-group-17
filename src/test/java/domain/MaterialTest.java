@@ -26,4 +26,9 @@ public class MaterialTest {
     public void valueOf_queen_isNine() {
         assertEquals(9, Material.valueOf(QUEEN));
     }
+
+    @Test
+    public void valueOf_king_isZero() {
+        assertEquals(0, Material.valueOf(KING));
+    }
 }
