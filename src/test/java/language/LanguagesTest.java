@@ -8,12 +8,23 @@ import static java.util.Locale.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LanguagesTest {
+    private static final Languages ENGLISH_AND_CHINESE = new Languages(List.of(ENGLISH, CHINESE));
+
     @Test
-    public void standard_supportedLanguages_englishFirstThenChinese() {
+    public void standard_configuredLanguages_englishIsTheDefaultAndChineseIsListed() {
         Languages languages = Languages.standard();
 
-        assertEquals(List.of(ENGLISH, CHINESE), languages.getSupported());
         assertEquals(ENGLISH, languages.getDefault());
+        assertTrue(languages.getSupported().contains(CHINESE));
+    }
+
+    @Test
+    public void standard_everyConfiguredLanguage_hasItsOwnMessagesBundle() {
+        Languages languages = Languages.standard();
+
+        for (Locale locale : languages.getSupported()) {
+            assertEquals(locale.getLanguage(), languages.messagesFor(locale).getLocale().getLanguage());
+        }
     }
 
     @Test
@@ -82,32 +93,32 @@ public class LanguagesTest {
 
     @Test
     public void resolve_supportedLocale_returnsIt() {
-        assertEquals(ENGLISH, Languages.standard().resolve(ENGLISH));
+        assertEquals(ENGLISH, ENGLISH_AND_CHINESE.resolve(ENGLISH));
     }
 
     @Test
     public void resolve_secondSupportedLocale_returnsIt() {
-        assertEquals(CHINESE, Languages.standard().resolve(CHINESE));
+        assertEquals(CHINESE, ENGLISH_AND_CHINESE.resolve(CHINESE));
     }
 
     @Test
     public void resolve_sameLanguageWithRegion_returnsSupportedLocale() {
-        assertEquals(CHINESE, Languages.standard().resolve(SIMPLIFIED_CHINESE));
+        assertEquals(CHINESE, ENGLISH_AND_CHINESE.resolve(SIMPLIFIED_CHINESE));
     }
 
     @Test
     public void resolve_unsupportedLocale_fallsBackToDefault() {
-        assertEquals(ENGLISH, Languages.standard().resolve(FRENCH));
+        assertEquals(ENGLISH, ENGLISH_AND_CHINESE.resolve(FRENCH));
     }
 
     @Test
     public void resolve_rootLocale_fallsBackToDefault() {
-        assertEquals(ENGLISH, Languages.standard().resolve(ROOT));
+        assertEquals(ENGLISH, ENGLISH_AND_CHINESE.resolve(ROOT));
     }
 
     @Test
     public void resolve_nullLocale_throwsNullPointerException() {
-        Languages languages = Languages.standard();
+        Languages languages = ENGLISH_AND_CHINESE;
 
         NullPointerException exception = assertThrows(
                 NullPointerException.class,
@@ -118,14 +129,14 @@ public class LanguagesTest {
 
     @Test
     public void messagesFor_english_loadsEnglishMessages() {
-        ResourceBundle messages = Languages.standard().messagesFor(ENGLISH);
+        ResourceBundle messages = ENGLISH_AND_CHINESE.messagesFor(ENGLISH);
 
         assertEquals("Chess", messages.getString("welcome.title"));
     }
 
     @Test
     public void messagesFor_chinese_loadsChineseMessages() {
-        ResourceBundle messages = Languages.standard().messagesFor(CHINESE);
+        ResourceBundle messages = ENGLISH_AND_CHINESE.messagesFor(CHINESE);
 
         assertEquals("国际象棋", messages.getString("welcome.title"));
     }
@@ -135,7 +146,7 @@ public class LanguagesTest {
         Locale computerLocale = Locale.getDefault();
         Locale.setDefault(CHINESE);
         try {
-            ResourceBundle messages = Languages.standard().messagesFor(FRENCH);
+            ResourceBundle messages = ENGLISH_AND_CHINESE.messagesFor(FRENCH);
 
             assertEquals("Chess", messages.getString("welcome.title"));
         } finally {
@@ -145,7 +156,7 @@ public class LanguagesTest {
 
     @Test
     public void displayName_supportedLocales_namesEachInItsOwnLanguage() {
-        Languages languages = Languages.standard();
+        Languages languages = ENGLISH_AND_CHINESE;
 
         assertEquals("English", languages.displayName(ENGLISH));
         assertEquals("中文", languages.displayName(CHINESE));
@@ -153,6 +164,6 @@ public class LanguagesTest {
 
     @Test
     public void displayName_unsupportedLocale_namesTheDefault() {
-        assertEquals("English", Languages.standard().displayName(FRENCH));
+        assertEquals("English", ENGLISH_AND_CHINESE.displayName(FRENCH));
     }
 }
