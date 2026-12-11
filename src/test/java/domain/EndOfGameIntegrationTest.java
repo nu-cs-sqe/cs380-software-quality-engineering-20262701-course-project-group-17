@@ -1,18 +1,23 @@
 package domain;
 
+import domain.piece.Piece;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static domain.piece.PieceColor.BLACK;
+import static domain.piece.PieceColor.WHITE;
+import static domain.piece.PieceType.KNIGHT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class EndOfGameIntegrationTest {
+    private Board board;
     private Turn turn;
 
     @BeforeEach
     public void setUp() {
-        Board board = Board.createStandard();
+        board = Board.createStandard();
         turn = new Turn(board, new PieceSelection(board));
     }
 
@@ -42,6 +47,19 @@ public class EndOfGameIntegrationTest {
         GameResult result = turn.getResult().orElseThrow();
         assertEquals(EndReason.RESIGNATION, result.getReason());
         assertEquals(BLACK, result.getWinner().orElseThrow());
+    }
+
+    @Test
+    public void resignMidGame_noFurtherMoveAccepted() {
+        playOpening();
+        turn.resign();
+        GameResult result = turn.getResult().orElseThrow();
+
+        play("g1", "f3");
+
+        assertEquals(new Piece(KNIGHT, WHITE), board.getPiece(square("g1")).orElseThrow());
+        assertTrue(board.isEmpty(square("f3")));
+        assertSame(result, turn.getResult().orElseThrow());
     }
 
     private void playOpening() {
