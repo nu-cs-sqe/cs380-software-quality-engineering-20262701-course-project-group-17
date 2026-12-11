@@ -2,11 +2,18 @@ package domain;
 
 import domain.piece.PieceType;
 
+import java.util.*;
+
 public final class Material {
+    private static final Map<PieceType, Integer> VALUES = new EnumMap<>(Map.of(
+            PieceType.PAWN, 1,
+            PieceType.KNIGHT, 3,
+            PieceType.BISHOP, 3));
+
     private Material() {
     }
 
     public static int valueOf(PieceType type) {
-        return 1;
+        return VALUES.get(type);
     }
 }
