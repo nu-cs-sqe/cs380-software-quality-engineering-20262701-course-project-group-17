@@ -33,3 +33,14 @@ All tests are in `src/test/java/domain/CapturedPiecesTest.java`.
 | TC8 | add a black pawn, a white queen, then a black knight | `getCapturedBy(WHITE)` is [black pawn, black knight], in capture order | `add_piecesOfBothColors_keepsCaptureOrder` | ✅ |
 | TC9 | add two equal black pawns | `getCapturedBy(WHITE)` has 2 pieces | `add_twoEqualPieces_keepsBoth` | ✅ |
 | TC10 | `add(null)` | `NullPointerException`: "piece must not be null" | `add_nullPiece_throwsNullPointerException` | ✅ |
+
+### Method under test: `getMaterialAdvantage(PieceColor color)`
+Added for the material score, our invented feature ([material-score.md](../requirements/material-score.md)). The advantage is the value of what `color` has captured minus the value of what the opponent has captured. The point values come from [Material.md](Material.md).
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC11 | nothing added | 0 for `WHITE` and 0 for `BLACK` | `getMaterialAdvantage_nothingCaptured_isEven` | :x: |
+| TC12 | add a black knight | 3 for `WHITE` and -3 for `BLACK` | `getMaterialAdvantage_whiteCapturesKnight_whiteAheadByThree` | :x: |
+| TC13 | add a black knight, then a white rook | -2 for `WHITE` and 2 for `BLACK` | `getMaterialAdvantage_blackCapturesMore_blackAhead` | :x: |
+| TC14 | add a black knight, a white rook, then a black pawn and a black pawn | 0 for both: 3 + 1 + 1 against 5 | `getMaterialAdvantage_equalValueCaptured_isEven` | :x: |
+| TC15 | `getMaterialAdvantage(null)` | `NullPointerException`: "color must not be null" | `getMaterialAdvantage_nullColor_throwsNullPointerException` | :x: |

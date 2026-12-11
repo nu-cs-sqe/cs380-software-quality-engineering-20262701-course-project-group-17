@@ -174,3 +174,12 @@ combinations of legal-move availability and check state without duplicating the 
 | TC61 | Qc5-b6 stalemate while the queen was selected | selection and highlights are empty | `click_stalemate_clearsSelectionAndHighlights` | :white_check_mark: |
 | TC62 | after Qc5-b6 stalemate, click Black's king on a8 | nothing becomes selected | `click_pieceAfterStalemate_selectsNothing` | :white_check_mark: |
 | TC63 | compare all 64 squares after Qc5-b6 with the expected completed position | stalemate detection leaves the final board unchanged | `click_stalemate_keepsFinalBoard` | :white_check_mark: |
+
+### Material score (our invented feature)
+
+`getMaterialAdvantage(PieceColor)` passes the question on to the turn's `CapturedPieces`, the same way `getCapturedBy` does. See [material-score.md](../requirements/material-score.md). The tests are in `src/test/java/domain/TurnMaterialTest.java` and play real moves with real `SafeMoves`.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC76 | a new game | 0 for `WHITE` and 0 for `BLACK` | `getMaterialAdvantage_newGame_isEven` | :x: |
+| TC77 | 1. e4 d5 2. exd5 (White captures a pawn) | 1 for `WHITE` and -1 for `BLACK` | `getMaterialAdvantage_afterWhiteCapturesPawn_whiteAheadByOne` | :x: |
