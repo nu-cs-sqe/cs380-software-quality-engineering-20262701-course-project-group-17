@@ -98,4 +98,9 @@ public class PieceTest {
         assertEquals(WHITE, promotedQueen.getColor());
         assertTrue(promotedQueen.isPromoted());
     }
+
+    @Test
+    public void isPromoted_ordinaryPiece_returnsFalse() {
+        assertFalse(new Piece(QUEEN, WHITE).isPromoted());
+    }
 }
