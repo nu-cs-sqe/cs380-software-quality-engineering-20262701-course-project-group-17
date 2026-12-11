@@ -1,6 +1,7 @@
 package ui;
 
 import domain.*;
+import domain.piece.*;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
@@ -43,13 +44,65 @@ public class MainViewCastlingTest {
         });
     }
 
+    @Test
+    public void clickSquare_kingThatCanCastle_highlightsCastlingSquare() throws Exception {
+        onEdt(() -> {
+            MainView view = viewWithEmptySquares(5, 6);
+
+            clickSquare(view, KING_COLUMN);
+
+            assertTrue(isHighlighted(view, 6));
+            assertTrue(isHighlighted(view, 5));
+        });
+    }
+
+    @Test
+    public void clickSquare_castlingThroughCheck_isNotHighlighted() throws Exception {
+        onEdt(() -> {
+            Game game = gameWithEmptySquares(5, 6);
+            game.getBoard().removePiece(new Position(6, 5));
+            game.getBoard().placePiece(new Position(5, 5), new Piece(PieceType.ROOK, PieceColor.BLACK));
+            MainView view = viewOf(game);
+
+            clickSquare(view, KING_COLUMN);
+
+            assertFalse(isHighlighted(view, 6));
+            assertFalse(isHighlighted(view, 5));
+        });
+    }
+
+    @Test
+    public void clickSquare_afterCastling_clearsHighlights() throws Exception {
+        onEdt(() -> {
+            MainView view = viewWithEmptySquares(5, 6);
+
+            clickSquare(view, KING_COLUMN);
+            clickSquare(view, 6);
+
+            assertFalse(isHighlighted(view, 6));
+            assertFalse(isHighlighted(view, 5));
+        });
+    }
+
     private static MainView viewWithEmptySquares(int... homeRowColumns) {
+        return viewOf(gameWithEmptySquares(homeRowColumns));
+    }
+
+    private static Game gameWithEmptySquares(int... homeRowColumns) {
         Game game = new Game("Alice", "Bob");
         for (int column : homeRowColumns) {
             game.getBoard().removePiece(new Position(WHITE_HOME_ROW, column));
         }
+        return game;
+    }
+
+    private static MainView viewOf(Game game) {
         ResourceBundle messages = ResourceBundle.getBundle("messages", Locale.ENGLISH);
         return new MainView(messages, game);
+    }
+
+    private static boolean isHighlighted(MainView view, int column) {
+        return BoardView.HIGHLIGHT_SQUARE.equals(square(view, column).getBackground());
     }
 
     private static void clickSquare(MainView view, int column) {
