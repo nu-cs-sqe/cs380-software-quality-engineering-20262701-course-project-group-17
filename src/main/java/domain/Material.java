@@ -10,7 +10,8 @@ public final class Material {
             PieceType.KNIGHT, 3,
             PieceType.BISHOP, 3,
             PieceType.ROOK, 5,
-            PieceType.QUEEN, 9));
+            PieceType.QUEEN, 9,
+            PieceType.KING, 0));
 
     private Material() {
     }
