@@ -2,21 +2,33 @@ package domain;
 
 import domain.piece.*;
 
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public class Board {
     private static final int BLACK_BACK_RANK_ROW = 0;
     private static final int BLACK_PAWN_ROW = 1;
     private static final int WHITE_PAWN_ROW = 6;
     private static final int WHITE_BACK_RANK_ROW = 7;
+    private static final Map<PieceColor, Map<Position, CastlingSide>> ROOK_HOME_SIDES = Map.of(
+            PieceColor.WHITE, Map.of(
+                    new Position(7, 0), CastlingSide.QUEEN_SIDE,
+                    new Position(7, 7), CastlingSide.KING_SIDE),
+            PieceColor.BLACK, Map.of(
+                    new Position(0, 0), CastlingSide.QUEEN_SIDE,
+                    new Position(0, 7), CastlingSide.KING_SIDE));
     private static final PieceType[] BACK_RANK = {
         PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
         PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
     };
 
     private final Piece[][] grid = new Piece[Position.BOARD_SIZE][Position.BOARD_SIZE];
+    private final Map<PieceColor, EnumSet<CastlingSide>> castlingRights = new EnumMap<>(PieceColor.class);
     private Move lastMove;
+
+    public Board() {
+        castlingRights.put(PieceColor.WHITE, EnumSet.allOf(CastlingSide.class));
+        castlingRights.put(PieceColor.BLACK, EnumSet.allOf(CastlingSide.class));
+    }
 
     public static Board createStandard() {
         Board board = new Board();
@@ -45,11 +57,21 @@ public class Board {
             copy.grid[row] = grid[row].clone();
         }
         copy.lastMove = lastMove;
+        copy.castlingRights.put(PieceColor.WHITE,
+                EnumSet.copyOf(castlingRights.get(PieceColor.WHITE)));
+        copy.castlingRights.put(PieceColor.BLACK,
+                EnumSet.copyOf(castlingRights.get(PieceColor.BLACK)));
         return copy;
     }
 
     public Optional<Move> getLastMove() {
         return Optional.ofNullable(lastMove);
+    }
+
+    public boolean hasCastlingRight(PieceColor color, CastlingSide side) {
+        Objects.requireNonNull(color, "color must not be null");
+        Objects.requireNonNull(side, "side must not be null");
+        return castlingRights.get(color).contains(side);
     }
 
     public boolean isEmpty(Position position) {
@@ -64,6 +86,7 @@ public class Board {
     public void placePiece(Position position, Piece piece) {
         Objects.requireNonNull(position, "position must not be null");
         Objects.requireNonNull(piece, "piece must not be null");
+        losePieceAt(position);
         grid[position.getRow()][position.getCol()] = piece;
     }
 
@@ -72,10 +95,26 @@ public class Board {
         Piece piece = getPiece(from).orElseThrow(() -> new IllegalArgumentException("from must hold a piece"));
         Optional<Piece> captured = getPiece(to);
         requireNotSameColor(piece, captured);
-        placePiece(to, piece);
-        removePiece(from);
+        losePieceAt(to);
+        losePieceAt(from);
+        grid[to.getRow()][to.getCol()] = piece;
         lastMove = new Move(from, to);
         return captured;
+    }
+
+    private void revokeRightsForLoss(Piece piece, Position position) {
+        if (piece.getType() == PieceType.KING) {
+            castlingRights.get(piece.getColor()).clear();
+            return;
+        }
+        if (piece.getType() == PieceType.ROOK) {
+            revokeHomeRookRight(piece, position);
+        }
+    }
+
+    private void revokeHomeRookRight(Piece piece, Position position) {
+        Optional.ofNullable(ROOK_HOME_SIDES.get(piece.getColor()).get(position))
+                .ifPresent(castlingRights.get(piece.getColor())::remove);
     }
 
     private static void requireDifferentPositions(Position from, Position to) {
@@ -93,8 +132,13 @@ public class Board {
     }
 
     public Optional<Piece> removePiece(Position position) {
-        Optional<Piece> removed = getPiece(position);
+        return losePieceAt(position);
+    }
+
+    private Optional<Piece> losePieceAt(Position position) {
+        Optional<Piece> lost = getPiece(position);
+        lost.ifPresent(piece -> revokeRightsForLoss(piece, position));
         grid[position.getRow()][position.getCol()] = null;
-        return removed;
+        return lost;
     }
 }
