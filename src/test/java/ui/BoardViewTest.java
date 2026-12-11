@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.awt.*;
 import java.util.Arrays;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
@@ -153,10 +154,36 @@ public class BoardViewTest {
             board.movePiece(
                     new Position(6, 4), new Position(4, 4));
 
-            view.refresh();
+            view.refresh(Set.of());
 
             assertEquals("", square(view, 6, 4).getText());
             assertEquals("♙", square(view, 4, 4).getText());
+        });
+    }
+
+    @Test
+    public void refresh_highlights_colorsOnlyThoseSquares() throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(Board.createStandard());
+            Color plainDark = square(view, 7, 4).getBackground();
+
+            view.refresh(Set.of(new Position(7, 6)));
+
+            assertEquals(BoardView.HIGHLIGHT_SQUARE, square(view, 7, 6).getBackground());
+            assertEquals(plainDark, square(view, 7, 4).getBackground());
+        });
+    }
+
+    @Test
+    public void refresh_highlightsCleared_restoresSquareColors() throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(Board.createStandard());
+            Color plainDark = square(view, 7, 4).getBackground();
+            view.refresh(Set.of(new Position(7, 6)));
+
+            view.refresh(Set.of());
+
+            assertEquals(plainDark, square(view, 7, 6).getBackground());
         });
     }
 
