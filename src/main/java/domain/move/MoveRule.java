@@ -1,7 +1,6 @@
 package domain.move;
 
-import domain.Board;
-import domain.Position;
+import domain.*;
 import domain.piece.PieceColor;
 
 import java.util.Set;

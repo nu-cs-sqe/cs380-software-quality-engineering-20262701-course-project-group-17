@@ -1,13 +1,9 @@
 package domain.move;
 
-import domain.Board;
-import domain.Direction;
-import domain.Position;
+import domain.*;
 import domain.piece.PieceColor;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 final class JumpRule implements MoveRule {

@@ -1,15 +1,9 @@
 package domain.move;
 
-import domain.Board;
-import domain.Direction;
-import domain.Move;
-import domain.Position;
-import domain.piece.Piece;
-import domain.piece.PieceColor;
-import domain.piece.PieceType;
+import domain.*;
+import domain.piece.*;
 
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public final class EnPassant {
     private static final int DOUBLE_STEP = 2;

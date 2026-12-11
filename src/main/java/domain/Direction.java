@@ -1,8 +1,7 @@
 package domain;
 
 import java.util.List;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.stream.*;
 
 public final class Direction {
     public static final List<Direction> ORTHOGONAL = List.of(

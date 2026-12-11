@@ -1,16 +1,9 @@
 package domain.move;
 
-import domain.Board;
-import domain.Position;
-import domain.piece.Piece;
-import domain.piece.PieceType;
+import domain.*;
+import domain.piece.*;
 
-import java.util.EnumMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 public final class PieceMoves {
     private final Map<PieceType, MoveRule> rules = new EnumMap<>(PieceType.class);
