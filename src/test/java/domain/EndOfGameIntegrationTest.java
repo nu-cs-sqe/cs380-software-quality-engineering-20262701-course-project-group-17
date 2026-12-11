@@ -13,12 +13,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class EndOfGameIntegrationTest {
     private Board board;
+    private PieceSelection selection;
     private Turn turn;
 
     @BeforeEach
     public void setUp() {
         board = Board.createStandard();
-        turn = new Turn(board, new PieceSelection(board));
+        selection = new PieceSelection(board);
+        turn = new Turn(board, selection);
     }
 
     @Test
@@ -70,6 +72,20 @@ public class EndOfGameIntegrationTest {
         GameResult result = turn.getResult().orElseThrow();
         assertEquals(EndReason.AGREEMENT, result.getReason());
         assertTrue(result.getWinner().isEmpty());
+    }
+
+    @Test
+    public void foolsMate_clickPieceAfterwards_selectsNothing() {
+        playFoolsMate();
+
+        assertClickSelectsNothing("a2");
+    }
+
+    private void assertClickSelectsNothing(String name) {
+        turn.click(square(name));
+
+        assertTrue(selection.getSelected().isEmpty());
+        assertTrue(selection.getHighlights().isEmpty());
     }
 
     private void playOpening() {

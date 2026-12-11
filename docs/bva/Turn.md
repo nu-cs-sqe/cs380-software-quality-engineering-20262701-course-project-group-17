@@ -30,7 +30,7 @@ These cases come from issue [#73 feature: integration test the end of a game](ht
 | TC78 | e4 e5, then White resigns | result is a `BLACK` win by `RESIGNATION` | `resignMidGame_opponentWins` | :white_check_mark: |
 | TC79 | e4 e5, White resigns, then White tries Nf3 | board is unchanged and the result stays the same | `resignMidGame_noFurtherMoveAccepted` | :white_check_mark: |
 | TC80 | e4 e5, then both agree to a draw | result is an `AGREEMENT` draw with no winner | `agreeToDrawMidGame_endsInDraw` | :white_check_mark: |
-| TC81 | after Fool's Mate, click White's a2 pawn | nothing is selected or highlighted | `foolsMate_clickPieceAfterwards_selectsNothing` | :x: |
+| TC81 | after Fool's Mate, click White's a2 pawn | nothing is selected or highlighted | `foolsMate_clickPieceAfterwards_selectsNothing` | :white_check_mark: |
 | TC82 | after the Loyd stalemate, click Black's king on g6 | nothing is selected or highlighted | `loydStalemate_clickPieceAfterwards_selectsNothing` | :x: |
 | TC83 | after White resigns, click White's g1 knight | nothing is selected or highlighted | `resignMidGame_clickPieceAfterwards_selectsNothing` | :x: |
 | TC84 | after a draw is agreed, click White's g1 knight | nothing is selected or highlighted | `agreeToDrawMidGame_clickPieceAfterwards_selectsNothing` | :x: |
