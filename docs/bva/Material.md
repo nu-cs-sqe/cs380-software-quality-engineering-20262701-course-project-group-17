@@ -19,7 +19,7 @@ All tests will be in `src/test/java/domain/MaterialTest.java`.
 |----|---------------|-----------------|-------------|--------------|
 | TC1 | `PAWN` | 1 | `valueOf_pawn_isOne` | :white_check_mark: |
 | TC2 | `KNIGHT` and `BISHOP` | 3 each | `valueOf_minorPieces_areThree` | :white_check_mark: |
-| TC3 | `ROOK` | 5 | `valueOf_rook_isFive` | :x: |
+| TC3 | `ROOK` | 5 | `valueOf_rook_isFive` | :white_check_mark: |
 | TC4 | `QUEEN` | 9 | `valueOf_queen_isNine` | :x: |
 | TC5 | `KING` | 0 | `valueOf_king_isZero` | :x: |
 | TC6 | `null` | `NullPointerException`: "type must not be null" | `valueOf_nullType_throwsNullPointerException` | :x: |
