@@ -9,6 +9,7 @@ public final class CastlingMoves implements LegalMoves {
     private static final int BLACK_HOME_ROW = 0;
     private static final int WHITE_HOME_ROW = 7;
     private static final int KING_HOME_COLUMN = 4;
+    private static final int CASTLING_DISTANCE = 2;
     private static final int QUEEN_ROOK_HOME_COLUMN = 0;
     private static final int KING_ROOK_HOME_COLUMN = 7;
     private static final int KING_SIDE_TRANSIT_COLUMN = 5;
@@ -39,6 +40,27 @@ public final class CastlingMoves implements LegalMoves {
 
     public CastlingMoves(LegalMoves candidates) {
         this.candidates = Objects.requireNonNull(candidates, "candidates must not be null");
+    }
+
+    static boolean executeIfCastling(Board board, Move move) {
+        if (!isCastlingAttempt(board, move)) {
+            return false;
+        }
+        Castle readyCastle = CASTLES.stream()
+                .filter(castle -> castle.destination.equals(move.getTo()))
+                .filter(castle -> castle.isReady(board, move.getFrom()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("move is not a legal castle"));
+        readyCastle.execute(board);
+        return true;
+    }
+
+    private static boolean isCastlingAttempt(Board board, Move move) {
+        Position from = move.getFrom();
+        Position to = move.getTo();
+        return from.getRow() == to.getRow()
+                && Math.abs(to.getCol() - from.getCol()) == CASTLING_DISTANCE
+                && board.getPiece(from).filter(piece -> piece.getType() == PieceType.KING).isPresent();
     }
 
     @Override
@@ -97,7 +119,7 @@ public final class CastlingMoves implements LegalMoves {
             return board.getPiece(rookHome).filter(rook::equals).isPresent()
                     && isPathClear(board)
                     && isKingSafeAt(board, transit)
-                    && isKingSafeAt(board, destination);
+                    && isDestinationSafe(board);
         }
 
         private boolean isPathClear(Board board) {
@@ -112,6 +134,17 @@ public final class CastlingMoves implements LegalMoves {
             Board afterMove = board.copy();
             afterMove.movePiece(kingHome, position);
             return !CHECK_DETECTOR.isInCheck(afterMove, color);
+        }
+
+        private void execute(Board board) {
+            board.movePiece(rookHome, transit);
+            board.movePiece(kingHome, destination);
+        }
+
+        private boolean isDestinationSafe(Board board) {
+            Board afterCastle = board.copy();
+            execute(afterCastle);
+            return !CHECK_DETECTOR.isInCheck(afterCastle, color);
         }
     }
 }

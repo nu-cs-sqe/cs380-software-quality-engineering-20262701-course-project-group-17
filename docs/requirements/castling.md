@@ -29,7 +29,9 @@ As a player, I want to castle when all conditions are satisfied, so that I can p
 - `Board.copy()` preserves all four rights and later changes to either board do not change the other.
 - Asking for castling candidates does not change any square, the last move, or any castling right.
 - Castling candidates decorate the existing candidate source, preserving ordinary moves without duplicates.
-- A legal castle ultimately moves the king and rook as one move, records the king move as the board's last move, captures nothing and passes the turn once.
+- A legal castle moves the king and rook as one move, records the king move as the board's last move, captures nothing and passes the turn once.
+- Selection and end-game scanning use the same rules. An available castle counts as a legal move, and a castle blocked by check or an attack on the king's path is omitted from both.
+- A rejected direct castling attempt leaves both pieces, the last move and castling rights intact.
 
 ## Use Case: List Castling Candidates
 
@@ -62,15 +64,16 @@ The legal-move pipeline, asking for moves from a selected square.
 ## Use Case: Execute Castling
 
 1. The player chooses a castling destination supplied by the complete legal-move pipeline.
-2. The system moves the corresponding rook and king in one execution.
+2. The system verifies the castle and moves the corresponding rook and king in one execution.
 3. The board records the king's two-square move as the last move.
-4. No captured piece is recorded and the turn changes once.
+4. Selection and highlights clear, the capture list stays the same, and the turn changes once.
 
 ## Delivery Scope
 
 - `feature/castling-rules` adds these requirements, BVA and design; permanent Board history; and read-only castling candidate rules.
-- `feature/castling-integration` executes both pieces and connects the same legal-move pipeline to simulation, selection, end-game scanning, Turn and the available UI composition root.
+- `feature/castling-integration` executes both pieces and connects the same legal-move pipeline to simulation, selection, end-game scanning and Turn.
+- Swing wiring and its click-through acceptance tests are pending the gameplay composition root from PR #64. The UI must highlight only legal castling destinations, show both pieces at their new squares after a castle and reflect one turn change.
 
 ## Out of Scope for the Rules PR
 
-The rules PR does not move the rook, change `Turn`, or import unrelated Swing work. Those integrations belong to the second stacked PR.
+Rook execution and the shared gameplay pipeline belong to the second stacked PR. Swing wiring follows once the composition root is available.

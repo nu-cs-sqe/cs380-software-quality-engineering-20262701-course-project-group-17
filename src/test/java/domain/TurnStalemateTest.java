@@ -18,7 +18,7 @@ public class TurnStalemateTest {
     @Test
     public void click_blackStalemated_endsInDraw() {
         Board board = blackStalemateBoard();
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(3, 2), at(2, 1));
 
@@ -35,7 +35,7 @@ public class TurnStalemateTest {
         board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
         board.placePiece(at(2, 2), piece(PieceType.KING, PieceColor.WHITE));
         board.placePiece(at(2, 3), piece(PieceType.QUEEN, PieceColor.WHITE));
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(2, 3), at(1, 3));
 
@@ -47,7 +47,7 @@ public class TurnStalemateTest {
     @Test
     public void click_noLegalMoveWhileChecked_remainsCheckmate() {
         Board board = Board.createStandard();
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         playFoolsMate(turn);
 
@@ -62,7 +62,7 @@ public class TurnStalemateTest {
         board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
         board.placePiece(at(2, 2), piece(PieceType.KING, PieceColor.WHITE));
         board.placePiece(at(1, 2), piece(PieceType.QUEEN, PieceColor.WHITE));
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(1, 2), at(0, 2));
 
@@ -78,7 +78,7 @@ public class TurnStalemateTest {
         board.placePiece(at(6, 6), piece(PieceType.PAWN, PieceColor.WHITE));
         board.placePiece(at(5, 5), piece(PieceType.KING, PieceColor.BLACK));
         board.placePiece(at(4, 5), piece(PieceType.QUEEN, PieceColor.BLACK));
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(6, 6), at(5, 6));
         play(turn, at(4, 5), at(5, 6));
@@ -95,7 +95,7 @@ public class TurnStalemateTest {
     @Test
     public void click_stalemate_clearsSelectionAndHighlights() {
         Board board = blackStalemateBoard();
-        PieceSelection selection = new PieceSelection(board, rules);
+        PieceSelection selection = new PieceSelection(board);
         Turn turn = new Turn(board, selection);
 
         play(turn, at(3, 2), at(2, 1));
@@ -107,7 +107,7 @@ public class TurnStalemateTest {
     @Test
     public void click_pieceAfterStalemate_selectsNothing() {
         Board board = blackStalemateBoard();
-        PieceSelection selection = new PieceSelection(board, rules);
+        PieceSelection selection = new PieceSelection(board);
         Turn turn = new Turn(board, selection);
         play(turn, at(3, 2), at(2, 1));
 
@@ -120,7 +120,7 @@ public class TurnStalemateTest {
     @Test
     public void click_stalemate_keepsFinalBoard() {
         Board board = blackStalemateBoard();
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
         Board expected = new Board();
         expected.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
         expected.placePiece(at(2, 2), piece(PieceType.KING, PieceColor.WHITE));

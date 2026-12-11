@@ -14,6 +14,9 @@ public final class MoveExecutor {
     public static Optional<Piece> execute(Board board, Move move) {
         Objects.requireNonNull(board, "board must not be null");
         Objects.requireNonNull(move, "move must not be null");
+        if (CastlingMoves.executeIfCastling(board, move)) {
+            return Optional.empty();
+        }
         boolean enPassant = isEnPassant(board, move);
         Optional<Piece> captured = board.movePiece(move.getFrom(), move.getTo());
         if (enPassant) {

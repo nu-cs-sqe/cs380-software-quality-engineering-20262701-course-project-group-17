@@ -19,7 +19,7 @@ public class GamePlayIntegrationTest {
     @BeforeEach
     public void setUp() {
         board = Board.createStandard();
-        selection = new PieceSelection(board, rules);
+        selection = new PieceSelection(board);
         turn = new Turn(board, selection);
     }
 

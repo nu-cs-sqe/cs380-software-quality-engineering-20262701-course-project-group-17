@@ -21,7 +21,7 @@ public class TurnCheckmateTest {
         board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
         board.placePiece(at(2, 2), piece(PieceType.KING, PieceColor.WHITE));
         board.placePiece(at(3, 2), piece(PieceType.QUEEN, PieceColor.WHITE));
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(3, 2), at(2, 1));
 
@@ -35,7 +35,7 @@ public class TurnCheckmateTest {
     @Test
     public void click_foolsMate_endsWithBlackWinner() {
         Board board = Board.createStandard();
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(6, 5), at(5, 5));
         play(turn, at(1, 4), at(3, 4));
@@ -53,7 +53,7 @@ public class TurnCheckmateTest {
         board.placePiece(at(0, 6), piece(PieceType.KING, PieceColor.BLACK));
         board.placePiece(at(7, 7), piece(PieceType.KING, PieceColor.WHITE));
         board.placePiece(at(7, 0), piece(PieceType.ROOK, PieceColor.WHITE));
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(7, 0), at(0, 0));
 
@@ -68,7 +68,7 @@ public class TurnCheckmateTest {
         board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
         board.placePiece(at(7, 7), piece(PieceType.KING, PieceColor.WHITE));
         board.placePiece(at(2, 0), piece(PieceType.ROOK, PieceColor.WHITE));
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(2, 0), at(1, 0));
 
@@ -87,7 +87,7 @@ public class TurnCheckmateTest {
         board.placePiece(at(1, 7), piece(PieceType.PAWN, PieceColor.BLACK));
         board.placePiece(at(7, 7), piece(PieceType.KING, PieceColor.WHITE));
         board.placePiece(at(7, 0), piece(PieceType.ROOK, PieceColor.WHITE));
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(7, 0), at(0, 0));
 
@@ -105,7 +105,7 @@ public class TurnCheckmateTest {
         board.placePiece(at(1, 7), piece(PieceType.PAWN, PieceColor.BLACK));
         board.placePiece(at(7, 7), piece(PieceType.KING, PieceColor.WHITE));
         board.placePiece(at(7, 0), piece(PieceType.ROOK, PieceColor.WHITE));
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(7, 0), at(0, 0));
 
@@ -121,7 +121,7 @@ public class TurnCheckmateTest {
         board.placePiece(at(0, 0), piece(PieceType.KING, PieceColor.BLACK));
         board.placePiece(at(1, 2), piece(PieceType.KING, PieceColor.WHITE));
         board.placePiece(at(1, 1), piece(PieceType.PAWN, PieceColor.WHITE));
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
 
         play(turn, at(1, 1), at(0, 1));
 
@@ -135,7 +135,7 @@ public class TurnCheckmateTest {
     @Test
     public void click_checkmate_clearsSelectionAndHighlights() {
         Board board = Board.createStandard();
-        PieceSelection selection = new PieceSelection(board, rules);
+        PieceSelection selection = new PieceSelection(board);
         Turn turn = new Turn(board, selection);
 
         playFoolsMate(turn);
@@ -147,7 +147,7 @@ public class TurnCheckmateTest {
     @Test
     public void click_pieceAfterCheckmate_selectsNothing() {
         Board board = Board.createStandard();
-        PieceSelection selection = new PieceSelection(board, rules);
+        PieceSelection selection = new PieceSelection(board);
         Turn turn = new Turn(board, selection);
         playFoolsMate(turn);
 
@@ -160,7 +160,7 @@ public class TurnCheckmateTest {
     @Test
     public void click_moveAfterCheckmate_keepsFinalBoard() {
         Board board = Board.createStandard();
-        Turn turn = new Turn(board, new PieceSelection(board, rules));
+        Turn turn = new Turn(board, new PieceSelection(board));
         playFoolsMate(turn);
         Board finalPosition = board.copy();
 
