@@ -26,7 +26,7 @@ These cases come from issue [#73 feature: integration test the end of a game](ht
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC76 | Fool's Mate: f3 e5 g4 Qh4# | result is a `BLACK` win by `CHECKMATE` | `foolsMate_blackWinsByCheckmate` | :white_check_mark: |
-| TC77 | Sam Loyd's ten-move stalemate, ending 10. Qe6 | result is a `STALEMATE` draw with no winner | `loydStalemate_endsInDrawWithNoWinner` | :x: |
+| TC77 | Sam Loyd's ten-move stalemate, ending 10. Qe6 | result is a `STALEMATE` draw with no winner | `loydStalemate_endsInDrawWithNoWinner` | :white_check_mark: |
 | TC78 | e4 e5, then White resigns | result is a `BLACK` win by `RESIGNATION` | `resignMidGame_opponentWins` | :x: |
 | TC79 | e4 e5, White resigns, then White tries Nf3 | board is unchanged and the result stays the same | `resignMidGame_noFurtherMoveAccepted` | :x: |
 | TC80 | e4 e5, then both agree to a draw | result is an `AGREEMENT` draw with no winner | `agreeToDrawMidGame_endsInDraw` | :x: |

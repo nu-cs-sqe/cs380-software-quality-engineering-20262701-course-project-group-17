@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static domain.piece.PieceColor.BLACK;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class EndOfGameIntegrationTest {
     private Turn turn;
@@ -24,11 +25,42 @@ public class EndOfGameIntegrationTest {
         assertEquals(BLACK, result.getWinner().orElseThrow());
     }
 
+    @Test
+    public void loydStalemate_endsInDrawWithNoWinner() {
+        playLoydStalemate();
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(EndReason.STALEMATE, result.getReason());
+        assertTrue(result.getWinner().isEmpty());
+    }
+
     private void playFoolsMate() {
         play("f2", "f3");
         play("e7", "e5");
         play("g2", "g4");
         play("d8", "h4");
+    }
+
+    private void playLoydStalemate() {
+        play("e2", "e3");
+        play("a7", "a5");
+        play("d1", "h5");
+        play("a8", "a6");
+        play("h5", "a5");
+        play("h7", "h5");
+        play("h2", "h4");
+        play("a6", "h6");
+        play("a5", "c7");
+        play("f7", "f6");
+        play("c7", "d7");
+        play("e8", "f7");
+        play("d7", "b7");
+        play("d8", "d3");
+        play("b7", "b8");
+        play("d3", "h7");
+        play("b8", "c8");
+        play("f7", "g6");
+        play("c8", "e6");
     }
 
     private void play(String from, String to) {
