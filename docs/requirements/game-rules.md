@@ -29,4 +29,4 @@ We use the summary below as the reference for our BVA. Anything marked *(later)*
 - White moves first.
 
 ## Later features *(later)*
-Piece movement, capture, check, checkmate, stalemate and other draws, castling, en passant, pawn promotion, and our team's invented feature.
+Piece movement, capture, check, checkmate, stalemate and other draws, castling, en passant, pawn promotion, and our team's invented feature, the material score ([material-score.md](material-score.md)).

@@ -1,13 +1,9 @@
 package domain.move;
 
-import domain.Board;
-import domain.Position;
-import domain.piece.Piece;
-import domain.piece.PieceColor;
-import domain.piece.PieceType;
+import domain.*;
+import domain.piece.*;
 
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public final class Promotion {
     public static final List<PieceType> CHOICES = List.of(
@@ -36,7 +32,7 @@ public final class Promotion {
         requireAllowedChoice(choice);
         requireDue(board, position);
         PieceColor color = board.getPiece(position).orElseThrow().getColor();
-        board.placePiece(position, new Piece(choice, color));
+        board.placePiece(position, Piece.promoted(choice, color));
     }
 
     private static void requireAllowedChoice(PieceType choice) {

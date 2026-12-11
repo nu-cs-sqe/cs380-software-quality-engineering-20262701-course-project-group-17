@@ -1,14 +1,10 @@
 package domain.move;
 
-import domain.Board;
-import domain.Direction;
-import domain.Position;
+import domain.*;
 import domain.piece.PieceColor;
 
-import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.*;
+import java.util.stream.*;
 
 final class PawnRule implements MoveRule {
     private static final int WHITE_START_ROW = 6;
@@ -24,8 +20,8 @@ final class PawnRule implements MoveRule {
         Direction forward = new Direction(forwardStep(color), 0);
         Optional<Position> oneStep = from.translate(forward).filter(board::isEmpty);
         Optional<Position> twoSteps = oneStep
-                .filter(square -> isOnStartRow(from, color))
-                .flatMap(square -> square.translate(forward))
+                .filter(ahead -> isOnStartRow(from, color))
+                .flatMap(ahead -> ahead.translate(forward))
                 .filter(board::isEmpty);
         return Stream.of(oneStep, twoSteps).flatMap(Optional::stream);
     }

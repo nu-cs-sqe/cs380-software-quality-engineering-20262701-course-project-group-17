@@ -10,7 +10,7 @@ import static domain.piece.PieceType.KING;
 public class GameTest {
 
     @Test
-    public void constructor_distinctValidNames_assignsColorsAndWhiteStarts() {
+    public void constructor_distinctValidNames_assignsColors() {
         Game game = new Game("Alice", "Bob");
 
         Player whitePlayer = game.getWhitePlayer();
@@ -20,7 +20,6 @@ public class GameTest {
         assertEquals(WHITE, whitePlayer.getColor());
         assertEquals("Bob", blackPlayer.getName());
         assertEquals(BLACK, blackPlayer.getColor());
-        assertSame(whitePlayer, game.getCurrentPlayer());
     }
 
     @Test

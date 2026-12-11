@@ -1,14 +1,9 @@
 package domain.move;
 
-import domain.Board;
-import domain.Position;
-import domain.piece.Piece;
-import domain.piece.PieceType;
+import domain.*;
+import domain.piece.*;
 
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 public final class PieceMoves {
     private final Map<PieceType, MoveRule> rules = new EnumMap<>(PieceType.class);
@@ -25,8 +20,19 @@ public final class PieceMoves {
     public Set<Position> from(Board board, Position position) {
         Objects.requireNonNull(board, "board must not be null");
         Objects.requireNonNull(position, "position must not be null");
-        Piece piece = board.getPiece(position)
+        Piece piece = pieceAt(board, position);
+        Set<Position> destinations = new HashSet<>(
+                rules.get(piece.getType()).destinations(board, position, piece.getColor()));
+        enPassantDestination(board, position).ifPresent(destinations::add);
+        return Set.copyOf(destinations);
+    }
+
+    private static Piece pieceAt(Board board, Position position) {
+        return board.getPiece(position)
                 .orElseThrow(() -> new IllegalArgumentException("position must hold a piece"));
-        return rules.get(piece.getType()).destinations(board, position, piece.getColor());
+    }
+
+    private static Optional<Position> enPassantDestination(Board board, Position from) {
+        return board.getLastMove().flatMap(lastMove -> EnPassant.destination(board, from, lastMove));
     }
 }
