@@ -1,14 +1,9 @@
 package domain;
 
-import domain.move.MoveExecutor;
-import domain.move.Promotion;
-import domain.piece.Piece;
-import domain.piece.PieceColor;
-import domain.piece.PieceType;
+import domain.move.*;
+import domain.piece.*;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public class Turn {
     private final Board board;
@@ -83,14 +78,6 @@ public class Turn {
         return currentColor == PieceColor.WHITE;
     }
 
-    public PieceColor getCurrentColor() {
-        return currentColor;
-    }
-
-    public List<Piece> getCapturedBy(PieceColor capturer) {
-        return capturedPieces.getCapturedBy(capturer);
-    }
-
     public void resign() {
         requireGameNotOver();
         endGame(GameResult.win(opponent(), EndReason.RESIGNATION));
@@ -114,6 +101,14 @@ public class Turn {
 
     private boolean isGameOver() {
         return result != null;
+    }
+
+    public PieceColor getCurrentColor() {
+        return currentColor;
+    }
+
+    public List<Piece> getCapturedBy(PieceColor capturer) {
+        return capturedPieces.getCapturedBy(capturer);
     }
 
     public Optional<GameResult> getResult() {

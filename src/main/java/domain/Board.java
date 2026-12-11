@@ -9,13 +9,11 @@ public class Board {
     private static final int BLACK_PAWN_ROW = 1;
     private static final int WHITE_PAWN_ROW = 6;
     private static final int WHITE_BACK_RANK_ROW = 7;
+    private static final int QUEEN_SIDE_ROOK_COL = 0;
+    private static final int KING_SIDE_ROOK_COL = 7;
     private static final Map<PieceColor, Map<Position, CastlingSide>> ROOK_HOME_SIDES = Map.of(
-            PieceColor.WHITE, Map.of(
-                    new Position(7, 0), CastlingSide.QUEEN_SIDE,
-                    new Position(7, 7), CastlingSide.KING_SIDE),
-            PieceColor.BLACK, Map.of(
-                    new Position(0, 0), CastlingSide.QUEEN_SIDE,
-                    new Position(0, 7), CastlingSide.KING_SIDE));
+            PieceColor.WHITE, rookHomeSides(WHITE_BACK_RANK_ROW),
+            PieceColor.BLACK, rookHomeSides(BLACK_BACK_RANK_ROW));
     private static final PieceType[] BACK_RANK = {
         PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
         PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
@@ -26,8 +24,15 @@ public class Board {
     private Move lastMove;
 
     public Board() {
-        castlingRights.put(PieceColor.WHITE, EnumSet.allOf(CastlingSide.class));
-        castlingRights.put(PieceColor.BLACK, EnumSet.allOf(CastlingSide.class));
+        for (PieceColor color : PieceColor.values()) {
+            castlingRights.put(color, EnumSet.allOf(CastlingSide.class));
+        }
+    }
+
+    private static Map<Position, CastlingSide> rookHomeSides(int backRankRow) {
+        return Map.of(
+                new Position(backRankRow, QUEEN_SIDE_ROOK_COL), CastlingSide.QUEEN_SIDE,
+                new Position(backRankRow, KING_SIDE_ROOK_COL), CastlingSide.KING_SIDE);
     }
 
     public static Board createStandard() {
@@ -57,10 +62,9 @@ public class Board {
             copy.grid[row] = grid[row].clone();
         }
         copy.lastMove = lastMove;
-        copy.castlingRights.put(PieceColor.WHITE,
-                EnumSet.copyOf(castlingRights.get(PieceColor.WHITE)));
-        copy.castlingRights.put(PieceColor.BLACK,
-                EnumSet.copyOf(castlingRights.get(PieceColor.BLACK)));
+        for (PieceColor color : PieceColor.values()) {
+            copy.castlingRights.put(color, EnumSet.copyOf(castlingRights.get(color)));
+        }
         return copy;
     }
 
@@ -102,21 +106,6 @@ public class Board {
         return captured;
     }
 
-    private void revokeRightsForLoss(Piece piece, Position position) {
-        if (piece.getType() == PieceType.KING) {
-            castlingRights.get(piece.getColor()).clear();
-            return;
-        }
-        if (piece.getType() == PieceType.ROOK) {
-            revokeHomeRookRight(piece, position);
-        }
-    }
-
-    private void revokeHomeRookRight(Piece piece, Position position) {
-        Optional.ofNullable(ROOK_HOME_SIDES.get(piece.getColor()).get(position))
-                .ifPresent(castlingRights.get(piece.getColor())::remove);
-    }
-
     private static void requireDifferentPositions(Position from, Position to) {
         Objects.requireNonNull(from, "from must not be null");
         Objects.requireNonNull(to, "to must not be null");
@@ -140,5 +129,20 @@ public class Board {
         lost.ifPresent(piece -> revokeRightsForLoss(piece, position));
         grid[position.getRow()][position.getCol()] = null;
         return lost;
+    }
+
+    private void revokeRightsForLoss(Piece piece, Position position) {
+        if (piece.getType() == PieceType.KING) {
+            castlingRights.get(piece.getColor()).clear();
+            return;
+        }
+        if (piece.getType() == PieceType.ROOK) {
+            revokeHomeRookRight(piece, position);
+        }
+    }
+
+    private void revokeHomeRookRight(Piece piece, Position position) {
+        Optional.ofNullable(ROOK_HOME_SIDES.get(piece.getColor()).get(position))
+                .ifPresent(castlingRights.get(piece.getColor())::remove);
     }
 }

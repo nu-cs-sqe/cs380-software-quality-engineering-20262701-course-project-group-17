@@ -3,14 +3,12 @@ package domain;
 import domain.move.*;
 import domain.piece.PieceColor;
 
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 public class PieceSelection {
     private final Board board;
     private final LegalMoves legalMoves;
-    private Optional<Position> selected = Optional.empty();
+    private Position selected;
     private Set<Position> highlights = Set.of();
 
     public PieceSelection(Board board) {
@@ -26,19 +24,14 @@ public class PieceSelection {
         Objects.requireNonNull(position, "position must not be null");
         Objects.requireNonNull(turn, "turn must not be null");
         if (isSelected(position)) {
-            deselect();
+            clear();
         } else if (isOwnPiece(position, turn)) {
             selectPiece(position);
         }
     }
 
     private boolean isSelected(Position position) {
-        return selected.equals(Optional.of(position));
-    }
-
-    private void deselect() {
-        selected = Optional.empty();
-        highlights = Set.of();
+        return position.equals(selected);
     }
 
     private boolean isOwnPiece(Position position, PieceColor turn) {
@@ -46,16 +39,17 @@ public class PieceSelection {
     }
 
     private void selectPiece(Position position) {
-        selected = Optional.of(position);
+        selected = position;
         highlights = Set.copyOf(legalMoves.from(board, position));
     }
 
     public void clear() {
-        deselect();
+        selected = null;
+        highlights = Set.of();
     }
 
     public Optional<Position> getSelected() {
-        return selected;
+        return Optional.ofNullable(selected);
     }
 
     public Set<Position> getHighlights() {
