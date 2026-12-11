@@ -96,6 +96,14 @@ public class EndOfGameIntegrationTest {
         assertClickSelectsNothing("g1");
     }
 
+    @Test
+    public void agreeToDrawMidGame_clickPieceAfterwards_selectsNothing() {
+        playOpening();
+        turn.agreeToDraw();
+
+        assertClickSelectsNothing("g1");
+    }
+
     private void assertClickSelectsNothing(String name) {
         turn.click(square(name));
 
