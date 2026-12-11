@@ -4,9 +4,12 @@ import domain.piece.Piece;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Optional;
+
 import static domain.piece.PieceColor.BLACK;
 import static domain.piece.PieceColor.WHITE;
 import static domain.piece.PieceType.KNIGHT;
+import static domain.piece.PieceType.PAWN;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -113,6 +116,9 @@ public class EndOfGameIntegrationTest {
 
     private void playOpening() {
         play("e2", "e4", "e7", "e5");
+
+        assertEquals(Optional.of(new Piece(PAWN, WHITE)), board.getPiece(square("e4")));
+        assertEquals(Optional.of(new Piece(PAWN, BLACK)), board.getPiece(square("e5")));
     }
 
     private void playFoolsMate() {

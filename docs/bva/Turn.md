@@ -21,7 +21,7 @@ The controlled endgame fixture suppresses the receiving side's ordinary candidat
 
 ## End of a game integration (issue #73)
 
-These cases come from issue [#73 feature: integration test the end of a game](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/73). They live in `EndOfGameIntegrationTest`, start from `Board.createStandard()` and use `PieceSelection(Board)`, so every move goes through the real `SafeMoves`, `CastlingMoves` and `PieceMoves`. Nothing is mocked. Each ending is reached by real play or by `resign()` / `agreeToDraw()`; the boundary is the move or call that ends the game, and the click right after it.
+These cases come from issue [#73 feature: integration test the end of a game](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/73). They live in `EndOfGameIntegrationTest`, start from `Board.createStandard()` and use `PieceSelection(Board)`, so every move goes through the real `SafeMoves`, `CastlingMoves` and `PieceMoves`. Nothing is mocked. Each ending is reached by real play or by `resign()` / `agreeToDraw()`. The mid-game cases first check that e4 and e5 really hold the White and Black pawns; the boundary is the move or call that ends the game, and the click right after it.
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
