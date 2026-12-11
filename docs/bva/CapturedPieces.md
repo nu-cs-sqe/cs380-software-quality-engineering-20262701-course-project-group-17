@@ -40,7 +40,7 @@ Added for the material score, our invented feature ([material-score.md](../requi
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC11 | nothing added | 0 for `WHITE` and 0 for `BLACK` | `getMaterialAdvantage_nothingCaptured_isEven` | :white_check_mark: |
-| TC12 | add a black knight | 3 for `WHITE` and -3 for `BLACK` | `getMaterialAdvantage_whiteCapturesKnight_whiteAheadByThree` | :x: |
+| TC12 | add a black knight | 3 for `WHITE` and -3 for `BLACK` | `getMaterialAdvantage_whiteCapturesKnight_whiteAheadByThree` | :white_check_mark: |
 | TC13 | add a black knight, then a white rook | -2 for `WHITE` and 2 for `BLACK` | `getMaterialAdvantage_blackCapturesMore_blackAhead` | :x: |
 | TC14 | add a black knight, a white rook, then a black pawn and a black pawn | 0 for both: 3 + 1 + 1 against 5 | `getMaterialAdvantage_equalValueCaptured_isEven` | :x: |
 | TC15 | `getMaterialAdvantage(null)` | `NullPointerException`: "color must not be null" | `getMaterialAdvantage_nullColor_throwsNullPointerException` | :x: |

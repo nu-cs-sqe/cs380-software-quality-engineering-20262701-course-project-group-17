@@ -20,6 +20,16 @@ public class CapturedPieces {
     }
 
     public int getMaterialAdvantage(PieceColor color) {
-        return 0;
+        return materialCapturedBy(color) - materialCapturedBy(opponentOf(color));
+    }
+
+    private int materialCapturedBy(PieceColor capturer) {
+        return getCapturedBy(capturer).stream()
+                .mapToInt(piece -> Material.valueOf(piece.getType()))
+                .sum();
+    }
+
+    private static PieceColor opponentOf(PieceColor color) {
+        return color == PieceColor.WHITE ? PieceColor.BLACK : PieceColor.WHITE;
     }
 }
