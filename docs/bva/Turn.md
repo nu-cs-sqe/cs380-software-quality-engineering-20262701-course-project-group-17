@@ -181,5 +181,5 @@ combinations of legal-move availability and check state without duplicating the 
 
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC76 | a new game | 0 for `WHITE` and 0 for `BLACK` | `getMaterialAdvantage_newGame_isEven` | :x: |
+| TC76 | a new game | 0 for `WHITE` and 0 for `BLACK` | `getMaterialAdvantage_newGame_isEven` | :white_check_mark: |
 | TC77 | 1. e4 d5 2. exd5 (White captures a pawn) | 1 for `WHITE` and -1 for `BLACK` | `getMaterialAdvantage_afterWhiteCapturesPawn_whiteAheadByOne` | :x: |

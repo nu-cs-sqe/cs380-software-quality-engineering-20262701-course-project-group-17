@@ -112,7 +112,7 @@ public class Turn {
     }
 
     public int getMaterialAdvantage(PieceColor color) {
-        return -1;
+        return 0;
     }
 
     public Optional<GameResult> getResult() {
