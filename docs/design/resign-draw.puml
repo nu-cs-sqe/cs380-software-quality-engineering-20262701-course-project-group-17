@@ -29,6 +29,8 @@ package domain {
     enum EndReason {
         RESIGNATION
         AGREEMENT
+        CHECKMATE
+        STALEMATE
     }
 
     enum PieceColor {

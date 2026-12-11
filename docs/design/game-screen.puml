@@ -1,0 +1,84 @@
+@startuml
+title Game Screen and Languages - Class Diagram
+
+package language {
+    class Languages {
+        + Languages(supported: List<Locale>)
+        + {static} standard(): Languages
+        + getSupported(): List<Locale>
+        + getDefault(): Locale
+        + resolve(locale: Locale): Locale
+        + messagesFor(locale: Locale): ResourceBundle
+        + displayName(locale: Locale): String
+    }
+}
+
+package ui {
+    class Main {
+        + {static} main(args: String[]): void
+        ~ {static} createContent(languages: Languages): JPanel
+    }
+
+    class WelcomeView {
+        + WelcomeView(languages: Languages, onGameStarted: BiConsumer<Game, ResourceBundle>)
+    }
+
+    class MainView {
+        + MainView(messages: ResourceBundle, game: Game)
+    }
+
+    class BoardView {
+        + BoardView(board: Board, onSquareClicked: Consumer<Position>)
+        + refresh(): void
+    }
+
+    class BoardController {
+        ~ click(position: Position): void
+    }
+
+    class GameStatsView {
+        + GameStatsView(messages: ResourceBundle, game: Game, turn: Turn)
+        + refresh(): void
+    }
+
+    interface GameDialogs {
+        ~ confirmResignation(parent: Component): boolean
+        ~ acceptDraw(parent: Component): boolean
+        ~ promotionChooser(parent: Component): PromotionChooser
+    }
+
+    class SwingGameDialogs
+    class PromotionDialog
+}
+
+package domain {
+    class Game
+    class Turn
+    class PieceSelection
+    class Board
+    interface PromotionChooser
+}
+
+Main ..> Languages
+Main ..> WelcomeView
+Main ..> MainView : shows after start
+WelcomeView ..> Languages
+WelcomeView ..> Game : creates
+MainView --> BoardView
+MainView --> GameStatsView
+MainView --> BoardController
+MainView --> GameDialogs
+MainView ..> PieceSelection : creates
+MainView --> Turn : creates
+BoardController --> Turn
+BoardView --> Board
+GameStatsView --> Game
+GameStatsView --> Turn
+GameDialogs <|.. SwingGameDialogs
+SwingGameDialogs ..> PromotionDialog
+PromotionChooser <|.. PromotionDialog
+Turn --> PromotionChooser
+Turn --> PieceSelection
+Turn --> Board
+Game --> Board
+@enduml
