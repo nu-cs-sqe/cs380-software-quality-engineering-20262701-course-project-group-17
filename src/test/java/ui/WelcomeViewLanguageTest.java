@@ -5,7 +5,7 @@ import language.Languages;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
-import java.util.ResourceBundle;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
 
@@ -19,14 +19,17 @@ public class WelcomeViewLanguageTest {
     @Test
     public void constructor_languages_listsEachLanguageByItsOwnName() throws Exception {
         onEdt(() -> {
-            WelcomeView view = new WelcomeView(Languages.standard(), (game, messages) -> {
+            Languages languages = Languages.standard();
+            WelcomeView view = new WelcomeView(languages, (game, messages) -> {
             });
 
             JComboBox<?> selector = selector(view);
 
-            assertEquals(2, selector.getItemCount());
-            assertEquals("English", shownName(selector, 0));
-            assertEquals("中文", shownName(selector, 1));
+            List<Locale> supported = languages.getSupported();
+            assertEquals(supported.size(), selector.getItemCount());
+            for (int index = 0; index < supported.size(); index++) {
+                assertEquals(languages.displayName(supported.get(index)), shownName(selector, index));
+            }
         });
     }
 

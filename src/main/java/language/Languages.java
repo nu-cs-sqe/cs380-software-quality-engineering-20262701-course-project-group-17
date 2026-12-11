@@ -1,10 +1,14 @@
 package language;
 
+import java.io.*;
+import java.nio.charset.*;
 import java.util.*;
+import java.util.stream.*;
 
 public final class Languages {
     private static final String BUNDLE_NAME = "messages";
     private static final String NAME_KEY = "language.name";
+    private static final String LANGUAGE_LIST = "/languages.txt";
 
     private final List<Locale> supported;
 
@@ -17,11 +21,23 @@ public final class Languages {
     }
 
     public static Languages standard() {
-        return new Languages(List.of(Locale.ENGLISH, Locale.CHINESE));
+        return fromResource(LANGUAGE_LIST);
+    }
+
+    static Languages fromResource(String name) {
+        InputStream list = Languages.class.getResourceAsStream(name);
+        if (list == null) {
+            throw new IllegalStateException("language list not found: " + name);
+        }
+        try (Scanner languageTags = new Scanner(list, StandardCharsets.UTF_8)) {
+            return new Languages(languageTags.tokens()
+                    .map(Locale::forLanguageTag)
+                    .collect(Collectors.toList()));
+        }
     }
 
     public List<Locale> getSupported() {
-        return supported;
+        return List.copyOf(supported);
     }
 
     public Locale getDefault() {

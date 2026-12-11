@@ -72,7 +72,7 @@ The legal-move pipeline, asking for moves from a selected square.
 
 - `feature/castling-rules` adds these requirements, BVA and design; permanent Board history; and read-only castling candidate rules.
 - `feature/castling-integration` executes both pieces and connects the same legal-move pipeline to simulation, selection, end-game scanning and Turn.
-- Swing wiring and its click-through acceptance tests are pending the gameplay composition root from PR #64. The UI must highlight only legal castling destinations, show both pieces at their new squares after a castle and reflect one turn change.
+- `feature/castling-in-app` wires castling into the Swing app: `MainView` uses the default `PieceSelection` pipeline, highlights only legal castling destinations, and shows both pieces at their new squares after a castle (`MainViewCastlingTest`).
 
 ## Out of Scope for the Rules PR
 

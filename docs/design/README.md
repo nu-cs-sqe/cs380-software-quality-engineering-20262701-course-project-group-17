@@ -26,7 +26,7 @@ The code is split into three packages.
 3. `Board.createStandard()` is a static factory. Tests can still create an empty `new Board()` and place pieces wherever they like, which we'll need later for check, castling, and en passant scenarios.
 4. `Board.getPiece` returns `Optional<Piece>` instead of `null`, following *Clean Code* Ch. 7.
 5. The UI never changes domain objects directly. `BoardController` reads the board through `getPiece(Position)`, and later it will pass clicks on to `Game`.
-6. Locale support (an A-grade requirement) is built into the UI from the start. Every string the user sees comes from a `ResourceBundle` (`messages_en.properties`, `messages_zh.properties`, and so on), so adding a language means adding one properties file and changing no code.
+6. Locale support (an A-grade requirement) is built into the UI from the start. Every string the user sees comes from a `ResourceBundle` (`messages_en.properties`, `messages_zh.properties`, and so on), and `language.Languages` reads the supported languages from `languages.txt`, so adding a language means adding one properties file and one line to `languages.txt`, changing no code.
 
 ## Dependency order
 `Position` and `Piece` come first, then `Board`, then `Player` and `Game`, and finally the UI. Kris's PRs should merge first so that Max can build `Board` on top of them. Nobody has to sit and wait, though. Following the Week 5 guidance, anyone whose class depends on unfinished work can first agree on the method signatures above, then add an empty placeholder version of that class to their own feature branch and stub it in tests. The placeholder gets deleted when the real class is pulled in from `main`.
