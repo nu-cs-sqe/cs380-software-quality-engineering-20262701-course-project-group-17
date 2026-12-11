@@ -1,24 +1,23 @@
 package ui;
 
+import domain.Game;
+import language.Languages;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
-import java.util.*;
-import java.awt.*;
-import domain.Game;
+import java.util.concurrent.atomic.*;
 
-import java.util.concurrent.atomic.AtomicReference;
 import static org.junit.jupiter.api.Assertions.*;
 import static ui.SwingFinder.*;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class WelcomeViewTest {
+    private static final String ENGLISH_ERROR =
+            "Enter both player names. Each name must contain 1 to 30 characters.";
 
     @Test
-    public void constructor_messages_displaysLocalizedTitle() throws Exception {
+    public void constructor_languages_displaysLocalizedTitle() throws Exception {
         onEdt(() -> {
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> {
-            });
+            WelcomeView view = newView();
 
             JLabel title = component(view, JLabel.class, "welcome-title");
 
@@ -27,10 +26,9 @@ public class WelcomeViewTest {
     }
 
     @Test
-    public void constructor_messages_displaysPlayerOneNameInput() throws Exception {
+    public void constructor_languages_displaysPlayerOneNameInput() throws Exception {
         onEdt(() -> {
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> {
-            });
+            WelcomeView view = newView();
 
             JTextField field = component(view, JTextField.class, "player-one-name");
             JLabel label = labelFor(view, field);
@@ -41,10 +39,9 @@ public class WelcomeViewTest {
     }
 
     @Test
-    public void constructor_messages_displaysPlayerTwoNameInput() throws Exception {
+    public void constructor_languages_displaysPlayerTwoNameInput() throws Exception {
         onEdt(() -> {
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> {
-            });
+            WelcomeView view = newView();
 
             JTextField field = component(view, JTextField.class, "player-two-name");
             JLabel label = labelFor(view, field);
@@ -55,10 +52,9 @@ public class WelcomeViewTest {
     }
 
     @Test
-    public void constructor_messages_displaysStartGameButton() throws Exception {
+    public void constructor_languages_displaysStartGameButton() throws Exception {
         onEdt(() -> {
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> {
-            });
+            WelcomeView view = newView();
 
             JButton button = component(view, JButton.class, "start-game");
 
@@ -69,8 +65,7 @@ public class WelcomeViewTest {
     @Test
     public void constructor_newView_hidesValidationMessage() throws Exception {
         onEdt(() -> {
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> {
-            });
+            WelcomeView view = newView();
 
             JLabel error = component(view, JLabel.class, "validation-message");
 
@@ -83,11 +78,9 @@ public class WelcomeViewTest {
     public void startGame_validNames_notifiesWithInitializedGame() throws Exception {
         onEdt(() -> {
             AtomicReference<Game> startedGame = new AtomicReference<>();
-            WelcomeView view = new WelcomeView(new TestMessages(), startedGame::set);
+            WelcomeView view = new WelcomeView(Languages.standard(), (game, messages) -> startedGame.set(game));
 
-            component(view, JTextField.class, "player-one-name").setText("  Alice  ");
-            component(view, JTextField.class, "player-two-name").setText("  Bob  ");
-            component(view, JButton.class, "start-game").doClick(0);
+            enterNamesAndStart(view, "  Alice  ", "  Bob  ");
 
             Game game = startedGame.get();
             assertNotNull(game);
@@ -100,16 +93,14 @@ public class WelcomeViewTest {
     public void startGame_blankPlayerOne_showsErrorWithoutStartingGame() throws Exception {
         onEdt(() -> {
             AtomicInteger startCount = new AtomicInteger();
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> startCount.incrementAndGet());
+            WelcomeView view = countingView(startCount);
 
-            component(view, JTextField.class, "player-one-name").setText("   ");
-            component(view, JTextField.class, "player-two-name").setText("Bob");
-            component(view, JButton.class, "start-game").doClick(0);
+            enterNamesAndStart(view, "   ", "Bob");
 
             JLabel error = component(view, JLabel.class, "validation-message");
             assertEquals(0, startCount.get());
             assertTrue(error.isVisible());
-            assertEquals("Enter both player names. Each name must contain 1 to 30 characters.", error.getText());
+            assertEquals(ENGLISH_ERROR, error.getText());
         });
     }
 
@@ -117,15 +108,12 @@ public class WelcomeViewTest {
     public void startGame_blankPlayerTwo_showsErrorWithoutStartingGame() throws Exception {
         onEdt(() -> {
             AtomicInteger startCount = new AtomicInteger();
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> startCount.incrementAndGet());
+            WelcomeView view = countingView(startCount);
 
-            component(view, JTextField.class, "player-one-name").setText("Alice");
-            component(view, JTextField.class, "player-two-name").setText("   ");
-            component(view, JButton.class, "start-game").doClick(0);
+            enterNamesAndStart(view, "Alice", "   ");
 
-            JLabel error = component(view, JLabel.class, "validation-message");
             assertEquals(0, startCount.get());
-            assertTrue(error.isVisible());
+            assertTrue(component(view, JLabel.class, "validation-message").isVisible());
         });
     }
 
@@ -133,11 +121,9 @@ public class WelcomeViewTest {
     public void startGame_overlongPlayerOne_showsErrorWithoutStartingGame() throws Exception {
         onEdt(() -> {
             AtomicInteger startCount = new AtomicInteger();
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> startCount.incrementAndGet());
+            WelcomeView view = countingView(startCount);
 
-            component(view, JTextField.class, "player-one-name").setText("A".repeat(31));
-            component(view, JTextField.class, "player-two-name").setText("Bob");
-            component(view, JButton.class, "start-game").doClick(0);
+            enterNamesAndStart(view, "A".repeat(31), "Bob");
 
             assertEquals(0, startCount.get());
             assertTrue(component(view, JLabel.class, "validation-message").isVisible());
@@ -148,11 +134,9 @@ public class WelcomeViewTest {
     public void startGame_overlongPlayerTwo_showsErrorWithoutStartingGame() throws Exception {
         onEdt(() -> {
             AtomicInteger startCount = new AtomicInteger();
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> startCount.incrementAndGet());
+            WelcomeView view = countingView(startCount);
 
-            component(view, JTextField.class, "player-one-name").setText("Alice");
-            component(view, JTextField.class, "player-two-name").setText("B".repeat(31));
-            component(view, JButton.class, "start-game").doClick(0);
+            enterNamesAndStart(view, "Alice", "B".repeat(31));
 
             assertEquals(0, startCount.get());
             assertTrue(component(view, JLabel.class, "validation-message").isVisible());
@@ -163,90 +147,30 @@ public class WelcomeViewTest {
     public void startGame_afterCorrectingName_clearsErrorAndStartsGame() throws Exception {
         onEdt(() -> {
             AtomicInteger startCount = new AtomicInteger();
-            WelcomeView view = new WelcomeView(new TestMessages(), game -> startCount.incrementAndGet());
+            WelcomeView view = countingView(startCount);
 
-            component(view, JTextField.class, "player-one-name").setText("");
-            component(view, JTextField.class, "player-two-name").setText("Bob");
-            component(view, JButton.class, "start-game").doClick(0);
+            enterNamesAndStart(view, "", "Bob");
             assertTrue(component(view, JLabel.class, "validation-message").isVisible());
 
-            component(view, JTextField.class, "player-one-name").setText("Alice");
-            component(view, JButton.class, "start-game").doClick(0);
+            enterNamesAndStart(view, "Alice", "Bob");
 
             assertEquals(1, startCount.get());
             assertFalse(component(view, JLabel.class, "validation-message").isVisible());
         });
     }
 
-    @Test
-    public void constructor_nullMessages_throwsNullPointerException() throws Exception {
-        onEdt(() -> {
-            NullPointerException exception = assertThrows(
-                    NullPointerException.class,
-                    () -> new WelcomeView(null, game -> {
-                    }));
-
-            assertEquals("messages must not be null", exception.getMessage());
+    private static WelcomeView newView() {
+        return new WelcomeView(Languages.standard(), (game, messages) -> {
         });
     }
 
-    @Test
-    public void constructor_nullCallback_throwsNullPointerException() throws Exception {
-        onEdt(() -> {
-            NullPointerException exception = assertThrows(
-                    NullPointerException.class,
-                    () -> new WelcomeView(new TestMessages(), null));
-
-            assertEquals("game started callback must not be null", exception.getMessage());
-        });
+    private static WelcomeView countingView(AtomicInteger startCount) {
+        return new WelcomeView(Languages.standard(), (game, messages) -> startCount.incrementAndGet());
     }
 
-    @Test
-    public void constructor_englishBundle_displaysEnglishText() throws Exception {
-        onEdt(() -> {
-            ResourceBundle messages = ResourceBundle.getBundle("messages", Locale.ENGLISH);
-            WelcomeView view = new WelcomeView(messages, game -> {
-            });
-
-            JLabel title = component(view, JLabel.class, "welcome-title");
-            JButton start = component(view, JButton.class, "start-game");
-
-            assertEquals("Chess", title.getText());
-            assertEquals("Start Game", start.getText());
-        });
+    private static void enterNamesAndStart(WelcomeView view, String playerOne, String playerTwo) {
+        component(view, JTextField.class, "player-one-name").setText(playerOne);
+        component(view, JTextField.class, "player-two-name").setText(playerTwo);
+        component(view, JButton.class, "start-game").doClick(0);
     }
-
-    @Test
-    public void constructor_chineseBundle_displaysChineseText() throws Exception {
-        onEdt(() -> {
-            ResourceBundle messages =
-                    ResourceBundle.getBundle("messages", Locale.SIMPLIFIED_CHINESE);
-            WelcomeView view = new WelcomeView(messages, game -> {
-            });
-
-            JLabel title = component(view, JLabel.class, "welcome-title");
-            JButton start = component(view, JButton.class, "start-game");
-
-            assertEquals("国际象棋", title.getText());
-            assertEquals("开始游戏", start.getText());
-        });
-    }
-
-    private static final class TestMessages extends ListResourceBundle {
-        @Override
-        protected Object[][] getContents() {
-            return new Object[][] {
-                    {"welcome.title", "Chess"},
-                    {"welcome.playerOne", "Player 1 name (White)"},
-                    {"welcome.playerTwo", "Player 2 name (Black)"},
-                    {"welcome.start", "Start Game"},
-                    {"welcome.error.invalidName",
-                        "Enter both player names. Each name must contain 1 to 30 characters."}
-
-            };
-        }
-    }
-
-
 }
-

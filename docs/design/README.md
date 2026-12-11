@@ -17,7 +17,7 @@ The code is split into two packages.
 | `Piece` | Immutable (type, color) pair with value equality and `isSameColorAs`. | Kris |
 | `Board` | Owns the 8×8 grid: `getPiece`, `isEmpty`, `placePiece`, plus static factory `Board.createStandard()` for the starting position. | Max |
 | `Player` | Name (trimmed, must contain between 1 and 30 characters) and color. | Cindy |
-| `Game` | Built from two names: creates the players (White/Black), creates the standard board, sets the current player to White. Exposes `getBoard()`, `getCurrentPlayer()`, `getWhitePlayer()`, `getBlackPlayer()`. | Cindy |
+| `Game` | Built from two names: creates the players (White/Black) and the standard board. Exposes `getBoard()`, `getWhitePlayer()`, `getBlackPlayer()`. Whose turn it is lives in `Turn`. | Cindy |
 
 ## Design decisions
 1. For now, `Piece` is a single class rather than six subclasses. Setup only needs to know a piece's type and color. Once we add movement, each `PieceType` will get its own move rule, so we'll add classes when there's actually behavior to put in them. Until then, six empty subclasses would just be clutter.
