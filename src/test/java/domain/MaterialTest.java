@@ -31,4 +31,13 @@ public class MaterialTest {
     public void valueOf_king_isZero() {
         assertEquals(0, Material.valueOf(KING));
     }
+
+    @Test
+    public void valueOf_nullType_throwsNullPointerException() {
+        NullPointerException exception = assertThrows(
+                NullPointerException.class,
+                () -> Material.valueOf(null));
+
+        assertEquals("type must not be null", exception.getMessage());
+    }
 }
