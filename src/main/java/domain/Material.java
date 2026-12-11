@@ -17,6 +17,6 @@ public final class Material {
     }
 
     public static int valueOf(PieceType type) {
-        return VALUES.get(type);
+        return VALUES.get(Objects.requireNonNull(type, "type must not be null"));
     }
 }

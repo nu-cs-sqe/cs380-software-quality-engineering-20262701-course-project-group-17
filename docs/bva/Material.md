@@ -22,4 +22,4 @@ All tests will be in `src/test/java/domain/MaterialTest.java`.
 | TC3 | `ROOK` | 5 | `valueOf_rook_isFive` | :white_check_mark: |
 | TC4 | `QUEEN` | 9 | `valueOf_queen_isNine` | :white_check_mark: |
 | TC5 | `KING` | 0 | `valueOf_king_isZero` | :white_check_mark: |
-| TC6 | `null` | `NullPointerException`: "type must not be null" | `valueOf_nullType_throwsNullPointerException` | :x: |
+| TC6 | `null` | `NullPointerException`: "type must not be null" | `valueOf_nullType_throwsNullPointerException` | :white_check_mark: |
