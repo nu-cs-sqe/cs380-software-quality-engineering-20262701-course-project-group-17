@@ -18,4 +18,23 @@ public class CapturedPieces {
                 .filter(piece -> piece.getColor() != capturer)
                 .collect(Collectors.toUnmodifiableList());
     }
+
+    public int getMaterialAdvantage(PieceColor color) {
+        Objects.requireNonNull(color, "color must not be null");
+        return materialCapturedBy(color) - materialCapturedBy(opponentOf(color));
+    }
+
+    private int materialCapturedBy(PieceColor capturer) {
+        return getCapturedBy(capturer).stream()
+                .mapToInt(piece -> Material.valueOf(scoredType(piece)))
+                .sum();
+    }
+
+    private static PieceType scoredType(Piece piece) {
+        return piece.isPromoted() ? PieceType.PAWN : piece.getType();
+    }
+
+    private static PieceColor opponentOf(PieceColor color) {
+        return color == PieceColor.WHITE ? PieceColor.BLACK : PieceColor.WHITE;
+    }
 }

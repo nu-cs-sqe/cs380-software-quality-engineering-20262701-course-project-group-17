@@ -23,6 +23,7 @@ public final class GameStatsView extends JPanel {
     private final JLabel currentTurnLabel;
     private final JLabel whiteCapturesLabel;
     private final JLabel blackCapturesLabel;
+    private final JLabel materialLabel;
     private final JLabel statusLabel;
 
     public GameStatsView(ResourceBundle messages, Game game, Turn turn) {
@@ -36,6 +37,7 @@ public final class GameStatsView extends JPanel {
         currentTurnLabel = addLabel("current-turn");
         whiteCapturesLabel = addLabel("white-captures");
         blackCapturesLabel = addLabel("black-captures");
+        materialLabel = addLabel("material-balance");
         refresh();
     }
 
@@ -43,7 +45,18 @@ public final class GameStatsView extends JPanel {
         currentTurnLabel.setText(currentTurnText());
         whiteCapturesLabel.setText(capturedText(PieceColor.WHITE));
         blackCapturesLabel.setText(capturedText(PieceColor.BLACK));
+        materialLabel.setText(materialText());
         statusLabel.setText(statusText());
+    }
+
+    private String materialText() {
+        int whiteAdvantage = turn.getMaterialAdvantage(PieceColor.WHITE);
+        if (whiteAdvantage == 0) {
+            return messages.getString("game.material.even");
+        }
+        PieceColor leader = whiteAdvantage > 0 ? PieceColor.WHITE : PieceColor.BLACK;
+        Player player = playerFor(leader);
+        return format("game.material.ahead", player.getName(), colorText(leader), Math.abs(whiteAdvantage));
     }
 
     private String statusText() {
@@ -79,13 +92,16 @@ public final class GameStatsView extends JPanel {
 
     private String capturedText(PieceColor capturer) {
         Player player = playerFor(capturer);
-        List<Piece> captured = turn.getCapturedBy(capturer);
-        String pieces = captured.isEmpty()
-                ? messages.getString("game.none")
-                : captured.stream()
+        return format("game.captured", player.getName(), piecesText(turn.getCapturedBy(capturer)));
+    }
+
+    private String piecesText(List<Piece> pieces) {
+        if (pieces.isEmpty()) {
+            return messages.getString("game.none");
+        }
+        return pieces.stream()
                 .map(this::pieceText)
                 .collect(Collectors.joining(" "));
-        return format("game.captured", player.getName(), pieces);
     }
 
     private String pieceText(Piece piece) {

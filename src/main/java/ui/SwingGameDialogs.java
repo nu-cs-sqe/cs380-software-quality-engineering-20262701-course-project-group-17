@@ -16,10 +16,8 @@ final class SwingGameDialogs implements GameDialogs {
     }
 
     SwingGameDialogs(ResourceBundle messages, ConfirmationAsker asker) {
-        this.messages = Objects.requireNonNull(
-                messages, "messages must not be null");
-        this.asker = Objects.requireNonNull(
-                asker, "asker must not be null");
+        this.messages = Objects.requireNonNull(messages, "messages must not be null");
+        this.asker = Objects.requireNonNull(asker, "asker must not be null");
     }
 
     @Override
@@ -38,20 +36,14 @@ final class SwingGameDialogs implements GameDialogs {
     }
 
     private boolean confirm(Component parent, String keyPrefix) {
-        int choice = asker.ask(
-                parent,
-                new ConfirmationPrompt(messages, keyPrefix));
+        int choice = asker.ask(parent, new ConfirmationPrompt(messages, keyPrefix));
         return choice == JOptionPane.YES_OPTION;
     }
 
-    private static int showConfirmation(
-            Component parent, ConfirmationPrompt prompt) {
+    private static int showConfirmation(Component parent, ConfirmationPrompt prompt) {
         String[] options = prompt.options();
-        return JOptionPane.showOptionDialog(
-                parent, prompt.message(), prompt.title(),
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE,
-                null, options, options[0]);
+        return JOptionPane.showOptionDialog(parent, prompt.message(), prompt.title(),
+                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
     }
 
     interface ConfirmationAsker {
@@ -62,8 +54,7 @@ final class SwingGameDialogs implements GameDialogs {
         private final ResourceBundle messages;
         private final String keyPrefix;
 
-        private ConfirmationPrompt(
-                ResourceBundle messages, String keyPrefix) {
+        private ConfirmationPrompt(ResourceBundle messages, String keyPrefix) {
             this.messages = messages;
             this.keyPrefix = keyPrefix;
         }

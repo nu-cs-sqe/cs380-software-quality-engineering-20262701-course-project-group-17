@@ -9,8 +9,7 @@ final class BoardController {
     private final Turn turn;
 
     BoardController(Turn turn) {
-        this.turn = Objects.requireNonNull(
-                turn, "turn must not be null");
+        this.turn = Objects.requireNonNull(turn, "turn must not be null");
     }
 
     void click(Position position) {

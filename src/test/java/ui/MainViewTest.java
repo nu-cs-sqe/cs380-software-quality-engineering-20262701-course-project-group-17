@@ -367,6 +367,8 @@ public class MainViewTest {
                     {"game.currentTurn", "MOVE {0} / {1}"},
                     {"game.captured", "TAKEN {0} / {1}"},
                     {"game.none", "nothing"},
+                    {"game.material.even", "EVEN"},
+                    {"game.material.ahead", "AHEAD {0} / {1} / {2}"},
                     {"game.status.playing", "PLAYING"},
                     {"game.action.resign", "RESIGN"},
                     {"game.action.offerDraw", "OFFER DRAW"},

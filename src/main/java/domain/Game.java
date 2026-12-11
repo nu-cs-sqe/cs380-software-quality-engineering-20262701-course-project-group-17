@@ -8,9 +8,9 @@ public final class Game {
     private final Player blackPlayer;
     private final Player currentPlayer;
 
-    public Game(String player1Name, String player2Name) {
-        whitePlayer = new Player(player1Name, PieceColor.WHITE);
-        blackPlayer = new Player(player2Name, PieceColor.BLACK);
+    public Game(String whitePlayerName, String blackPlayerName) {
+        whitePlayer = new Player(whitePlayerName, PieceColor.WHITE);
+        blackPlayer = new Player(blackPlayerName, PieceColor.BLACK);
         board = Board.createStandard();
         currentPlayer = whitePlayer;
     }

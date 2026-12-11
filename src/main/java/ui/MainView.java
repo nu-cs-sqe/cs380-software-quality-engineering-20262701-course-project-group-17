@@ -28,33 +28,23 @@ public final class MainView extends JPanel {
         this(messages, game, new SwingGameDialogs(messages));
     }
 
-    MainView(
-            ResourceBundle messages, Game game,
-            GameDialogs dialogs) {
-        ResourceBundle checkedMessages = Objects.requireNonNull(
-                messages, "messages must not be null");
-        Game checkedGame = Objects.requireNonNull(
-                game, "game must not be null");
-        this.dialogs = Objects.requireNonNull(
-                dialogs, "dialogs must not be null");
+    MainView(ResourceBundle messages, Game game, GameDialogs dialogs) {
+        ResourceBundle checkedMessages = Objects.requireNonNull(messages, "messages must not be null");
+        Game checkedGame = Objects.requireNonNull(game, "game must not be null");
+        this.dialogs = Objects.requireNonNull(dialogs, "dialogs must not be null");
         turn = createTurn(checkedGame, this.dialogs.promotionChooser(this));
         controller = new BoardController(turn);
         boardView = new BoardView(checkedGame.getBoard(), this::clickSquare);
-        gameStatsView = new GameStatsView(
-                checkedMessages, checkedGame, turn);
-        resignButton = createButton(
-                checkedMessages, "game.action.resign", "resign-game");
-        drawButton = createButton(
-                checkedMessages, "game.action.offerDraw", "offer-draw");
+        gameStatsView = new GameStatsView(checkedMessages, checkedGame, turn);
+        resignButton = createButton(checkedMessages, "game.action.resign", "resign-game");
+        drawButton = createButton(checkedMessages, "game.action.offerDraw", "offer-draw");
         configureActions();
         configurePanel();
     }
 
     private void configureActions() {
-        resignButton.addActionListener(
-                event -> requestResignation());
-        drawButton.addActionListener(
-                event -> requestDraw());
+        resignButton.addActionListener(event -> requestResignation());
+        drawButton.addActionListener(event -> requestDraw());
     }
 
     private void configurePanel() {
@@ -73,8 +63,7 @@ public final class MainView extends JPanel {
         return sidebar;
     }
 
-    private static JButton createButton(
-            ResourceBundle messages, String key, String name) {
+    private static JButton createButton(ResourceBundle messages, String key, String name) {
         JButton button = new JButton(messages.getString(key));
         button.setName(name);
         return button;
@@ -111,13 +100,7 @@ public final class MainView extends JPanel {
     }
 
     private static Turn createTurn(Game game, PromotionChooser promotionChooser) {
-        PieceSelection selection =
-                new PieceSelection(
-                        game.getBoard(),
-                        new SafeMoves(new PieceMoves()::from));
-        return new Turn(
-                game.getBoard(),
-                selection,
-                promotionChooser);
+        PieceSelection selection = new PieceSelection(game.getBoard(), new SafeMoves(new PieceMoves()::from));
+        return new Turn(game.getBoard(), selection, promotionChooser);
     }
 }

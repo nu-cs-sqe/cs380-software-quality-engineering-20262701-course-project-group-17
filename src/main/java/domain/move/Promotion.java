@@ -32,7 +32,7 @@ public final class Promotion {
         requireAllowedChoice(choice);
         requireDue(board, position);
         PieceColor color = board.getPiece(position).orElseThrow().getColor();
-        board.placePiece(position, new Piece(choice, color));
+        board.placePiece(position, Piece.promoted(choice, color));
     }
 
     private static void requireAllowedChoice(PieceType choice) {
