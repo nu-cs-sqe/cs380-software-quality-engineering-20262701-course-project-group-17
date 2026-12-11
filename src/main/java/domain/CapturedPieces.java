@@ -20,6 +20,6 @@ public class CapturedPieces {
     }
 
     public int getMaterialAdvantage(PieceColor color) {
-        return -1;
+        return 0;
     }
 }
