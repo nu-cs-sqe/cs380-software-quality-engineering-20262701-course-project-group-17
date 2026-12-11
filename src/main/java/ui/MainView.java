@@ -9,6 +9,7 @@ import java.util.*;
 public final class MainView extends JPanel {
     private static final long serialVersionUID = 1L;
     private static final int GAP = 12;
+    private final transient PieceSelection selection;
     private final transient Turn turn;
     private final transient BoardController controller;
     private final transient GameDialogs dialogs;
@@ -25,7 +26,8 @@ public final class MainView extends JPanel {
         ResourceBundle checkedMessages = Objects.requireNonNull(messages, "messages must not be null");
         Game checkedGame = Objects.requireNonNull(game, "game must not be null");
         this.dialogs = Objects.requireNonNull(dialogs, "dialogs must not be null");
-        turn = createTurn(checkedGame, this.dialogs.promotionChooser(this));
+        selection = new PieceSelection(checkedGame.getBoard());
+        turn = new Turn(checkedGame.getBoard(), selection, this.dialogs.promotionChooser(this));
         controller = new BoardController(turn);
         boardView = new BoardView(checkedGame.getBoard(), this::clickSquare);
         gameStatsView = new GameStatsView(checkedMessages, checkedGame, turn);
@@ -81,7 +83,6 @@ public final class MainView extends JPanel {
 
     private void clickSquare(Position position) {
         controller.click(position);
-        boardView.refresh();
         refreshGameState();
     }
 
@@ -89,11 +90,7 @@ public final class MainView extends JPanel {
         boolean active = turn.getResult().isEmpty();
         resignButton.setEnabled(active);
         drawButton.setEnabled(active);
+        boardView.refresh(selection.getHighlights());
         gameStatsView.refresh();
-    }
-
-    private static Turn createTurn(Game game, PromotionChooser promotionChooser) {
-        Board board = game.getBoard();
-        return new Turn(board, new PieceSelection(board), promotionChooser);
     }
 }
