@@ -20,6 +20,7 @@ public class CapturedPieces {
     }
 
     public int getMaterialAdvantage(PieceColor color) {
+        Objects.requireNonNull(color, "color must not be null");
         return materialCapturedBy(color) - materialCapturedBy(opponentOf(color));
     }
 
