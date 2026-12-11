@@ -7,6 +7,6 @@ public final class Material {
     }
 
     public static int valueOf(PieceType type) {
-        return 0;
+        return 1;
     }
 }

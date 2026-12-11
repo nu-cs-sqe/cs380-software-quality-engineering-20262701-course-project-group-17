@@ -17,7 +17,7 @@ All tests will be in `src/test/java/domain/MaterialTest.java`.
 ### Method under test: `valueOf(PieceType type)`
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
-| TC1 | `PAWN` | 1 | `valueOf_pawn_isOne` | :x: |
+| TC1 | `PAWN` | 1 | `valueOf_pawn_isOne` | :white_check_mark: |
 | TC2 | `KNIGHT` and `BISHOP` | 3 each | `valueOf_minorPieces_areThree` | :x: |
 | TC3 | `ROOK` | 5 | `valueOf_rook_isFive` | :x: |
 | TC4 | `QUEEN` | 9 | `valueOf_queen_isNine` | :x: |
