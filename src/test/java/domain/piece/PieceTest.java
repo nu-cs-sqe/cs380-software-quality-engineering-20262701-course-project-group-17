@@ -89,4 +89,13 @@ public class PieceTest {
     public void hashCode_anyPiece_returnsPieceIndex(PieceType type, PieceColor color, int expectedIndex) {
         assertEquals(expectedIndex, new Piece(type, color).hashCode());
     }
+
+    @Test
+    public void promoted_queen_remembersItWasPromoted() {
+        Piece promotedQueen = Piece.promoted(QUEEN, WHITE);
+
+        assertEquals(QUEEN, promotedQueen.getType());
+        assertEquals(WHITE, promotedQueen.getColor());
+        assertTrue(promotedQueen.isPromoted());
+    }
 }
