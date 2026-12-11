@@ -1,7 +1,6 @@
 package domain;
 
-import domain.piece.PieceColor;
-import domain.piece.PieceType;
+import domain.piece.*;
 
 public interface PromotionChooser {
     PieceType choose(PieceColor color);

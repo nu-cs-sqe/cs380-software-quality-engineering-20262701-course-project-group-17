@@ -1,11 +1,9 @@
 package domain.move;
 
-import domain.Board;
-import domain.Move;
+import domain.*;
 import domain.piece.Piece;
 
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public final class MoveExecutor {
     private MoveExecutor() {

@@ -1,7 +1,6 @@
 package domain;
 
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public final class Position {
     public static final int BOARD_SIZE = 8;

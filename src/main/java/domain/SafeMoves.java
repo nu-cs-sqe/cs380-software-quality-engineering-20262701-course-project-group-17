@@ -3,8 +3,7 @@ package domain;
 import domain.move.MoveExecutor;
 import domain.piece.PieceColor;
 
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public final class SafeMoves implements LegalMoves {
