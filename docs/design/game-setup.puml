@@ -61,22 +61,11 @@ package domain {
         - board: Board
         - whitePlayer: Player
         - blackPlayer: Player
-        - currentPlayer: Player
         + Game(player1Name: String, player2Name: String)
         + getBoard(): Board
         + getWhitePlayer(): Player
         + getBlackPlayer(): Player
-        + getCurrentPlayer(): Player
     }
-}
-
-package ui {
-    class Main
-    class WelcomeView
-    class MainView
-    class BoardView
-    class GameStatsView
-    class BoardController
 }
 
 Piece --> PieceType
@@ -87,10 +76,4 @@ Player --> PieceColor
 Game --> Board
 Game --> "2" Player
 
-Main ..> WelcomeView
-WelcomeView ..> MainView
-MainView --> BoardView
-MainView --> GameStatsView
-BoardView --> BoardController
-BoardController --> Game
 @enduml

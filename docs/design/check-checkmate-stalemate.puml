@@ -1,0 +1,74 @@
+@startuml
+title Check, Checkmate and Stalemate - Class Diagram
+
+package domain {
+    interface LegalMoves {
+        + from(board: Board, position: Position): Set<Position>
+        + hasAnyFor(board: Board, color: PieceColor): boolean
+    }
+
+    class SafeMoves {
+        - candidates: LegalMoves
+        + SafeMoves(candidates: LegalMoves)
+        + from(board: Board, position: Position): Set<Position>
+    }
+
+    class CheckDetector {
+        + isInCheck(board: Board, kingColor: PieceColor): boolean
+    }
+
+    class PieceSelection {
+        + hasAnyLegalMove(color: PieceColor): boolean
+    }
+
+    class Turn {
+        + click(position: Position): void
+        + getResult(): Optional<GameResult>
+    }
+
+    class GameResult {
+        + {static} win(winner: PieceColor, reason: EndReason): GameResult
+        + {static} draw(reason: EndReason): GameResult
+    }
+
+    enum EndReason {
+        RESIGNATION
+        AGREEMENT
+        CHECKMATE
+        STALEMATE
+    }
+}
+
+package domain.move {
+    class PieceMoves {
+        + from(board: Board, position: Position): Set<Position>
+    }
+
+    class MoveExecutor {
+        + {static} execute(board: Board, move: Move): Optional<Piece>
+    }
+}
+
+package ui {
+    class GameStatsView
+}
+
+note right of Turn
+  After a move, if the player to move has no legal move:
+  in check -> win(mover, CHECKMATE)
+  not in check -> draw(STALEMATE)
+end note
+
+LegalMoves <|.. SafeMoves
+SafeMoves --> LegalMoves : candidates
+SafeMoves --> CheckDetector
+SafeMoves ..> MoveExecutor : plays move on Board.copy()
+CheckDetector --> PieceMoves
+PieceSelection --> LegalMoves
+Turn --> PieceSelection
+Turn --> CheckDetector
+Turn --> "0..1" GameResult
+GameResult --> EndReason
+GameStatsView ..> CheckDetector
+GameStatsView ..> Turn
+@enduml

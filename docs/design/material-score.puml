@@ -1,0 +1,38 @@
+@startuml
+title Material Score - Class Diagram
+
+package domain {
+    class Material {
+        + {static} valueOf(type: PieceType): int
+    }
+
+    class CapturedPieces {
+        + add(piece: Piece): void
+        + getCapturedBy(capturer: PieceColor): List<Piece>
+        + getMaterialAdvantage(color: PieceColor): int
+    }
+
+    class Turn {
+        + getMaterialAdvantage(color: PieceColor): int
+    }
+
+    class Piece {
+        + isPromoted(): boolean
+    }
+}
+
+package ui {
+    class GameStatsView
+}
+
+note right of CapturedPieces
+  advantage = value captured by color
+            - value captured by its opponent
+  a promoted piece is scored as a pawn
+end note
+
+Turn *-- CapturedPieces
+CapturedPieces o-- "0..30" Piece
+CapturedPieces ..> Material
+GameStatsView ..> Turn
+@enduml

@@ -7,7 +7,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.*;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 public final class WelcomeView extends JPanel {
     private static final long serialVersionUID = 1L;
@@ -26,30 +25,12 @@ public final class WelcomeView extends JPanel {
     private final JButton startButton = createStartButton();
     private transient ResourceBundle messages;
 
-    public WelcomeView(ResourceBundle messages, Consumer<Game> onGameStarted) {
-        this(messages, ignoringMessages(onGameStarted));
-    }
-
     public WelcomeView(Languages languages, BiConsumer<Game, ResourceBundle> onGameStarted) {
-        this(defaultMessages(languages), onGameStarted);
-        add(createLanguageRow(languages), BorderLayout.SOUTH);
-    }
-
-    private WelcomeView(ResourceBundle messages, BiConsumer<Game, ResourceBundle> onGameStarted) {
-        Objects.requireNonNull(messages, "messages must not be null");
+        Objects.requireNonNull(languages, "languages must not be null");
         Objects.requireNonNull(onGameStarted, "game started callback must not be null");
         configurePanel(onGameStarted);
-        showText(messages);
-    }
-
-    private static ResourceBundle defaultMessages(Languages languages) {
-        Objects.requireNonNull(languages, "languages must not be null");
-        return languages.messagesFor(languages.getDefault());
-    }
-
-    private static BiConsumer<Game, ResourceBundle> ignoringMessages(Consumer<Game> onGameStarted) {
-        Objects.requireNonNull(onGameStarted, "game started callback must not be null");
-        return (game, messages) -> onGameStarted.accept(game);
+        showText(languages.messagesFor(languages.getDefault()));
+        add(createLanguageRow(languages), BorderLayout.SOUTH);
     }
 
     private void configurePanel(BiConsumer<Game, ResourceBundle> onGameStarted) {

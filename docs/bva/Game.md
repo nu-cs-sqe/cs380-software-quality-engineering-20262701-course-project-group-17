@@ -1,10 +1,10 @@
 # BVA: `domain.Game`
 
 `Game` coordinates the setup of a new chess game. Its public methods come from the design in [design/README.md](../design/README.md):
-`Game(String, String)`, `getBoard()`, `getWhitePlayer()`,`getBlackPlayer()` and `getCurrentPlayer()`.
+`Game(String, String)`, `getBoard()`, `getWhitePlayer()` and `getBlackPlayer()`.
 
-A new `Game` creates two players, assigns White to Player 1 and Black to Player 2, creates a standard board, 
-and makes the White player the current player.
+A new `Game` creates two players, assigns White to Player 1 and Black to Player 2, and creates a standard board.
+Whose turn it is belongs to `Turn`, which starts with White (see [Turn.md](Turn.md) TC1).
 
 ## Steps 1-3: Input analysis
 
@@ -14,7 +14,6 @@ and makes the White player the current player.
 | `player2Name`              | `String` reference / trimmed string length | non-`null`; after trimming, length 1 to 30 inclusive | `null`, `""`, whitespace only, length 1, nominal name, length 30, raw length 32 that trims to 30, length 31 |
 | Relationship between names | pair of valid names                        | names may be different or equal                      | `"Alice"` / `"Bob"` and `"Alex"` / `"Alex"`                                                                 |
 | Player assignments         | derived game state                         | Player 1 is White; Player 2 is Black                 | both players and both colors                                                                                |
-| Current player             | derived game state                         | the White player                                     | the same object returned by `getWhitePlayer()`                                                              |
 | Board                      | derived game state                         | a complete standard starting board                   | all starting rows, 32 pieces, and the empty middle rows                                                     |
 | Multiple games             | object state                               | each game owns independent players and board state   | two separately constructed games                                                                            |
 
@@ -41,11 +40,11 @@ later features and are outside this BVA.
 
 All tests will be in `src/test/java/domain/GameTest.java`.
 
-### Methods under test: `Game(String player1Name, String player2Name)`,`getWhitePlayer()`, `getBlackPlayer()`, `getCurrentPlayer()`
+### Methods under test: `Game(String player1Name, String player2Name)`, `getWhitePlayer()`, `getBlackPlayer()`
 
 | ID   | State / Input                                                       | Expected output                                                                                                                                  | Test method                                                                        | Implemented?       |
 |------|---------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|--------------------|
-| TC1  | construct with `"Alice"`, `"Bob"`                                   | White player is `"Alice"` with `WHITE`; Black player is `"Bob"` with `BLACK`; `getCurrentPlayer()` returns the same object as `getWhitePlayer()` | `constructor_distinctValidNames_assignsColorsAndWhiteStarts`                       | :white_check_mark: |
+| TC1  | construct with `"Alice"`, `"Bob"`                                   | White player is `"Alice"` with `WHITE`; Black player is `"Bob"` with `BLACK`                                                                       | `constructor_distinctValidNames_assignsColors`                                     | :white_check_mark: |
 | TC2  | Player 1 name `"A"`; Player 2 name `"Bob"`                          | White player's stored name is `"A"`                                                                                                              | `constructor_singleCharacterPlayer1Name_storesName`                                | :white_check_mark: |
 | TC3  | Player 1 name `"Alice"`; Player 2 name `"B"`                        | Black player's stored name is `"B"`                                                                                                              | `constructor_singleCharacterPlayer2Name_storesName`                                | :white_check_mark: |
 | TC4  | Player 1 name `"A".repeat(30)`; Player 2 name `"Bob"`               | White player's stored name contains all 30 characters                                                                                            | `constructor_thirtyCharacterPlayer1Name_storesName`                                | :white_check_mark: |
