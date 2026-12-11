@@ -92,13 +92,16 @@ public final class GameStatsView extends JPanel {
 
     private String capturedText(PieceColor capturer) {
         Player player = playerFor(capturer);
-        List<Piece> captured = turn.getCapturedBy(capturer);
-        String pieces = captured.isEmpty()
-                ? messages.getString("game.none")
-                : captured.stream()
+        return format("game.captured", player.getName(), piecesText(turn.getCapturedBy(capturer)));
+    }
+
+    private String piecesText(List<Piece> pieces) {
+        if (pieces.isEmpty()) {
+            return messages.getString("game.none");
+        }
+        return pieces.stream()
                 .map(this::pieceText)
                 .collect(Collectors.joining(" "));
-        return format("game.captured", player.getName(), pieces);
     }
 
     private String pieceText(Piece piece) {

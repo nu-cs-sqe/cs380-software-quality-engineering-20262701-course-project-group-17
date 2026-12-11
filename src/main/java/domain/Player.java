@@ -21,7 +21,7 @@ public final class Player {
             throw new IllegalArgumentException("name must not be blank");
         }
         if (trimmedName.length() > MAX_NAME_LENGTH) {
-            throw new IllegalArgumentException("name must not exceed 30 characters");
+            throw new IllegalArgumentException("name must not exceed " + MAX_NAME_LENGTH + " characters");
         }
         return trimmedName;
     }
