@@ -127,4 +127,28 @@ public class CapturedPiecesTest {
         assertEquals(3, capturedPieces.getMaterialAdvantage(PieceColor.WHITE));
         assertEquals(-3, capturedPieces.getMaterialAdvantage(PieceColor.BLACK));
     }
+
+    @Test
+    public void getMaterialAdvantage_blackCapturesMore_blackAhead() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        capturedPieces.add(BLACK_KNIGHT);
+        capturedPieces.add(WHITE_ROOK);
+
+        assertEquals(-2, capturedPieces.getMaterialAdvantage(PieceColor.WHITE));
+        assertEquals(2, capturedPieces.getMaterialAdvantage(PieceColor.BLACK));
+    }
+
+    @Test
+    public void getMaterialAdvantage_equalValueCaptured_isEven() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        capturedPieces.add(BLACK_KNIGHT);
+        capturedPieces.add(WHITE_ROOK);
+        capturedPieces.add(BLACK_PAWN);
+        capturedPieces.add(BLACK_PAWN);
+
+        assertEquals(0, capturedPieces.getMaterialAdvantage(PieceColor.WHITE));
+        assertEquals(0, capturedPieces.getMaterialAdvantage(PieceColor.BLACK));
+    }
 }
