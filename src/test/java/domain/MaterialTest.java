@@ -16,4 +16,9 @@ public class MaterialTest {
         assertEquals(3, Material.valueOf(KNIGHT));
         assertEquals(3, Material.valueOf(BISHOP));
     }
+
+    @Test
+    public void valueOf_rook_isFive() {
+        assertEquals(5, Material.valueOf(ROOK));
+    }
 }
