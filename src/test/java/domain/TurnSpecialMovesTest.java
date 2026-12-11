@@ -1,6 +1,5 @@
 package domain;
 
-import domain.move.PieceMoves;
 import domain.piece.*;
 import org.junit.jupiter.api.Test;
 
@@ -131,7 +130,7 @@ public class TurnSpecialMovesTest {
     }
 
     private static PieceSelection realSelection(Board board) {
-        return new PieceSelection(board, new SafeMoves(new PieceMoves()::from));
+        return new PieceSelection(board);
     }
 
     private static void play(Turn turn, Position from, Position to) {

@@ -1,5 +1,24 @@
 # BVA: `domain.Turn`
 
+## Castling integration
+
+The controlled endgame fixture suppresses the receiving side's ordinary candidates to isolate castling. On a real board, lawful castling also permits the one-square king move to the safe transit square.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC64 | Standard board, both players develop knight and bishop | default pipeline offers and executes kingside castles for both colors | `click_standardOpening_castlesWithDefaultRules` | ✅ |
+| TC65 | Both colors have their queenside home pieces and clear paths | each color can castle queenside | `click_clearQueenside_castlesForEitherColor` | ✅ |
+| TC66 | White executes a castle | Black moves next | `click_castle_passesTurnOnce` | ✅ |
+| TC67 | White castle followed by returning White's king and rook to their home squares | selection omits both castle destinations after the earlier castle | `click_afterCastleAndReturn_cannotCastleAgain` | ✅ |
+| TC68 | Controlled ordinary candidates, Black's only remaining pipeline candidate is g8 | `hasAnyFor` returns true, Turn stays active and g8 is highlighted | `click_onlyCastleCandidate_doesNotEndGame` | ✅ |
+| TC69 | Controlled ordinary candidates, e8 is in check | castling is excluded and scan reports checkmate | `click_checkedCastleCandidate_endsInCheckmate` | ✅ |
+| TC70 | Controlled ordinary candidates, f8 is attacked | castling is excluded and scan reports stalemate | `click_attackedCastleTransit_endsInStalemate` | ✅ |
+| TC71 | Controlled ordinary candidates, g8 is attacked | castling is excluded and scan reports stalemate | `click_attackedCastleDestination_endsInStalemate` | ✅ |
+| TC72 | Full pipeline with ordinary and castling moves available | Turn stays active, transit and castle destinations are highlighted | `click_castleAndOrdinaryMoveAvailable_keepsGameActive` | ✅ |
+| TC73 | White executes a castle | selection and highlights are empty | `click_castle_clearsSelectionAndHighlights` | ✅ |
+| TC74 | White executes a castle | neither side gains a captured piece | `click_castle_preservesCaptureLists` | ✅ |
+| TC75 | Full pipeline after White attacks g8 | Black still has ordinary moves, but g8 is absent from highlights | `click_attackedCastle_omitsHighlight` | ✅ |
+
 `Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)`, `getCurrentColor()`, `getCapturedBy(PieceColor)`, `resign()`, `agreeToDraw()` and `getResult()`. Captures and `getCapturedBy` were added for issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27). `resign`, `agreeToDraw` and `getResult` were added for issue [#28 feature: resign or agree to a draw](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/28). Blocking clicks once the game is over was added for issue [#29 feature: end the game and start a new one](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/29).
 
 The behavior comes from the acceptance criteria in issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26). The tests use a real `Board` and a real `PieceSelection`. `LegalMoves` is an EasyMock mock, so the tests decide which squares are highlighted without needing the movement rules (#19 to #22).

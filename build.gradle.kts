@@ -105,7 +105,7 @@ tasks.check {
 pitest {
     pitestVersion = "1.15.3"
     junit5PluginVersion = "1.2.1"
-    targetClasses = setOf("domain.*")
+    targetClasses = setOf("domain.*", "language.*")
     excludedClasses = setOf("domain.piece.PieceType", "domain.piece.PieceColor")
     threads = 4
     outputFormats = setOf("HTML", "XML")
