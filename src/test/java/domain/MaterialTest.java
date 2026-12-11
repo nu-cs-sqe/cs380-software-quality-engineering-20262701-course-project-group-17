@@ -10,4 +10,10 @@ public class MaterialTest {
     public void valueOf_pawn_isOne() {
         assertEquals(1, Material.valueOf(PAWN));
     }
+
+    @Test
+    public void valueOf_minorPieces_areThree() {
+        assertEquals(3, Material.valueOf(KNIGHT));
+        assertEquals(3, Material.valueOf(BISHOP));
+    }
 }
