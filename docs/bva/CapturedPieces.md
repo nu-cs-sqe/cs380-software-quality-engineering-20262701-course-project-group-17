@@ -44,4 +44,4 @@ Added for the material score, our invented feature ([material-score.md](../requi
 | TC13 | add a black knight, then a white rook | -2 for `WHITE` and 2 for `BLACK` | `getMaterialAdvantage_blackCapturesMore_blackAhead` | :white_check_mark: |
 | TC14 | add a black knight, a white rook, then a black pawn and a black pawn | 0 for both: 3 + 1 + 1 against 5 | `getMaterialAdvantage_equalValueCaptured_isEven` | :white_check_mark: |
 | TC15 | `getMaterialAdvantage(null)` | `NullPointerException`: "color must not be null" | `getMaterialAdvantage_nullColor_throwsNullPointerException` | :white_check_mark: |
-| TC16 | add a promoted white queen | -1 for `WHITE` and 1 for `BLACK`: a promoted pawn counts as a pawn | `getMaterialAdvantage_promotedPieceCaptured_countsAsPawn` | :x: |
+| TC16 | add a promoted white queen | -1 for `WHITE` and 1 for `BLACK`: a promoted pawn counts as a pawn | `getMaterialAdvantage_promotedPieceCaptured_countsAsPawn` | :white_check_mark: |

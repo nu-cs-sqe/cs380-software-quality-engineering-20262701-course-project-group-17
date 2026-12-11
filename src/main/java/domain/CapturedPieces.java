@@ -26,8 +26,12 @@ public class CapturedPieces {
 
     private int materialCapturedBy(PieceColor capturer) {
         return getCapturedBy(capturer).stream()
-                .mapToInt(piece -> Material.valueOf(piece.getType()))
+                .mapToInt(piece -> Material.valueOf(scoredType(piece)))
                 .sum();
+    }
+
+    private static PieceType scoredType(Piece piece) {
+        return piece.isPromoted() ? PieceType.PAWN : piece.getType();
     }
 
     private static PieceColor opponentOf(PieceColor color) {
