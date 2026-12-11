@@ -13,12 +13,20 @@ public final class Piece {
         this.color = Objects.requireNonNull(color, "color must not be null");
     }
 
+    public static Piece promoted(PieceType type, PieceColor color) {
+        return new Piece(type, color);
+    }
+
     public PieceType getType() {
         return type;
     }
 
     public PieceColor getColor() {
         return color;
+    }
+
+    public boolean isPromoted() {
+        return true;
     }
 
     public boolean isSameColorAs(Piece other) {
