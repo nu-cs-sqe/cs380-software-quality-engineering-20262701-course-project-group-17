@@ -2,8 +2,7 @@ package domain;
 
 import domain.piece.PieceColor;
 
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public final class GameResult {
     private final PieceColor winner;
