@@ -187,25 +187,28 @@ public class MainTest {
 
     private static final class TestMessages
             extends ListResourceBundle {
+        private static final Object[][] CONTENTS = {
+            {"welcome.title", "Chess"},
+            {"welcome.playerOne", "Player 1 name (White)"},
+            {"welcome.playerTwo", "Player 2 name (Black)"},
+            {"welcome.start", "Start Game"},
+            {"welcome.error.invalidName", "Invalid names"},
+            {"game.player", "PLAYER {0} / {1}"},
+            {"game.color.white", "LIGHT"},
+            {"game.color.black", "DARK"},
+            {"game.currentTurn", "MOVE {0} / {1}"},
+            {"game.captured", "TAKEN {0} / {1}"},
+            {"game.none", "nothing"},
+            {"game.material.even", "EVEN"},
+            {"game.material.ahead", "AHEAD {0} / {1} / {2}"},
+            {"game.status.playing", "PLAYING"},
+            {"game.action.resign", "RESIGN"},
+            {"game.action.offerDraw", "OFFER DRAW"},
+        };
+
         @Override
         protected Object[][] getContents() {
-            return new Object[][] {
-                    {"welcome.title", "Chess"},
-                    {"welcome.playerOne", "Player 1 name (White)"},
-                    {"welcome.playerTwo", "Player 2 name (Black)"},
-                    {"welcome.start", "Start Game"},
-                    {"welcome.error.invalidName",
-                        "Invalid names"},
-                    {"game.player", "PLAYER {0} / {1}"},
-                    {"game.color.white", "LIGHT"},
-                    {"game.color.black", "DARK"},
-                    {"game.currentTurn", "MOVE {0} / {1}"},
-                    {"game.captured", "TAKEN {0} / {1}"},
-                    {"game.none", "nothing"},
-                    {"game.status.playing", "PLAYING"},
-                    {"game.action.resign", "RESIGN"},
-                    {"game.action.offerDraw", "OFFER DRAW"},
-            };
+            return CONTENTS.clone();
         }
     }
 }

@@ -92,6 +92,16 @@ public class PromotionTest {
     }
 
     @ParameterizedTest
+    @EnumSource(value = PieceType.class, names = {"QUEEN", "ROOK", "BISHOP", "KNIGHT"})
+    public void promote_anyChoice_marksThePieceAsPromoted(PieceType choice) {
+        place(at(0, 3), PAWN, WHITE);
+
+        Promotion.promote(board, at(0, 3), choice);
+
+        assertTrue(board.getPiece(at(0, 3)).orElseThrow().isPromoted());
+    }
+
+    @ParameterizedTest
     @EnumSource(value = PieceType.class, names = {"KING", "PAWN"})
     public void promote_choiceNotAllowed_throwsAndLeavesThePawn(PieceType choice) {
         place(at(0, 3), PAWN, WHITE);
