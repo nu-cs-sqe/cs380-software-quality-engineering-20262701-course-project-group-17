@@ -161,4 +161,14 @@ public class CapturedPiecesTest {
 
         assertEquals("color must not be null", exception.getMessage());
     }
+
+    @Test
+    public void getMaterialAdvantage_promotedPieceCaptured_countsAsPawn() {
+        CapturedPieces capturedPieces = new CapturedPieces();
+
+        capturedPieces.add(Piece.promoted(PieceType.QUEEN, PieceColor.WHITE));
+
+        assertEquals(-1, capturedPieces.getMaterialAdvantage(PieceColor.WHITE));
+        assertEquals(1, capturedPieces.getMaterialAdvantage(PieceColor.BLACK));
+    }
 }
