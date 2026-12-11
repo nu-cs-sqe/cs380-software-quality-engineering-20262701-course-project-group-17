@@ -183,3 +183,4 @@ combinations of legal-move availability and check state without duplicating the 
 |----|---------------|-----------------|-------------|--------------|
 | TC85 | a new game | 0 for `WHITE` and 0 for `BLACK` | `getMaterialAdvantage_newGame_isEven` | :white_check_mark: |
 | TC86 | 1. e4 d5 2. exd5 (White captures a pawn) | 1 for `WHITE` and -1 for `BLACK` | `getMaterialAdvantage_afterWhiteCapturesPawn_whiteAheadByOne` | :white_check_mark: |
+| TC87 | white pawn on b7, black rook on a8, kings on e1 and h8; 1. b8=Q+ Rxb8 | -1 for `WHITE` and 1 for `BLACK`: the captured queen was a pawn | `getMaterialAdvantage_promotedQueenCaptured_countsAsPawn` | :x: |

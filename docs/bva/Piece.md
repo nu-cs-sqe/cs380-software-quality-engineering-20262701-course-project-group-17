@@ -43,4 +43,14 @@ All tests are in `src/test/java/domain/piece/PieceTest.java`.
 | TC11 | two separate white queens | the same hash code | `hashCode_equalPieces_returnsSameValue` | :white_check_mark: |
 | TC12 | (KING, WHITE), (KING, BLACK), (QUEEN, WHITE), (PAWN, BLACK) | 0, 1, 2, 11 (the piece index, `type.ordinal() * 2 + color.ordinal()`) | `hashCode_anyPiece_returnsPieceIndex` | :white_check_mark: |
 
+### Method under test: `promoted(PieceType type, PieceColor color)` and `isPromoted()`
+Added for the material score ([material-score.md](../requirements/material-score.md)). A captured promoted pawn is worth 1 point, so a piece has to remember that it started as a pawn. A promoted piece moves and attacks like any piece of its type, so `equals` and `hashCode` still look only at the type and color.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC14 | `promoted(QUEEN, WHITE)` | `getType()` is QUEEN, `getColor()` is WHITE and `isPromoted()` is `true` | `promoted_queen_remembersItWasPromoted` | :x: |
+| TC15 | `new Piece(QUEEN, WHITE)` | `isPromoted()` is `false` | `isPromoted_ordinaryPiece_returnsFalse` | :x: |
+| TC16 | `promoted(QUEEN, WHITE)` compared with `new Piece(QUEEN, WHITE)` | equal, with the same hash code | `equals_promotedAndOrdinaryPiece_returnsTrue` | :x: |
+| TC17 | `promoted(null, WHITE)` and `promoted(QUEEN, null)` | `NullPointerException`: "type must not be null" / "color must not be null" | `promoted_nullArgument_throwsNullPointerException` | :x: |
+
 TC13 was added during review, so it sits with the other `isSameColorAs` cases rather than in numeric order. TC12 checks exact values instead of only "different hash codes". Enum hash codes can change from run to run, so a test built on them could fail at random. A fixed formula based on enum order gives each of the 12 pieces its own index, from 0 to 11, the same way `Position` numbers its 64 squares.
