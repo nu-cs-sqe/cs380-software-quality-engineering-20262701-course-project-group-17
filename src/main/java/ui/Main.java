@@ -1,6 +1,7 @@
 package ui;
 
 import domain.Game;
+import language.Languages;
 
 import javax.swing.*;
 import java.awt.*;
@@ -36,6 +37,10 @@ public final class Main {
                 welcome,
                 BorderLayout.CENTER);
         return content;
+    }
+
+    static JPanel createContent(Languages languages) {
+        return createContent(languages.messagesFor(languages.getDefault()));
     }
 
     private static void showGame(
