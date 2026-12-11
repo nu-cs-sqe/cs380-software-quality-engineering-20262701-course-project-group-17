@@ -62,6 +62,16 @@ public class EndOfGameIntegrationTest {
         assertSame(result, turn.getResult().orElseThrow());
     }
 
+    @Test
+    public void agreeToDrawMidGame_endsInDraw() {
+        playOpening();
+        turn.agreeToDraw();
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(EndReason.AGREEMENT, result.getReason());
+        assertTrue(result.getWinner().isEmpty());
+    }
+
     private void playOpening() {
         play("e2", "e4");
         play("e7", "e5");
