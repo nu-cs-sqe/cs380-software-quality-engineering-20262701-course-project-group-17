@@ -34,6 +34,21 @@ public class EndOfGameIntegrationTest {
         assertTrue(result.getWinner().isEmpty());
     }
 
+    @Test
+    public void resignMidGame_opponentWins() {
+        playOpening();
+        turn.resign();
+
+        GameResult result = turn.getResult().orElseThrow();
+        assertEquals(EndReason.RESIGNATION, result.getReason());
+        assertEquals(BLACK, result.getWinner().orElseThrow());
+    }
+
+    private void playOpening() {
+        play("e2", "e4");
+        play("e7", "e5");
+    }
+
     private void playFoolsMate() {
         play("f2", "f3");
         play("e7", "e5");
