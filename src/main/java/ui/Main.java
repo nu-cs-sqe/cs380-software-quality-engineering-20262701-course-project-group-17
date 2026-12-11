@@ -40,7 +40,11 @@ public final class Main {
     }
 
     static JPanel createContent(Languages languages) {
-        return createContent(languages.messagesFor(languages.getDefault()));
+        Objects.requireNonNull(languages, "languages must not be null");
+        JPanel content = new JPanel(new BorderLayout());
+        WelcomeView welcome = new WelcomeView(languages, (game, messages) -> showGame(content, messages, game));
+        content.add(welcome, BorderLayout.CENTER);
+        return content;
     }
 
     private static void showGame(
@@ -70,14 +74,14 @@ public final class Main {
     }
 
     private static void showApplication() {
-        ResourceBundle messages =
-                ResourceBundle.getBundle("messages");
+        Languages languages = Languages.standard();
+        ResourceBundle messages = languages.messagesFor(languages.getDefault());
         JFrame frame = new JFrame(
                 messages.getString("welcome.title"));
         frame.setDefaultCloseOperation(
                 JFrame.EXIT_ON_CLOSE);
         frame.setContentPane(
-                createContent(messages));
+                createContent(languages));
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
