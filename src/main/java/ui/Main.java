@@ -54,6 +54,14 @@ public final class Main {
         replaceContent(
                 content,
                 new MainView(messages, game));
+        retitleWindow(content, messages);
+    }
+
+    private static void retitleWindow(JPanel content, ResourceBundle messages) {
+        Window window = SwingUtilities.getWindowAncestor(content);
+        if (window instanceof Frame) {
+            ((Frame) window).setTitle(messages.getString("welcome.title"));
+        }
     }
 
     private static void replaceContent(
