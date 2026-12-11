@@ -41,4 +41,4 @@ All tests are in `src/test/java/domain/move/PromotionTest.java`.
 | TC13 | white pawn on (0,3); KING or PAWN | `IllegalArgumentException`: "a pawn can only be promoted to a queen, rook, bishop, or knight", and (0,3) still holds the white pawn | `promote_choiceNotAllowed_throwsAndLeavesThePawn` | :white_check_mark: |
 | TC14 | white pawn on (1,3) (not due); QUEEN | `IllegalArgumentException`: "position must hold a pawn on its last row", and (1,3) still holds the white pawn | `promote_noPromotionDue_throwsAndLeavesTheBoard` | :white_check_mark: |
 | TC15 | `board`, `position`, or `choice` is `null` | `NullPointerException` naming the argument | `promote_nullArgument_throwsNullPointerException` | :white_check_mark: |
-| TC16 | white pawn on (0,3); QUEEN | the queen on (0,3) reports `isPromoted()` as `true`, so the material score can count it as a pawn | `promote_anyChoice_marksThePieceAsPromoted` | :x: |
+| TC16 | white pawn on (0,3); each of QUEEN, ROOK, BISHOP, KNIGHT | the new piece on (0,3) reports `isPromoted()` as `true`, so the material score can count it as a pawn | `promote_anyChoice_marksThePieceAsPromoted` | :x: |
