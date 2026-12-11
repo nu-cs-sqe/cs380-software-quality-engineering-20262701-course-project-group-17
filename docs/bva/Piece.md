@@ -49,7 +49,7 @@ Added for the material score ([material-score.md](../requirements/material-score
 | ID | State / Input | Expected output | Test method | Implemented? |
 |----|---------------|-----------------|-------------|--------------|
 | TC14 | `promoted(QUEEN, WHITE)` | `getType()` is QUEEN, `getColor()` is WHITE and `isPromoted()` is `true` | `promoted_queen_remembersItWasPromoted` | :white_check_mark: |
-| TC15 | `new Piece(QUEEN, WHITE)` | `isPromoted()` is `false` | `isPromoted_ordinaryPiece_returnsFalse` | :x: |
+| TC15 | `new Piece(QUEEN, WHITE)` | `isPromoted()` is `false` | `isPromoted_ordinaryPiece_returnsFalse` | :white_check_mark: |
 | TC16 | `promoted(QUEEN, WHITE)` compared with `new Piece(QUEEN, WHITE)` | equal, with the same hash code | `equals_promotedAndOrdinaryPiece_returnsTrue` | :x: |
 | TC17 | `promoted(null, WHITE)` and `promoted(QUEEN, null)` | `NullPointerException`: "type must not be null" / "color must not be null" | `promoted_nullArgument_throwsNullPointerException` | :x: |
 
