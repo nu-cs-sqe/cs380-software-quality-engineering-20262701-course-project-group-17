@@ -1,17 +1,10 @@
 package ui;
 
-import domain.Game;
-import domain.PieceSelection;
-import domain.Position;
-import domain.PromotionChooser;
-import domain.SafeMoves;
-import domain.Turn;
-import domain.move.PieceMoves;
+import domain.*;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Objects;
-import java.util.ResourceBundle;
+import java.util.*;
 
 public final class MainView extends JPanel {
     private static final long serialVersionUID = 1L;
@@ -100,7 +93,7 @@ public final class MainView extends JPanel {
     }
 
     private static Turn createTurn(Game game, PromotionChooser promotionChooser) {
-        PieceSelection selection = new PieceSelection(game.getBoard(), new SafeMoves(new PieceMoves()::from));
-        return new Turn(game.getBoard(), selection, promotionChooser);
+        Board board = game.getBoard();
+        return new Turn(board, new PieceSelection(board), promotionChooser);
     }
 }
