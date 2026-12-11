@@ -26,6 +26,17 @@ Public reference arguments reject `null` with a message naming the argument. An 
 |----|---------------|-----------------|-------------|--------------|
 | TC45 | Legal White kingside candidate | destination safety checks the board with king and rook in their final positions | `from_castleReady_checksCompleteDestinationPosition` | ✅ |
 
+### App wiring
+
+`MainView` builds its `Turn` with `new PieceSelection(board)`, whose default rules include `CastlingMoves`. These tests start from the standard position with the squares between the White king and rook emptied, then click through the real `MainView`.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC46 | f1 and g1 empty; click e1, then g1 | king on g1, rook on f1, e1 and h1 empty | `clickSquare_whiteKingsideCastle_movesKingAndRook` | ✅ |
+| TC47 | b1, c1 and d1 empty; click e1, then c1 | king on c1, rook on d1, e1 and a1 empty | `clickSquare_whiteQueensideCastle_movesKingAndRook` | ✅ |
+
+TC46 and TC47 are in `src/test/java/ui/MainViewCastlingTest.java`.
+
 Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilityTest`, `CastlingMovesPathTest`, `CastlingMovesAttackTest` and `CastlingMovesPurityTest` in `src/test/java/domain/move/`.
 
 ### Constructor and candidate preservation
