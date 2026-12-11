@@ -19,7 +19,7 @@ public final class EnPassant {
                 .filter(EnPassant::isPawn)
                 .filter(pawn -> isEnemyPawnDoubleStep(board, lastMove, pawn.getColor()))
                 .filter(pawn -> isBeside(from, lastMove.getTo()))
-                .flatMap(pawn -> from.translate(diagonalToward(lastMove.getTo(), from, pawn)));
+                .flatMap(pawn -> from.translate(diagonalToward(from, lastMove.getTo(), pawn.getColor())));
     }
 
     private static boolean isEnemyPawnDoubleStep(Board board, Move move, PieceColor color) {
@@ -41,8 +41,8 @@ public final class EnPassant {
         return from.getRow() == other.getRow() && Math.abs(from.getCol() - other.getCol()) == 1;
     }
 
-    private static Direction diagonalToward(Position enemyPawn, Position from, Piece pawn) {
-        return new Direction(PawnRule.forwardStep(pawn.getColor()), enemyPawn.getCol() - from.getCol());
+    private static Direction diagonalToward(Position from, Position enemyPawn, PieceColor color) {
+        return new Direction(PawnRule.forwardStep(color), enemyPawn.getCol() - from.getCol());
     }
 
     public static Position capturedPawn(Move enPassantMove) {

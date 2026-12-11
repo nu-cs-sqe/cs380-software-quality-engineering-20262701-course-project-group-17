@@ -38,7 +38,7 @@ final class SlideRule implements MoveRule {
         Optional<Position> next = from.translate(direction);
         while (next.isPresent()) {
             reached.add(next.get());
-            next = next.filter(board::isEmpty).flatMap(square -> square.translate(direction));
+            next = next.filter(board::isEmpty).flatMap(position -> position.translate(direction));
         }
         return reached;
     }

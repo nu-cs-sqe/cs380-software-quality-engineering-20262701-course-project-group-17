@@ -9,6 +9,8 @@ import java.awt.*;
 import java.util.*;
 
 public final class PromotionDialog implements PromotionChooser {
+    private static final PieceType DEFAULT_CHOICE = PieceType.QUEEN;
+
     private final ResourceBundle messages;
     private final OptionAsker asker;
 
@@ -26,7 +28,7 @@ public final class PromotionDialog implements PromotionChooser {
     public PieceType choose(PieceColor color) {
         String[] options = Promotion.CHOICES.stream().map(this::label).toArray(String[]::new);
         int picked = asker.ask(messages.getString("promotion.title"), messages.getString("promotion.prompt"), options);
-        return picked == JOptionPane.CLOSED_OPTION ? PieceType.QUEEN : Promotion.CHOICES.get(picked);
+        return picked == JOptionPane.CLOSED_OPTION ? DEFAULT_CHOICE : Promotion.CHOICES.get(picked);
     }
 
     private String label(PieceType type) {

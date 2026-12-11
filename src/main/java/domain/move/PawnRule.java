@@ -20,8 +20,8 @@ final class PawnRule implements MoveRule {
         Direction forward = new Direction(forwardStep(color), 0);
         Optional<Position> oneStep = from.translate(forward).filter(board::isEmpty);
         Optional<Position> twoSteps = oneStep
-                .filter(square -> isOnStartRow(from, color))
-                .flatMap(square -> square.translate(forward))
+                .filter(ahead -> isOnStartRow(from, color))
+                .flatMap(ahead -> ahead.translate(forward))
                 .filter(board::isEmpty);
         return Stream.of(oneStep, twoSteps).flatMap(Optional::stream);
     }
