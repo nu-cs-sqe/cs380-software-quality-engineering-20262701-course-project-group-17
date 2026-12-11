@@ -112,42 +112,31 @@ public class EndOfGameIntegrationTest {
     }
 
     private void playOpening() {
-        play("e2", "e4");
-        play("e7", "e5");
+        play("e2", "e4", "e7", "e5");
     }
 
     private void playFoolsMate() {
-        play("f2", "f3");
-        play("e7", "e5");
-        play("g2", "g4");
-        play("d8", "h4");
+        play("f2", "f3", "e7", "e5");
+        play("g2", "g4", "d8", "h4");
     }
 
     private void playLoydStalemate() {
-        play("e2", "e3");
-        play("a7", "a5");
-        play("d1", "h5");
-        play("a8", "a6");
-        play("h5", "a5");
-        play("h7", "h5");
-        play("h2", "h4");
-        play("a6", "h6");
-        play("a5", "c7");
-        play("f7", "f6");
-        play("c7", "d7");
-        play("e8", "f7");
-        play("d7", "b7");
-        play("d8", "d3");
-        play("b7", "b8");
-        play("d3", "h7");
-        play("b8", "c8");
-        play("f7", "g6");
+        play("e2", "e3", "a7", "a5");
+        play("d1", "h5", "a8", "a6");
+        play("h5", "a5", "h7", "h5");
+        play("h2", "h4", "a6", "h6");
+        play("a5", "c7", "f7", "f6");
+        play("c7", "d7", "e8", "f7");
+        play("d7", "b7", "d8", "d3");
+        play("b7", "b8", "d3", "h7");
+        play("b8", "c8", "f7", "g6");
         play("c8", "e6");
     }
 
-    private void play(String from, String to) {
-        turn.click(square(from));
-        turn.click(square(to));
+    private void play(String... squares) {
+        for (String name : squares) {
+            turn.click(square(name));
+        }
     }
 
     private static Position square(String name) {
