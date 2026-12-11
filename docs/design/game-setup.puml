@@ -61,12 +61,10 @@ package domain {
         - board: Board
         - whitePlayer: Player
         - blackPlayer: Player
-        - currentPlayer: Player
         + Game(player1Name: String, player2Name: String)
         + getBoard(): Board
         + getWhitePlayer(): Player
         + getBlackPlayer(): Player
-        + getCurrentPlayer(): Player
     }
 }
 
