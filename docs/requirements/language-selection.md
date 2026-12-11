@@ -8,7 +8,7 @@ As a player, I want to pick the language before the game starts, so that I can u
 
 ## Definitions
 
-- A supported language is a `Locale` in the list kept by `language.Languages`. Today that list is English, then Chinese.
+- A supported language is a `Locale` in the list kept by `language.Languages`, which reads it from `src/main/resources/languages.txt`. Today that list is English, then Chinese.
 - The default language is the first one in the list, so English.
 - Each supported language has its own `messages_xx.properties` file. That file says what the language is called in that language, under `language.name` (for example "English" and "中文").
 - A requested locale matches a supported one when they share a language code. The region doesn't matter, so `zh_CN` matches Chinese.
@@ -20,7 +20,7 @@ As a player, I want to pick the language before the game starts, so that I can u
 - Choosing a language changes the welcome screen's text right away, including a name error that is already showing.
 - Starting a game hands the chosen messages to whatever opens the next screen, so every later screen uses the same language.
 - A locale that isn't supported falls back to English. It never falls back to the computer's own language.
-- The list of languages lives in one place. Adding a language means adding one `messages_xx.properties` file and one entry in that list, with no change to the selector.
+- The list of languages lives in one place. Adding a language means adding one `messages_xx.properties` file and one line to `languages.txt`, with no change to any code.
 - The existing `WelcomeView(ResourceBundle, Consumer<Game>)` constructor keeps working unchanged, without a selector.
 
 ## Use Case: Choose a Language
