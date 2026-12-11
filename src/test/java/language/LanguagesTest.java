@@ -17,6 +17,31 @@ public class LanguagesTest {
     }
 
     @Test
+    public void fromResource_listWithANewLanguage_supportsItInFileOrder() {
+        Languages languages = Languages.fromResource("/languages-with-french.txt");
+
+        assertEquals(List.of(ENGLISH, CHINESE, FRENCH), languages.getSupported());
+    }
+
+    @Test
+    public void fromResource_emptyList_throwsIllegalArgumentException() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> Languages.fromResource("/languages-empty.txt"));
+
+        assertEquals("supported must contain at least one locale", exception.getMessage());
+    }
+
+    @Test
+    public void fromResource_missingList_throwsIllegalStateException() {
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> Languages.fromResource("/no-such-list.txt"));
+
+        assertEquals("language list not found: /no-such-list.txt", exception.getMessage());
+    }
+
+    @Test
     public void constructor_nullList_throwsNullPointerException() {
         NullPointerException exception = assertThrows(
                 NullPointerException.class,
