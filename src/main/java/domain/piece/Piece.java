@@ -7,10 +7,20 @@ public final class Piece {
 
     private final PieceType type;
     private final PieceColor color;
+    private final boolean promoted;
 
     public Piece(PieceType type, PieceColor color) {
+        this(type, color, false);
+    }
+
+    private Piece(PieceType type, PieceColor color, boolean promoted) {
         this.type = Objects.requireNonNull(type, "type must not be null");
         this.color = Objects.requireNonNull(color, "color must not be null");
+        this.promoted = promoted;
+    }
+
+    public static Piece promoted(PieceType type, PieceColor color) {
+        return new Piece(type, color, true);
     }
 
     public PieceType getType() {
@@ -19,6 +29,10 @@ public final class Piece {
 
     public PieceColor getColor() {
         return color;
+    }
+
+    public boolean isPromoted() {
+        return promoted;
     }
 
     public boolean isSameColorAs(Piece other) {

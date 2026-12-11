@@ -111,6 +111,10 @@ public class Turn {
         return capturedPieces.getCapturedBy(capturer);
     }
 
+    public int getMaterialAdvantage(PieceColor color) {
+        return capturedPieces.getMaterialAdvantage(color);
+    }
+
     public Optional<GameResult> getResult() {
         return Optional.ofNullable(result);
     }

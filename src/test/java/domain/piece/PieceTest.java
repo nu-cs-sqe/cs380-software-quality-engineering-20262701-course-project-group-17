@@ -89,4 +89,38 @@ public class PieceTest {
     public void hashCode_anyPiece_returnsPieceIndex(PieceType type, PieceColor color, int expectedIndex) {
         assertEquals(expectedIndex, new Piece(type, color).hashCode());
     }
+
+    @Test
+    public void promoted_queen_remembersItWasPromoted() {
+        Piece promotedQueen = Piece.promoted(QUEEN, WHITE);
+
+        assertEquals(QUEEN, promotedQueen.getType());
+        assertEquals(WHITE, promotedQueen.getColor());
+        assertTrue(promotedQueen.isPromoted());
+    }
+
+    @Test
+    public void isPromoted_ordinaryPiece_returnsFalse() {
+        assertFalse(new Piece(QUEEN, WHITE).isPromoted());
+    }
+
+    @Test
+    public void equals_promotedAndOrdinaryPiece_returnsTrue() {
+        Piece promotedQueen = Piece.promoted(QUEEN, WHITE);
+        Piece ordinaryQueen = new Piece(QUEEN, WHITE);
+
+        assertEquals(ordinaryQueen, promotedQueen);
+        assertEquals(ordinaryQueen.hashCode(), promotedQueen.hashCode());
+    }
+
+    @Test
+    public void promoted_nullArgument_throwsNullPointerException() {
+        NullPointerException nullType =
+                assertThrows(NullPointerException.class, () -> Piece.promoted(null, WHITE));
+        NullPointerException nullColor =
+                assertThrows(NullPointerException.class, () -> Piece.promoted(QUEEN, null));
+
+        assertEquals("type must not be null", nullType.getMessage());
+        assertEquals("color must not be null", nullColor.getMessage());
+    }
 }
