@@ -68,15 +68,6 @@ package domain {
     }
 }
 
-package ui {
-    class Main
-    class WelcomeView
-    class MainView
-    class BoardView
-    class GameStatsView
-    class BoardController
-}
-
 Piece --> PieceType
 Piece --> PieceColor
 Board --> "0..64" Piece
@@ -85,10 +76,4 @@ Player --> PieceColor
 Game --> Board
 Game --> "2" Player
 
-Main ..> WelcomeView
-WelcomeView ..> MainView
-MainView --> BoardView
-MainView --> GameStatsView
-BoardView --> BoardController
-BoardController --> Game
 @enduml
