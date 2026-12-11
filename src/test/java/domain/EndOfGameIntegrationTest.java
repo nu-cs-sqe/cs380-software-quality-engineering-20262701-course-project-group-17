@@ -88,6 +88,14 @@ public class EndOfGameIntegrationTest {
         assertClickSelectsNothing("g6");
     }
 
+    @Test
+    public void resignMidGame_clickPieceAfterwards_selectsNothing() {
+        playOpening();
+        turn.resign();
+
+        assertClickSelectsNothing("g1");
+    }
+
     private void assertClickSelectsNothing(String name) {
         turn.click(square(name));
 
