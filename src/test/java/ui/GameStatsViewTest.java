@@ -370,25 +370,29 @@ public class GameStatsViewTest {
     }
 
     private static final class TestMessages extends ListResourceBundle {
+        private static final Object[][] CONTENTS = {
+            {"game.player", "PLAYER {0} / {1}"},
+            {"game.color.white", "LIGHT"},
+            {"game.color.black", "DARK"},
+            {"game.currentTurn", "MOVE {0} / {1}"},
+            {"game.captured", "TAKEN {0} / {1}"},
+            {"game.none", "nothing"},
+            {"game.material.even", "EVEN"},
+            {"game.material.ahead", "AHEAD {0} / {1} / {2}"},
+            {"game.piece.black.pawn", "black-pawn"},
+            {"game.piece.white.pawn", "white-pawn"},
+            {"game.status.playing", "PLAYING"},
+            {"game.status.check", "CHECK"},
+            {"game.result.win", "WIN {0} / {1} / {2}"},
+            {"game.reason.resignation", "gave-up"},
+            {"game.result.draw", "DRAW {0}"},
+            {"game.reason.agreement", "agreed"},
+            {"game.reason.stalemate", "stalemate"},
+        };
+
         @Override
         protected Object[][] getContents() {
-            return new Object[][] {
-                    {"game.player", "PLAYER {0} / {1}"},
-                    {"game.color.white", "LIGHT"},
-                    {"game.color.black", "DARK"},
-                    {"game.currentTurn", "MOVE {0} / {1}"},
-                    {"game.captured", "TAKEN {0} / {1}"},
-                    {"game.none", "nothing"},
-                    {"game.piece.black.pawn", "black-pawn"},
-                    {"game.piece.white.pawn", "white-pawn"},
-                    {"game.status.playing", "PLAYING"},
-                    {"game.status.check", "CHECK"},
-                    {"game.result.win", "WIN {0} / {1} / {2}"},
-                    {"game.reason.resignation", "gave-up"},
-                    {"game.result.draw", "DRAW {0}"},
-                    {"game.reason.agreement", "agreed"},
-                    {"game.reason.stalemate", "stalemate"},
-            };
+            return CONTENTS.clone();
         }
     }
 }
