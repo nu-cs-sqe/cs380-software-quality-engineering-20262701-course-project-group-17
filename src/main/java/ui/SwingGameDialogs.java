@@ -11,8 +11,7 @@ final class SwingGameDialogs implements GameDialogs {
     private final ResourceBundle messages;
 
     SwingGameDialogs(ResourceBundle messages) {
-        this.messages = Objects.requireNonNull(
-                messages, "messages must not be null");
+        this.messages = Objects.requireNonNull(messages, "messages must not be null");
     }
 
     @Override

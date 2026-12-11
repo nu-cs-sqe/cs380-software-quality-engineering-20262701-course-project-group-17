@@ -20,59 +20,37 @@ public final class Main {
     }
 
     static JPanel createContent(ResourceBundle messages) {
-        ResourceBundle checkedMessages =
-                Objects.requireNonNull(
-                        messages,
-                        "messages must not be null");
-        JPanel content =
-                new JPanel(new BorderLayout());
-        WelcomeView welcome = new WelcomeView(
-                checkedMessages,
-                game -> showGame(
-                        content,
-                        checkedMessages,
-                        game));
-        content.add(
-                welcome,
-                BorderLayout.CENTER);
+        ResourceBundle checkedMessages = Objects.requireNonNull(messages, "messages must not be null");
+        JPanel content = new JPanel(new BorderLayout());
+        WelcomeView welcome = new WelcomeView(checkedMessages, game -> showGame(content, checkedMessages, game));
+        content.add(welcome, BorderLayout.CENTER);
         return content;
     }
 
-    private static void showGame(
-            JPanel content,
-            ResourceBundle messages,
-            Game game) {
-        replaceContent(
-                content,
-                new MainView(messages, game));
+    private static void showGame(JPanel content, ResourceBundle messages, Game game) {
+        replaceContent(content, new MainView(messages, game));
     }
 
-    private static void replaceContent(
-            JPanel content,
-            JComponent view) {
+    private static void replaceContent(JPanel content, JComponent view) {
         content.removeAll();
-        content.add(
-                view,
-                BorderLayout.CENTER);
+        content.add(view, BorderLayout.CENTER);
         content.revalidate();
         content.repaint();
+        resizeWindowOf(content);
+    }
 
-        Window window =
-                SwingUtilities.getWindowAncestor(content);
+    private static void resizeWindowOf(JComponent content) {
+        Window window = SwingUtilities.getWindowAncestor(content);
         if (window != null) {
             window.pack();
         }
     }
 
     private static void showApplication() {
-        ResourceBundle messages =
-                ResourceBundle.getBundle("messages");
-        JFrame frame = new JFrame(
-                messages.getString("welcome.title"));
-        frame.setDefaultCloseOperation(
-                JFrame.EXIT_ON_CLOSE);
-        frame.setContentPane(
-                createContent(messages));
+        ResourceBundle messages = ResourceBundle.getBundle("messages");
+        JFrame frame = new JFrame(messages.getString("welcome.title"));
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setContentPane(createContent(messages));
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
