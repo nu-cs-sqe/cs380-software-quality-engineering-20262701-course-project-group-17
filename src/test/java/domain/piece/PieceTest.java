@@ -112,4 +112,15 @@ public class PieceTest {
         assertEquals(ordinaryQueen, promotedQueen);
         assertEquals(ordinaryQueen.hashCode(), promotedQueen.hashCode());
     }
+
+    @Test
+    public void promoted_nullArgument_throwsNullPointerException() {
+        NullPointerException nullType =
+                assertThrows(NullPointerException.class, () -> Piece.promoted(null, WHITE));
+        NullPointerException nullColor =
+                assertThrows(NullPointerException.class, () -> Piece.promoted(QUEEN, null));
+
+        assertEquals("type must not be null", nullType.getMessage());
+        assertEquals("color must not be null", nullColor.getMessage());
+    }
 }

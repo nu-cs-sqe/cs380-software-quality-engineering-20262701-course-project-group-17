@@ -51,6 +51,6 @@ Added for the material score ([material-score.md](../requirements/material-score
 | TC14 | `promoted(QUEEN, WHITE)` | `getType()` is QUEEN, `getColor()` is WHITE and `isPromoted()` is `true` | `promoted_queen_remembersItWasPromoted` | :white_check_mark: |
 | TC15 | `new Piece(QUEEN, WHITE)` | `isPromoted()` is `false` | `isPromoted_ordinaryPiece_returnsFalse` | :white_check_mark: |
 | TC16 | `promoted(QUEEN, WHITE)` compared with `new Piece(QUEEN, WHITE)` | equal, with the same hash code | `equals_promotedAndOrdinaryPiece_returnsTrue` | :white_check_mark: |
-| TC17 | `promoted(null, WHITE)` and `promoted(QUEEN, null)` | `NullPointerException`: "type must not be null" / "color must not be null" | `promoted_nullArgument_throwsNullPointerException` | :x: |
+| TC17 | `promoted(null, WHITE)` and `promoted(QUEEN, null)` | `NullPointerException`: "type must not be null" / "color must not be null" | `promoted_nullArgument_throwsNullPointerException` | :white_check_mark: |
 
 TC13 was added during review, so it sits with the other `isSameColorAs` cases rather than in numeric order. TC12 checks exact values instead of only "different hash codes". Enum hash codes can change from run to run, so a test built on them could fail at random. A fixed formula based on enum order gives each of the 12 pieces its own index, from 0 to 11, the same way `Position` numbers its 64 squares.
