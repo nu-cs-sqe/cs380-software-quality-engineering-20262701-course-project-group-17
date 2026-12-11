@@ -62,4 +62,4 @@ A legal castle guarantees that the king could make an ordinary one-square move t
 
 ## UI Boundary
 
-The integration branch's base has no Swing gameplay composition root. When the Swing integration from PR #64 is available in the stack, wire `MainView` to the standard `PieceSelection(Board)` pipeline. Verify that a king click highlights a legal castle, a destination click refreshes both pieces and passes the turn once, and an illegal castle is absent from the highlights. Keep the integration PR in draft and track it as part of #51 until that wiring is verified.
+`MainView` on `main` still builds its own `new SafeMoves(new PieceMoves()::from)` pipeline, so the app doesn't offer castling yet. PR #89 wires `MainView` to the standard `PieceSelection(Board)` pipeline and adds `MainViewCastlingTest`, which castles kingside and queenside through clicks on the game screen.
