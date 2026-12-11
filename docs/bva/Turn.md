@@ -19,6 +19,22 @@ The controlled endgame fixture suppresses the receiving side's ordinary candidat
 | TC74 | White executes a castle | neither side gains a captured piece | `click_castle_preservesCaptureLists` | ✅ |
 | TC75 | Full pipeline after White attacks g8 | Black still has ordinary moves, but g8 is absent from highlights | `click_attackedCastle_omitsHighlight` | ✅ |
 
+## End of a game integration (issue #73)
+
+These cases come from issue [#73 feature: integration test the end of a game](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/73). They live in `EndOfGameIntegrationTest`, start from `Board.createStandard()` and use `PieceSelection(Board)`, so every move goes through the real `SafeMoves`, `CastlingMoves` and `PieceMoves`. Nothing is mocked. Each ending is reached by real play or by `resign()` / `agreeToDraw()`. The mid-game cases first check that e4 and e5 really hold the White and Black pawns; the boundary is the move or call that ends the game, and the click right after it.
+
+| ID | State / Input | Expected output | Test method | Implemented? |
+|----|---------------|-----------------|-------------|--------------|
+| TC76 | Fool's Mate: f3 e5 g4 Qh4# | result is a `BLACK` win by `CHECKMATE` | `foolsMate_blackWinsByCheckmate` | :white_check_mark: |
+| TC77 | Sam Loyd's ten-move stalemate, ending 10. Qe6 | result is a `STALEMATE` draw with no winner | `loydStalemate_endsInDrawWithNoWinner` | :white_check_mark: |
+| TC78 | e4 e5, then White resigns | result is a `BLACK` win by `RESIGNATION` | `resignMidGame_opponentWins` | :white_check_mark: |
+| TC79 | e4 e5, White resigns, then White tries Nf3 | board is unchanged and the result stays the same | `resignMidGame_noFurtherMoveAccepted` | :white_check_mark: |
+| TC80 | e4 e5, then both agree to a draw | result is an `AGREEMENT` draw with no winner | `agreeToDrawMidGame_endsInDraw` | :white_check_mark: |
+| TC81 | after Fool's Mate, click White's a2 pawn | nothing is selected or highlighted | `foolsMate_clickPieceAfterwards_selectsNothing` | :white_check_mark: |
+| TC82 | after the Loyd stalemate, click Black's king on g6 | nothing is selected or highlighted | `loydStalemate_clickPieceAfterwards_selectsNothing` | :white_check_mark: |
+| TC83 | after White resigns, click White's g1 knight | nothing is selected or highlighted | `resignMidGame_clickPieceAfterwards_selectsNothing` | :white_check_mark: |
+| TC84 | after a draw is agreed, click White's g1 knight | nothing is selected or highlighted | `agreeToDrawMidGame_clickPieceAfterwards_selectsNothing` | :white_check_mark: |
+
 `Turn` knows whose turn it is and turns a click on a square into either a selection or a move. Its public methods are `Turn(Board, PieceSelection)`, `click(Position)`, `getCurrentColor()`, `getCapturedBy(PieceColor)`, `resign()`, `agreeToDraw()` and `getResult()`. Captures and `getCapturedBy` were added for issue [#27 feature: capture a piece](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/27). `resign`, `agreeToDraw` and `getResult` were added for issue [#28 feature: resign or agree to a draw](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/28). Blocking clicks once the game is over was added for issue [#29 feature: end the game and start a new one](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/29).
 
 The behavior comes from the acceptance criteria in issue [#26 feature: move a piece and switch turns](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/26). The tests use a real `Board` and a real `PieceSelection`. `LegalMoves` is an EasyMock mock, so the tests decide which squares are highlighted without needing the movement rules (#19 to #22).
