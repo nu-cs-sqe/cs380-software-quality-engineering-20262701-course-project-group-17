@@ -205,10 +205,13 @@
 
 1. [done] Kris: All seven movement PRs merged; issues [#19](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/19) to [#24](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/24) closed
 2. [not started] Kris: `PieceMoves` in `Turn`, check, and en passant and promotion during play
-3. [in review] Max: End game ([PR #60](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/60))
-4. [not started] Max: `Game` owning `Turn`, castling, and `GameStatsView`
-5. [in review] Cindy: `WelcomeView` ([PR #61](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/61)) and `BoardView` ([PR #62](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/62))
-6. [not started] Cindy: Checkmate, stalemate, and language selection
+3. [done] Max: End game ([PR #60](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/60)), merged
+4. [done] Max: Reviewed and merged Cindy's checkmate ([PR #70](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/70)), Swing UI wiring ([PR #64](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/64), after two rounds of requested changes), and castling ([PR #75](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/75), [PR #76](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/76)); approved stalemate ([PR #71](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/71)) and `GameStatsView` ([PR #63](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/63)). Cindy built castling and `GameStatsView`, which were first planned for Max.
+5. [done] Max: Added board issues for playing by clicking the board ([#72](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/72)), an end-of-game integration test ([#73](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/73)), and a clean code pass ([#74](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/74)), and updated [#47](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/47), [#52](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/52), and [#54](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/54)
+6. [in progress] Max: End-of-game integration test with 9 tests covering checkmate, stalemate, resign, draw, and clicks after the game ends ([#73](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/73)), and a clean code pass ([#74](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/issues/74)). Both branches are green and ready for PRs.
+7. [not started] Max: `Game` owning `Turn`
+8. [in review] Cindy: `WelcomeView` ([PR #61](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/61)) and `BoardView` ([PR #62](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/62))
+9. [not started] Cindy: Checkmate, stalemate, and language selection
 
 ## Part 3. Individual Progress
 ### Kris
@@ -218,8 +221,8 @@
 
 ### Max
 - PRs created: none
-- PRs merged: none
-- PRs reviewed: none
+- PRs merged: [#60](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/60)
+- PRs reviewed: [#16](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/16), [#63](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/63), [#64](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/64), [#70](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/70), [#71](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/71), [#75](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/75), [#76](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/76)
 
 ### Cindy
 - PRs created: [#62](https://github.com/nu-cs-sqe/cs380-software-quality-engineering-20262701-course-project-group-17/pull/62)
