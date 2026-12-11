@@ -97,10 +97,10 @@ public final class WelcomeView extends JPanel {
     }
 
     private static JLabel createTitle() {
-        JLabel title = new JLabel("", SwingConstants.CENTER);
-        title.setName("welcome-title");
-        title.setFont(title.getFont().deriveFont(Font.BOLD, TITLE_FONT_SIZE));
-        return title;
+        JLabel label = new JLabel("", SwingConstants.CENTER);
+        label.setName("welcome-title");
+        label.setFont(label.getFont().deriveFont(Font.BOLD, TITLE_FONT_SIZE));
+        return label;
     }
 
     private JPanel createForm() {

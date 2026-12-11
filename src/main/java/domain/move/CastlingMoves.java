@@ -67,8 +67,7 @@ public final class CastlingMoves implements LegalMoves {
     public Set<Position> from(Board board, Position position) {
         Objects.requireNonNull(board, "board must not be null");
         Objects.requireNonNull(position, "position must not be null");
-        board.getPiece(position)
-                .orElseThrow(() -> new IllegalArgumentException("position must hold a piece"));
+        requirePiece(board, position);
         Set<Position> destinations = new HashSet<>(candidates.from(board, position));
         for (Castle castle : CASTLES) {
             if (castle.isReady(board, position)) {
@@ -76,6 +75,12 @@ public final class CastlingMoves implements LegalMoves {
             }
         }
         return Set.copyOf(destinations);
+    }
+
+    private static void requirePiece(Board board, Position position) {
+        if (board.isEmpty(position)) {
+            throw new IllegalArgumentException("position must hold a piece");
+        }
     }
 
     private static final class Castle {
@@ -136,15 +141,15 @@ public final class CastlingMoves implements LegalMoves {
             return !CHECK_DETECTOR.isInCheck(afterMove, color);
         }
 
-        private void execute(Board board) {
-            board.movePiece(rookHome, transit);
-            board.movePiece(kingHome, destination);
-        }
-
         private boolean isDestinationSafe(Board board) {
             Board afterCastle = board.copy();
             execute(afterCastle);
             return !CHECK_DETECTOR.isInCheck(afterCastle, color);
+        }
+
+        private void execute(Board board) {
+            board.movePiece(rookHome, transit);
+            board.movePiece(kingHome, destination);
         }
     }
 }
