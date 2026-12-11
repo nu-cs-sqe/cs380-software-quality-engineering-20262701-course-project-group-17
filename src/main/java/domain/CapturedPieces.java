@@ -18,4 +18,8 @@ public class CapturedPieces {
                 .filter(piece -> piece.getColor() != capturer)
                 .collect(Collectors.toUnmodifiableList());
     }
+
+    public int getMaterialAdvantage(PieceColor color) {
+        return -1;
+    }
 }
