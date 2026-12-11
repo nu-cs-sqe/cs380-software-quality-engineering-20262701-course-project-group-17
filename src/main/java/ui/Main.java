@@ -30,13 +30,6 @@ public final class Main {
         return content;
     }
 
-    static JPanel createContent(ResourceBundle messages) {
-        Objects.requireNonNull(messages, "messages must not be null");
-        JPanel content = new JPanel(new BorderLayout());
-        content.add(new WelcomeView(messages, game -> showGame(content, messages, game)), BorderLayout.CENTER);
-        return content;
-    }
-
     private static void showGame(JPanel content, ResourceBundle messages, Game game) {
         replaceContent(content, new MainView(messages, game));
         retitleWindow(content, messages);
