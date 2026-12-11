@@ -103,4 +103,13 @@ public class PieceTest {
     public void isPromoted_ordinaryPiece_returnsFalse() {
         assertFalse(new Piece(QUEEN, WHITE).isPromoted());
     }
+
+    @Test
+    public void equals_promotedAndOrdinaryPiece_returnsTrue() {
+        Piece promotedQueen = Piece.promoted(QUEEN, WHITE);
+        Piece ordinaryQueen = new Piece(QUEEN, WHITE);
+
+        assertEquals(ordinaryQueen, promotedQueen);
+        assertEquals(ordinaryQueen.hashCode(), promotedQueen.hashCode());
+    }
 }
