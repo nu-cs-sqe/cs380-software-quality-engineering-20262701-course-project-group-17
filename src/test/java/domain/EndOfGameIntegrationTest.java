@@ -81,6 +81,13 @@ public class EndOfGameIntegrationTest {
         assertClickSelectsNothing("a2");
     }
 
+    @Test
+    public void loydStalemate_clickPieceAfterwards_selectsNothing() {
+        playLoydStalemate();
+
+        assertClickSelectsNothing("g6");
+    }
+
     private void assertClickSelectsNothing(String name) {
         turn.click(square(name));
 
