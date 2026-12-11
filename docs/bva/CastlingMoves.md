@@ -35,7 +35,11 @@ Public reference arguments reject `null` with a message naming the argument. An 
 | TC46 | f1 and g1 empty; click e1, then g1 | king on g1, rook on f1, e1 and h1 empty | `clickSquare_whiteKingsideCastle_movesKingAndRook` | ✅ |
 | TC47 | b1, c1 and d1 empty; click e1, then c1 | king on c1, rook on d1, e1 and a1 empty | `clickSquare_whiteQueensideCastle_movesKingAndRook` | ✅ |
 
-TC46 and TC47 are in `src/test/java/ui/MainViewCastlingTest.java`.
+| TC48 | f1 and g1 empty; click e1 | g1 (castle) and f1 are highlighted | `clickSquare_kingThatCanCastle_highlightsCastlingSquare` | ✅ |
+| TC49 | f1, g1 and f2 empty, Black rook on f3; click e1 | g1 is not highlighted, because the king would pass through check on f1 | `clickSquare_castlingThroughCheck_isNotHighlighted` | ✅ |
+| TC50 | f1 and g1 empty; click e1, then g1 | no highlights remain after the castle | `clickSquare_afterCastling_clearsHighlights` | ✅ |
+
+TC46-TC50 are in `src/test/java/ui/MainViewCastlingTest.java`. `MainView` passes `PieceSelection.getHighlights()` to `BoardView.refresh(Set<Position>)`, which colors exactly those squares; `BoardViewTest` checks that highlighted squares get the highlight color and that clearing them restores the normal square colors.
 
 Tests are split by behavior across `CastlingMovesTest`, `CastlingMovesEligibilityTest`, `CastlingMovesPathTest`, `CastlingMovesAttackTest` and `CastlingMovesPurityTest` in `src/test/java/domain/move/`.
 
