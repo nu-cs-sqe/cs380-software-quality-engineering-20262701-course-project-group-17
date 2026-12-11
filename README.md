@@ -49,3 +49,9 @@ SpotBugs checks all main and test code. `config/spotbugs/exclude.xml` has one ex
   corrected in commit `e5530c2`. Following an email exchange with Prof. Yiji
   on December 7, 2026, the instructor granted an exception and confirmed
   that the feature did not need to be redone.
+- WelcomeView TC12 TDD verification issue. The RED test was committed
+  before the null-message check. The same test method was then added a
+  second time, so the test suite failed to compile when commit `e211c28`
+  was pushed as GREEN on December 4, 2026. Commit `671b24a` removed the
+  duplicate and kept the original TC12 test. A JDK 11 rerun on the
+  corrected commit passed all 184 tests.
