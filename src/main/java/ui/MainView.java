@@ -105,7 +105,7 @@ public final class MainView extends JPanel {
         boolean active = turn.getResult().isEmpty();
         resignButton.setEnabled(active);
         drawButton.setEnabled(active);
-        boardView.refresh(selection.getHighlights());
+        boardView.refresh(selection.getHighlights(), selection.getSelected());
         gameStatsView.refresh();
     }
 }

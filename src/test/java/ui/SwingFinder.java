@@ -27,6 +27,14 @@ final class SwingFinder {
                 .orElseThrow(() -> new AssertionError("missing label for: " + field.getName()));
     }
 
+    static String pieceOn(AbstractButton square) {
+        Icon icon = square.getIcon();
+        if (icon == null) {
+            return "";
+        }
+        return ((ImageIcon) icon).getDescription();
+    }
+
     static void onEdt(Runnable action) throws Exception {
         SwingUtilities.invokeAndWait(action);
     }

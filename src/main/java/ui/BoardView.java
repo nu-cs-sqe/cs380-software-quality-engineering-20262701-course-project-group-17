@@ -13,6 +13,7 @@ public final class BoardView extends JPanel {
     private static final Color LIGHT_SQUARE = new Color(240, 217, 181);
     private static final Color DARK_SQUARE = new Color(181, 136, 99);
     static final Color HIGHLIGHT_SQUARE = new Color(130, 190, 110);
+    static final Color SELECTED_SQUARE = HIGHLIGHT_SQUARE;
     private static final Map<PieceType, String> WHITE_SYMBOLS = Map.of(
             PieceType.KING, "♔", PieceType.QUEEN, "♕", PieceType.ROOK, "♖",
             PieceType.BISHOP, "♗", PieceType.KNIGHT, "♘", PieceType.PAWN, "♙");
@@ -53,7 +54,7 @@ public final class BoardView extends JPanel {
         return square;
     }
 
-    public void refresh(Set<Position> highlights) {
+    public void refresh(Set<Position> highlights, Optional<Position> selected) {
         for (int row = 0; row < Position.BOARD_SIZE; row++) {
             for (int col = 0; col < Position.BOARD_SIZE; col++) {
                 Position position = new Position(row, col);
