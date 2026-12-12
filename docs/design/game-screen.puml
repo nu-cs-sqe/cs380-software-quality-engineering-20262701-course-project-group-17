@@ -30,8 +30,14 @@ package ui {
 
     class BoardView {
         + BoardView(board: Board, onSquareClicked: Consumer<Position>)
-        + refresh(): void
+        + refresh(moveTargets: Set<Position>, selected: Optional<Position>): void
     }
+
+    class PieceImages {
+        ~ iconFor(piece: Piece, size: int): ImageIcon
+    }
+
+    class SquareLayout
 
     class BoardController {
         ~ click(position: Position): void
@@ -74,6 +80,8 @@ MainView --> Turn : creates
 MainView ..> Game : creates on New Game
 BoardController --> Turn
 BoardView --> Board
+BoardView --> PieceImages
+MainView ..> SquareLayout : keeps board square
 GameStatsView --> Game
 GameStatsView --> Turn
 GameDialogs <|.. SwingGameDialogs
