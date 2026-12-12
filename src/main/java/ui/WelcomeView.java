@@ -146,6 +146,16 @@ public final class WelcomeView extends JPanel {
         errorLabel.setVisible(true);
         revalidate();
         repaint();
+        growWindowToFit();
+    }
+
+    private void growWindowToFit() {
+        Window window = SwingUtilities.getWindowAncestor(this);
+        if (window != null) {
+            Dimension needed = window.getPreferredSize();
+            window.setSize(Math.max(window.getWidth(), needed.width), Math.max(window.getHeight(), needed.height));
+            window.validate();
+        }
     }
 
     private void clearError() {

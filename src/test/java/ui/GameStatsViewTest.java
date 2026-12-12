@@ -157,27 +157,6 @@ public class GameStatsViewTest {
     }
 
     @Test
-    public void constructor_gameInProgress_showsCurrentTurn() throws Exception {
-        onEdt(() -> {
-            Fixture fixture = new Fixture();
-
-            assertTrue(component(fixture.view, JComponent.class, "current-turn").isVisible());
-        });
-    }
-
-    @Test
-    public void refresh_gameOver_hidesCurrentTurn() throws Exception {
-        onEdt(() -> {
-            Fixture fixture = new Fixture();
-            fixture.turn.resign();
-
-            fixture.view.refresh();
-
-            assertFalse(component(fixture.view, JComponent.class, "current-turn").isVisible());
-        });
-    }
-
-    @Test
     public void refresh_whiteResigns_displaysBlackWinner()
             throws Exception {
         onEdt(() -> {
@@ -345,7 +324,7 @@ public class GameStatsViewTest {
     }
 
     private static String text(Container root, String name) {
-        return component(root, JLabel.class, name).getText();
+        return component(root, JTextArea.class, name).getText();
     }
 
     private static void assertText(

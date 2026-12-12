@@ -30,14 +30,35 @@ public class MainViewLayoutTest {
     public void resign_longGameOverText_keepsBoardSquareAndFullSize() throws Exception {
         onEdt(() -> {
             MainView view = newView(new Game(LONG_NAME, "Bob"));
-            layOut(view);
+            view.setSize(view.getPreferredSize());
+            layOutTree(view);
 
             component(view, JButton.class, "resign-game").doClick(0);
-            layOut(view);
+            layOutTree(view);
 
             BoardView board = component(view, BoardView.class, "board");
             assertEquals(576, board.getWidth());
             assertEquals(576, board.getHeight());
+        });
+    }
+
+    @Test
+    public void constructor_gameInProgress_showsCurrentTurn() throws Exception {
+        onEdt(() -> {
+            MainView view = newView(new Game("Alice", "Bob"));
+
+            assertTrue(component(view, JTextArea.class, "current-turn").isVisible());
+        });
+    }
+
+    @Test
+    public void resign_gameOver_hidesCurrentTurn() throws Exception {
+        onEdt(() -> {
+            MainView view = newView(new Game("Alice", "Bob"));
+
+            component(view, JButton.class, "resign-game").doClick(0);
+
+            assertFalse(component(view, JTextArea.class, "current-turn").isVisible());
         });
     }
 
@@ -57,10 +78,13 @@ public class MainViewLayoutTest {
         return new MainView(messages, game, new AlwaysYesDialogs());
     }
 
-    private static void layOut(MainView view) {
-        view.setSize(view.getPreferredSize());
-        view.invalidate();
-        view.validate();
+    private static void layOutTree(Container container) {
+        container.doLayout();
+        for (Component child : container.getComponents()) {
+            if (child instanceof Container) {
+                layOutTree((Container) child);
+            }
+        }
     }
 
     private static final class AlwaysYesDialogs implements GameDialogs {

@@ -284,7 +284,7 @@ public class MainViewTest {
                 expected,
                 component(
                         root,
-                        JLabel.class,
+                        JTextArea.class,
                         name).getText());
     }
 
