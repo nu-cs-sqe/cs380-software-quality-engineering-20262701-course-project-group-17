@@ -372,6 +372,7 @@ public class MainViewTest {
                     {"game.status.playing", "PLAYING"},
                     {"game.action.resign", "RESIGN"},
                     {"game.action.offerDraw", "OFFER DRAW"},
+                    {"game.action.newGame", "NEW GAME"},
                     {"game.result.win", "WIN {0} / {1} / {2}"},
                     {"game.reason.resignation", "gave-up"},
                     {"game.result.draw", "DRAW {0}"},

@@ -103,7 +103,7 @@ This design implements issue #29. The class diagram source is [end-game.puml](en
 ## Design decisions
 1. `Turn` already holds the result, so it is the one place that blocks moves. The board view doesn't need its own check, and a click that slips through still changes nothing.
 2. A click after the game ends is ignored instead of throwing, because clicking the final board is a normal thing for a player to do.
-3. No new domain class is needed for a new game. Starting from the welcome screen creates a new `Game` (with `Board.createStandard()`), and `MainView` creates a new `PieceSelection` and `Turn`, so nothing from the old game carries over. The game screen has no `New Game` button yet, so today a new game means restarting the app.
+3. No new domain class is needed for a new game. Starting from the welcome screen creates a new `Game` (with `Board.createStandard()`), and `MainView` creates a new `PieceSelection` and `Turn`, so nothing from the old game carries over. The `New Game` button on the game screen builds a new `Game` with the same two player names and hands it to the listener `Main` registers with `addNewGameListener`. `Main` then swaps in a new `MainView` the same way Start Game does. This works mid-game and after any result, and the old board, selection and result are dropped with the old view.
 4. `GameStatsView` shows the winner's name, color and reason, or the draw and its reason, and `MainView` disables Resign and Offer Draw once the result is present. Checkmate and stalemate end the game through the same `GameResult`, so moves are blocked the same way.
 
 # Design: En Passant and Promotion During Play
@@ -180,9 +180,9 @@ This section shows how the Swing classes fit together on `main`. The class diagr
 
 | Class | Responsibility | Owner |
 |-------|----------------|-------|
-| `Main` | Opens the window on the Swing event thread with the welcome screen, then swaps in the game screen when a game starts. | Cindy, Kris |
+| `Main` | Opens the window on the Swing event thread with the welcome screen, then swaps in the game screen when a game starts. It swaps in a new game screen again when New Game is clicked. | Cindy, Kris |
 | `WelcomeView` | Two name fields, the language selector and Start Game. It builds the `Game`, which checks the names, and shows the error message when `Game` rejects them. | Cindy, Kris |
-| `MainView` | The game screen. It creates the `PieceSelection` and `Turn` for the `Game`'s board and lays out the board, the stats panel and the Resign and Offer Draw buttons. After every click or action it refreshes the board and the stats, and it disables both buttons once the game is over. | Cindy |
+| `MainView` | The game screen. It creates the `PieceSelection` and `Turn` for the `Game`'s board and lays out the board, the stats panel and the Resign, Offer Draw and New Game buttons. After every click or action it refreshes the board and the stats, and it disables Resign and Offer Draw once the game is over. New Game passes a fresh `Game` with the same players to `Main`. | Cindy |
 | `BoardView` | 8×8 grid of buttons that shows the pieces as chess symbols and reports which square was clicked. | Cindy |
 | `BoardController` | Passes a clicked square on to `Turn`. | Cindy |
 | `GameStatsView` | Shows both players, whose turn it is, the captured pieces, the material score and the status (in progress, check or the result). | Cindy |

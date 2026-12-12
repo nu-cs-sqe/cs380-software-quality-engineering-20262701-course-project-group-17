@@ -31,7 +31,9 @@ public final class Main {
     }
 
     private static void showGame(JPanel content, ResourceBundle messages, Game game) {
-        replaceContent(content, new MainView(messages, game));
+        MainView view = new MainView(messages, game);
+        view.addNewGameListener(newGame -> showGame(content, messages, newGame));
+        replaceContent(content, view);
         retitleWindow(content, messages);
     }
 
