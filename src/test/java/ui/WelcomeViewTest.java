@@ -5,9 +5,12 @@ import language.Languages;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
+import java.awt.Dimension;
+import java.awt.GraphicsEnvironment;
 import java.util.concurrent.atomic.*;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static ui.SwingFinder.*;
 
 public class WelcomeViewTest {
@@ -156,6 +159,27 @@ public class WelcomeViewTest {
 
             assertEquals(1, startCount.get());
             assertFalse(component(view, JLabel.class, "validation-message").isVisible());
+        });
+    }
+
+    @Test
+    public void startGame_errorInPackedWindow_growsWindowToShowWholeForm() throws Exception {
+        assumeFalse(GraphicsEnvironment.isHeadless(), "needs a display to create a window");
+        onEdt(() -> {
+            JFrame frame = new JFrame("Chess");
+            try {
+                WelcomeView view = newView();
+                frame.setContentPane(view);
+                frame.pack();
+
+                enterNamesAndStart(view, "", "");
+
+                Dimension needed = view.getPreferredSize();
+                assertTrue(view.getWidth() >= needed.width, "window too narrow for the error");
+                assertTrue(view.getHeight() >= needed.height, "window too short for the form");
+            } finally {
+                frame.dispose();
+            }
         });
     }
 

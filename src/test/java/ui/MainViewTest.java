@@ -66,7 +66,7 @@ public class MainViewTest {
             JButton square = component(
                     view, JButton.class, "square-3-4");
 
-            assertEquals("♕", square.getText());
+            assertEquals("♕", SwingFinder.pieceOn(square));
         });
     }
 
@@ -100,8 +100,8 @@ public class MainViewTest {
             square(view, 6, 4).doClick(0);
             square(view, 4, 4).doClick(0);
 
-            assertEquals("", square(view, 6, 4).getText());
-            assertEquals("♙", square(view, 4, 4).getText());
+            assertEquals("", SwingFinder.pieceOn(square(view, 6, 4)));
+            assertEquals("♙", SwingFinder.pieceOn(square(view, 4, 4)));
         });
     }
 
@@ -130,8 +130,8 @@ public class MainViewTest {
             square(view, 6, 4).doClick(0);
             square(view, 6, 3).doClick(0);
 
-            assertEquals("♖", square(view, 6, 4).getText());
-            assertEquals("", square(view, 6, 3).getText());
+            assertEquals("♖", SwingFinder.pieceOn(square(view, 6, 4)));
+            assertEquals("", SwingFinder.pieceOn(square(view, 6, 3)));
         });
     }
 
@@ -147,7 +147,7 @@ public class MainViewTest {
             square(view, 1, 0).doClick(0);
             square(view, 0, 0).doClick(0);
 
-            assertEquals("♘", square(view, 0, 0).getText());
+            assertEquals("♘", SwingFinder.pieceOn(square(view, 0, 0)));
         });
     }
 
@@ -284,7 +284,7 @@ public class MainViewTest {
                 expected,
                 component(
                         root,
-                        JLabel.class,
+                        JTextArea.class,
                         name).getText());
     }
 
@@ -372,6 +372,7 @@ public class MainViewTest {
                     {"game.status.playing", "PLAYING"},
                     {"game.action.resign", "RESIGN"},
                     {"game.action.offerDraw", "OFFER DRAW"},
+                    {"game.action.newGame", "NEW GAME"},
                     {"game.result.win", "WIN {0} / {1} / {2}"},
                     {"game.reason.resignation", "gave-up"},
                     {"game.result.draw", "DRAW {0}"},

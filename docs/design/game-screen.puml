@@ -25,12 +25,19 @@ package ui {
 
     class MainView {
         + MainView(messages: ResourceBundle, game: Game)
+        + addNewGameListener(listener: Consumer<Game>): void
     }
 
     class BoardView {
         + BoardView(board: Board, onSquareClicked: Consumer<Position>)
-        + refresh(): void
+        + refresh(moveTargets: Set<Position>, selected: Optional<Position>): void
     }
+
+    class PieceImages {
+        ~ iconFor(piece: Piece, size: int): ImageIcon
+    }
+
+    class SquareLayout
 
     class BoardController {
         ~ click(position: Position): void
@@ -61,7 +68,7 @@ package domain {
 
 Main ..> Languages
 Main ..> WelcomeView
-Main ..> MainView : shows after start
+Main ..> MainView : shows after start and on New Game
 WelcomeView ..> Languages
 WelcomeView ..> Game : creates
 MainView --> BoardView
@@ -70,8 +77,11 @@ MainView --> BoardController
 MainView --> GameDialogs
 MainView ..> PieceSelection : creates
 MainView --> Turn : creates
+MainView ..> Game : creates on New Game
 BoardController --> Turn
 BoardView --> Board
+BoardView --> PieceImages
+MainView ..> SquareLayout : keeps board square
 GameStatsView --> Game
 GameStatsView --> Turn
 GameDialogs <|.. SwingGameDialogs

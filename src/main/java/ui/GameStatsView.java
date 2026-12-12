@@ -4,7 +4,6 @@ import domain.*;
 import domain.piece.*;
 
 import javax.swing.*;
-import java.awt.GridLayout;
 import java.text.MessageFormat;
 import java.util.List;
 import java.util.Locale;
@@ -20,33 +19,34 @@ public final class GameStatsView extends JPanel {
     private final transient ResourceBundle messages;
     private final transient Game game;
     private final transient Turn turn;
-    private final JLabel currentTurnLabel;
-    private final JLabel whiteCapturesLabel;
-    private final JLabel blackCapturesLabel;
-    private final JLabel materialLabel;
-    private final JLabel statusLabel;
+    private final JTextArea currentTurnLine;
+    private final JTextArea whiteCapturesLine;
+    private final JTextArea blackCapturesLine;
+    private final JTextArea materialLine;
+    private final JTextArea statusLine;
 
     public GameStatsView(ResourceBundle messages, Game game, Turn turn) {
         this.messages = Objects.requireNonNull(messages, "messages must not be null");
         this.game = Objects.requireNonNull(game, "game must not be null");
         this.turn = Objects.requireNonNull(turn, "turn must not be null");
-        statusLabel = addLabel("game-status");
-        setLayout(new GridLayout(0, 1, GAP, GAP));
-        add(createLabel("white-player", playerText(game.getWhitePlayer())));
-        add(createLabel("black-player", playerText(game.getBlackPlayer())));
-        currentTurnLabel = addLabel("current-turn");
-        whiteCapturesLabel = addLabel("white-captures");
-        blackCapturesLabel = addLabel("black-captures");
-        materialLabel = addLabel("material-balance");
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        statusLine = addLine("game-status");
+        addLine("white-player").setText(playerText(game.getWhitePlayer()));
+        addLine("black-player").setText(playerText(game.getBlackPlayer()));
+        currentTurnLine = addLine("current-turn");
+        whiteCapturesLine = addLine("white-captures");
+        blackCapturesLine = addLine("black-captures");
+        materialLine = addLine("material-balance");
         refresh();
     }
 
     public void refresh() {
-        currentTurnLabel.setText(currentTurnText());
-        whiteCapturesLabel.setText(capturedText(PieceColor.WHITE));
-        blackCapturesLabel.setText(capturedText(PieceColor.BLACK));
-        materialLabel.setText(materialText());
-        statusLabel.setText(statusText());
+        currentTurnLine.setText(currentTurnText());
+        currentTurnLine.setVisible(turn.getResult().isEmpty());
+        whiteCapturesLine.setText(capturedText(PieceColor.WHITE));
+        blackCapturesLine.setText(capturedText(PieceColor.BLACK));
+        materialLine.setText(materialText());
+        statusLine.setText(statusText());
     }
 
     private String materialText() {
@@ -110,16 +110,24 @@ public final class GameStatsView extends JPanel {
         return messages.getString("game.piece." + color + "." + type);
     }
 
-    private JLabel addLabel(String name) {
-        JLabel label = createLabel(name, "");
-        add(label);
-        return label;
+    private JTextArea addLine(String name) {
+        JTextArea line = createLine(name);
+        add(line);
+        add(Box.createVerticalStrut(GAP));
+        return line;
     }
 
-    private static JLabel createLabel(String name, String text) {
-        JLabel label = new JLabel(text);
-        label.setName(name);
-        return label;
+    private static JTextArea createLine(String name) {
+        JTextArea line = new JTextArea();
+        line.setName(name);
+        line.setEditable(false);
+        line.setFocusable(false);
+        line.setOpaque(false);
+        line.setLineWrap(true);
+        line.setWrapStyleWord(true);
+        line.setFont(UIManager.getFont("Label.font"));
+        line.setBorder(BorderFactory.createEmptyBorder());
+        return line;
     }
 
     private String playerText(Player player) {
