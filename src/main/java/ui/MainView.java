@@ -10,6 +10,7 @@ import java.util.function.Consumer;
 public final class MainView extends JPanel {
     private static final long serialVersionUID = 1L;
     private static final int GAP = 12;
+    private static final int SIDEBAR_WIDTH = 240;
     private final transient PieceSelection selection;
     private final transient Turn turn;
     private final transient BoardController controller;
@@ -34,6 +35,7 @@ public final class MainView extends JPanel {
         turn = new Turn(checkedGame.getBoard(), selection, this.dialogs.promotionChooser(this));
         controller = new BoardController(turn);
         boardView = new BoardView(checkedGame.getBoard(), this::clickSquare);
+        boardView.setName("board");
         gameStatsView = new GameStatsView(checkedMessages, checkedGame, turn);
         resignButton = createButton(checkedMessages, "game.action.resign", "resign-game");
         drawButton = createButton(checkedMessages, "game.action.offerDraw", "offer-draw");
@@ -49,17 +51,25 @@ public final class MainView extends JPanel {
 
     private void configurePanel() {
         setLayout(new BorderLayout(GAP, GAP));
-        add(boardView, BorderLayout.CENTER);
+        setBorder(BorderFactory.createEmptyBorder(GAP, GAP, GAP, GAP));
+        add(createBoardHolder(), BorderLayout.CENTER);
         add(createSidebar(), BorderLayout.EAST);
+    }
+
+    private JPanel createBoardHolder() {
+        JPanel holder = new JPanel(new SquareLayout());
+        holder.add(boardView);
+        return holder;
     }
 
     private JPanel createSidebar() {
         JPanel sidebar = new JPanel(new BorderLayout(GAP, GAP));
+        sidebar.setPreferredSize(new Dimension(SIDEBAR_WIDTH, 0));
         JPanel controls = new JPanel(new GridLayout(0, 1, GAP, GAP));
         controls.add(resignButton);
         controls.add(drawButton);
         controls.add(newGameButton);
-        sidebar.add(gameStatsView, BorderLayout.CENTER);
+        sidebar.add(gameStatsView, BorderLayout.NORTH);
         sidebar.add(controls, BorderLayout.SOUTH);
         return sidebar;
     }
@@ -105,7 +115,7 @@ public final class MainView extends JPanel {
         boolean active = turn.getResult().isEmpty();
         resignButton.setEnabled(active);
         drawButton.setEnabled(active);
-        boardView.refresh(selection.getHighlights());
+        boardView.refresh(selection.getHighlights(), selection.getSelected());
         gameStatsView.refresh();
     }
 }

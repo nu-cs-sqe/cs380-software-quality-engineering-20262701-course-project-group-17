@@ -18,8 +18,8 @@ public class MainTest {
 
             enterNamesAndStart(content, "Alice", "Bob");
 
-            assertEquals("Alice (White)", component(content, JLabel.class, "white-player").getText());
-            assertEquals("♜", component(content, JButton.class, "square-0-0").getText());
+            assertEquals("Alice (White)", component(content, JTextArea.class, "white-player").getText());
+            assertEquals("♜", pieceOn(component(content, JButton.class, "square-0-0")));
             assertFalse(isShowing(content, WelcomeView.class));
         });
     }
@@ -47,10 +47,10 @@ public class MainTest {
 
             clickNewGame(content);
 
-            assertEquals("♙", square(content, 6, 4).getText());
-            assertEquals("", square(content, 4, 4).getText());
-            assertEquals("♟", square(content, 1, 4).getText());
-            assertEquals("Turn: Alice (White)", component(content, JLabel.class, "current-turn").getText());
+            assertEquals("♙", pieceOn(square(content, 6, 4)));
+            assertEquals("", pieceOn(square(content, 4, 4)));
+            assertEquals("♟", pieceOn(square(content, 1, 4)));
+            assertEquals("Turn: Alice (White)", component(content, JTextArea.class, "current-turn").getText());
         });
     }
 
@@ -64,10 +64,10 @@ public class MainTest {
             clickNewGame(content);
             move(content, at(6, 4), at(4, 4));
 
-            assertEquals("Game in progress", component(content, JLabel.class, "game-status").getText());
+            assertEquals("Game in progress", component(content, JTextArea.class, "game-status").getText());
             assertTrue(component(content, JButton.class, "resign-game").isEnabled());
             assertTrue(component(content, JButton.class, "offer-draw").isEnabled());
-            assertEquals("♙", square(content, 4, 4).getText());
+            assertEquals("♙", pieceOn(square(content, 4, 4)));
         });
     }
 

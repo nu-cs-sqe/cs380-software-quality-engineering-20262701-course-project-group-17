@@ -181,14 +181,16 @@ This section shows how the Swing classes fit together on `main`. The class diagr
 | Class | Responsibility | Owner |
 |-------|----------------|-------|
 | `Main` | Opens the window on the Swing event thread with the welcome screen, then swaps in the game screen when a game starts. It swaps in a new game screen again when New Game is clicked. | Cindy, Kris |
-| `WelcomeView` | Two name fields, the language selector and Start Game. It builds the `Game`, which checks the names, and shows the error message when `Game` rejects them. | Cindy, Kris |
-| `MainView` | The game screen. It creates the `PieceSelection` and `Turn` for the `Game`'s board and lays out the board, the stats panel and the Resign, Offer Draw and New Game buttons. After every click or action it refreshes the board and the stats, and it disables Resign and Offer Draw once the game is over. New Game passes a fresh `Game` with the same players to `Main`. | Cindy |
-| `BoardView` | 8×8 grid of buttons that shows the pieces as chess symbols and reports which square was clicked. | Cindy |
+| `WelcomeView` | Two name fields, the language selector and Start Game. It builds the `Game`, which checks the names, and shows the error message when `Game` rejects them, growing the window if the message needs more room. | Cindy, Kris |
+| `MainView` | The game screen. It creates the `PieceSelection` and `Turn` for the `Game`'s board and lays out the board (kept square by `SquareLayout`), a fixed-width stats panel and the Resign, Offer Draw and New Game buttons. After every click or action it refreshes the board and the stats, and it disables Resign and Offer Draw once the game is over. New Game passes a fresh `Game` with the same players to `Main`. | Cindy |
+| `BoardView` | 8×8 grid of buttons that shows the pieces as images, colors the selected square and its legal moves, and reports which square was clicked. It starts at 72 px squares and rescales the pieces when the window is resized. | Cindy |
+| `PieceImages` | Loads the piece PNGs from `resources/images` once and gives each piece as an icon scaled to the square size, sharp on Retina screens. The icon's description is the piece's chess symbol. | Max |
+| `SquareLayout` | Keeps the board square and centered when the window isn't square. | Max |
 | `BoardController` | Passes a clicked square on to `Turn`. | Cindy |
-| `GameStatsView` | Shows both players, whose turn it is, the captured pieces, the material score and the status (in progress, check or the result). | Cindy |
+| `GameStatsView` | Shows both players, whose turn it is (hidden once the game is over), the captured pieces, the material score and the status (in progress, check or the result). Long lines wrap instead of widening the panel. | Cindy |
 | `GameDialogs` / `SwingGameDialogs` | Ask to confirm a resignation, ask the opponent to accept a draw, and give the `PromotionChooser`. Tests use a fake `GameDialogs` instead of real dialogs. | Cindy, Max |
 
 ## Design decisions
 1. The views only read the domain and pass clicks and confirmed actions to `Turn`. All rules stay in `domain`, where they are tested with BVA, coverage and mutation testing.
 2. The game screen reads `Turn` and `Game` again after every change instead of being told what changed, which keeps the views simple.
-3. `BoardView` shows the pieces only. It doesn't mark the selected piece or its highlighted squares.
+3. `BoardView` gets the move targets and the selected square from `PieceSelection` on every refresh, so it keeps no selection state of its own.

@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import javax.swing.*;
 import java.awt.*;
 import java.util.Arrays;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
@@ -80,7 +81,7 @@ public class BoardViewTest {
         onEdt(() -> {
             BoardView view = new BoardView(new Board());
 
-            buttons(view).forEach(button -> assertEquals("", button.getText()));
+            buttons(view).forEach(button -> assertEquals("", SwingFinder.pieceOn(button)));
         });
     }
 
@@ -99,7 +100,7 @@ public class BoardViewTest {
         "KNIGHT, BLACK, ♞",
         "PAWN, BLACK, ♟"
     })
-    public void constructor_piece_displaysUnicodeSymbol(
+    public void constructor_piece_displaysImageDescribedBySymbol(
             PieceType type, PieceColor color, String symbol) throws Exception {
         onEdt(() -> {
             Board board = new Board();
@@ -107,7 +108,7 @@ public class BoardViewTest {
 
             BoardView view = new BoardView(board);
 
-            assertEquals(symbol, square(view, 3, 4).getText());
+            assertEquals(symbol, SwingFinder.pieceOn(square(view, 3, 4)));
         });
     }
 
@@ -128,7 +129,7 @@ public class BoardViewTest {
             assertEquals(
                     32L,
                     buttons(view)
-                            .filter(button -> !button.getText().isEmpty())
+                            .filter(button -> !SwingFinder.pieceOn(button).isEmpty())
                             .count());
         });
     }
@@ -154,10 +155,10 @@ public class BoardViewTest {
             board.movePiece(
                     new Position(6, 4), new Position(4, 4));
 
-            view.refresh(Set.of());
+            view.refresh(Set.of(), Optional.empty());
 
-            assertEquals("", square(view, 6, 4).getText());
-            assertEquals("♙", square(view, 4, 4).getText());
+            assertEquals("", SwingFinder.pieceOn(square(view, 6, 4)));
+            assertEquals("♙", SwingFinder.pieceOn(square(view, 4, 4)));
         });
     }
 
@@ -167,7 +168,7 @@ public class BoardViewTest {
             BoardView view = new BoardView(Board.createStandard());
             Color plainDark = square(view, 7, 4).getBackground();
 
-            view.refresh(Set.of(new Position(7, 6)));
+            view.refresh(Set.of(new Position(7, 6)), Optional.empty());
 
             assertEquals(BoardView.HIGHLIGHT_SQUARE, square(view, 7, 6).getBackground());
             assertEquals(plainDark, square(view, 7, 4).getBackground());
@@ -179,18 +180,65 @@ public class BoardViewTest {
         onEdt(() -> {
             BoardView view = new BoardView(Board.createStandard());
             Color plainDark = square(view, 7, 4).getBackground();
-            view.refresh(Set.of(new Position(7, 6)));
+            view.refresh(Set.of(new Position(7, 6)), Optional.empty());
 
-            view.refresh(Set.of());
+            view.refresh(Set.of(), Optional.empty());
 
             assertEquals(plainDark, square(view, 7, 6).getBackground());
+        });
+    }
+
+    @Test
+    public void constructor_board_prefersLargeSquareBoard() throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(new Board());
+
+            assertEquals(new Dimension(576, 576), view.getPreferredSize());
+        });
+    }
+
+    @Test
+    public void constructor_piece_displaysImageWithoutText() throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(Board.createStandard());
+
+            JButton square = square(view, 7, 4);
+
+            assertEquals("", square.getText());
+            assertEquals(57, square.getIcon().getIconWidth());
+            assertEquals(57, square.getIcon().getIconHeight());
+        });
+    }
+
+    @Test
+    public void doLayout_boardEnlarged_scalesPieceImagesToSquares() throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(Board.createStandard());
+
+            view.setSize(800, 800);
+            view.doLayout();
+
+            assertEquals(80, square(view, 7, 4).getIcon().getIconWidth());
+            assertEquals(80, square(view, 0, 0).getIcon().getIconHeight());
+        });
+    }
+
+    @Test
+    public void refresh_selectedSquare_colorsItAsSelected() throws Exception {
+        onEdt(() -> {
+            BoardView view = new BoardView(Board.createStandard());
+
+            view.refresh(Set.of(new Position(5, 4)), Optional.of(new Position(6, 4)));
+
+            assertEquals(BoardView.SELECTED_SQUARE, square(view, 6, 4).getBackground());
+            assertEquals(BoardView.HIGHLIGHT_SQUARE, square(view, 5, 4).getBackground());
         });
     }
 
     private static String rowText(Container root, int row) {
         StringBuilder text = new StringBuilder();
         for (int col = 0; col < 8; col++) {
-            text.append(square(root, row, col).getText());
+            text.append(SwingFinder.pieceOn(square(root, row, col)));
         }
         return text.toString();
     }

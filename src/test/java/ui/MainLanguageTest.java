@@ -28,7 +28,7 @@ public class MainLanguageTest {
 
             enterNamesAndStart(content);
 
-            assertEquals("Game in progress", component(content, JLabel.class, "game-status").getText());
+            assertEquals("Game in progress", component(content, JTextArea.class, "game-status").getText());
             assertEquals("Resign", component(content, JButton.class, "resign-game").getText());
         });
     }
@@ -41,7 +41,7 @@ public class MainLanguageTest {
             component(content, JComboBox.class, "language-selector").setSelectedItem(CHINESE);
             enterNamesAndStart(content);
 
-            assertEquals("游戏进行中", component(content, JLabel.class, "game-status").getText());
+            assertEquals("游戏进行中", component(content, JTextArea.class, "game-status").getText());
             assertEquals("认输", component(content, JButton.class, "resign-game").getText());
         });
     }

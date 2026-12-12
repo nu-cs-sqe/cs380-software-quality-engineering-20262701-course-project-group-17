@@ -9,7 +9,7 @@ import domain.piece.PieceType;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.JButton;
-import javax.swing.JLabel;
+import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import java.awt.Component;
 import java.awt.Container;
@@ -37,7 +37,8 @@ public class MainViewGameEndingTest {
             clickSquare(view, 0, 3);
             clickSquare(view, 4, 7);
 
-            assertEquals("Bob (Black) wins by checkmate.", named(view, "game-status", JLabel.class).getText());
+            assertEquals("Bob (Black) wins by checkmate.", named(view, "game-status", JTextArea.class).getText());
+            assertFalse(named(view, "current-turn", JTextArea.class).isVisible());
             assertFalse(named(view, "resign-game", JButton.class).isEnabled());
             assertFalse(named(view, "offer-draw", JButton.class).isEnabled());
         });
@@ -52,7 +53,7 @@ public class MainViewGameEndingTest {
             clickSquare(view, 3, 2);
             clickSquare(view, 2, 1);
 
-            assertEquals("Draw by stalemate.", named(view, "game-status", JLabel.class).getText());
+            assertEquals("Draw by stalemate.", named(view, "game-status", JTextArea.class).getText());
         });
     }
 

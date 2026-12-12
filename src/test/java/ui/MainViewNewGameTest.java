@@ -66,7 +66,7 @@ public class MainViewNewGameTest {
 
             component(view, JButton.class, "new-game").doClick(0);
 
-            assertEquals("♙", component(view, JButton.class, "square-4-4").getText());
+            assertEquals("♙", pieceOn(component(view, JButton.class, "square-4-4")));
         });
     }
 

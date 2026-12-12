@@ -78,7 +78,7 @@ public class GameStatsViewMaterialTest {
     }
 
     private static String materialText(GameStatsView view) {
-        return component(view, JLabel.class, "material-balance").getText();
+        return component(view, JTextArea.class, "material-balance").getText();
     }
 
     private static Position at(int row, int col) {

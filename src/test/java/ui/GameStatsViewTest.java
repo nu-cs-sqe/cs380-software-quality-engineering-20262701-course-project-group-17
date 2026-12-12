@@ -324,7 +324,7 @@ public class GameStatsViewTest {
     }
 
     private static String text(Container root, String name) {
-        return component(root, JLabel.class, name).getText();
+        return component(root, JTextArea.class, name).getText();
     }
 
     private static void assertText(

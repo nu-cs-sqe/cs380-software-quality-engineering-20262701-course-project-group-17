@@ -110,7 +110,7 @@ public class MainViewCastlingTest {
     }
 
     private static String squareText(MainView view, int column) {
-        return square(view, column).getText();
+        return SwingFinder.pieceOn(square(view, column));
     }
 
     private static JButton square(MainView view, int column) {
